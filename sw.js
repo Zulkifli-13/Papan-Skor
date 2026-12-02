@@ -1,30 +1,22 @@
-const CACHE_NAME = 'papan-skor-pwa-v4';
+const CACHE_NAME = 'papan-skor-pwa-v5';
 
 const CORE_ASSETS = [
-  '/Papan-Skor/',
-  '/Papan-Skor/index.html',
-  '/Papan-Skor/manifest.json'
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
-const OPTIONAL_ASSETS = [
-  '/Papan-Skor/icon-192.png',
-  '/Papan-Skor/icon-512.png'
-];
-
-// Tahap Install: Simpan aset inti & ikon secara terpisah agar tidak gagal jika ikon belum terunggah
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      await cache.addAll(CORE_ASSETS).catch(() => {});
-      for (const asset of OPTIONAL_ASSETS) {
-        await cache.add(asset).catch(() => {});
-      }
-    })
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(CORE_ASSETS))
+      .catch((err) => console.warn('Gagal menyimpan cache awal:', err))
   );
 });
 
-// Tahap Activate: Hapus cache versi lama & langsung ambil kendali halaman
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
@@ -37,22 +29,8 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Tahap Fetch: Network-First dengan fallback otomatis ke index.html untuk navigasi
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-
-  if (event.request.mode === 'navigate') {
-    event.respondWith(
-      fetch(event.request)
-        .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('/Papan-Skor/index.html', clone)).catch(() => {});
-          return res;
-        })
-        .catch(() => caches.match('/Papan-Skor/index.html').then((r) => r || caches.match('/Papan-Skor/')))
-    );
-    return;
-  }
 
   event.respondWith(
     fetch(event.request)
@@ -65,6 +43,14 @@ self.addEventListener('fetch', (event) => {
         }
         return networkResponse;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => {
+        return caches.match(event.request).then((cachedResponse) => {
+          if (cachedResponse) return cachedResponse;
+          if (event.request.mode === 'navigate') {
+            return caches.match('./index.html');
+          }
+          return new Response('', { status: 503, statusText: 'Offline' });
+        });
+      })
   );
 });
