@@ -1,2251 +1,1546 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Papan Skor Multi-Olahraga</title>
-    <meta name="theme-color" content="#0f172a">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Papan Skor">
-    
-    <!-- Manifest & Ikon PWA -->
-    <link rel="manifest" href="./manifest.json">
-    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
-    <link rel="apple-touch-icon" href="./icon-192.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cek Jajan V.1.1 — Kenali makananmu sebelum dimakan</title>
+  <!-- Konfigurasi Layar & Warna Status Bar HP -->
+  <meta name="theme-color" content="#238249" />
 
-    <style>
-        :root {
-            --bg-app: #020617;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --text-dim: #64748b;
-            --bar-bg: rgba(15, 23, 42, 0.94);
-            --bar-border: #1e293b;
-            --pill-bg: #020617;
-            --pill-border: #1e293b;
-            --select-border: #334155;
-            --btn-sec-bg: #1e293b;
-            --btn-sec-text: #e2e8f0;
-            --btn-sec-border: #334155;
-            --card-bg: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(9, 14, 28, 0.98) 100%);
-            --card-border: #1e293b;
-            --card-divider: rgba(30, 41, 59, 0.85);
-            --team-btn-bg: rgba(2, 6, 23, 0.75);
-            --score-color: #ffffff;
-            --tap-hint: #475569;
-            --vs-bg: rgba(2, 6, 23, 0.96);
-            --vs-border: #334155;
-            --vs-text: #cbd5e1;
-            --modal-bg: #0f172a;
-            --modal-border: #1e293b;
-            --input-bg: #020617;
-            --input-border: #334155;
-            --set-num-color: #fbbf24;
-            --lead-neutral: #cbd5e1;
-            --toast-bg: rgba(15, 23, 42, 0.97);
-            --toast-text: #f8fafc;
-        }
+  <!-- Dukungan Layar Penuh (Standalone) Android & iOS -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="CekJajan" />
 
-        body.light-theme {
-            --bg-app: #e2e8f0;
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --text-dim: #64748b;
-            --bar-bg: rgba(255, 255, 255, 0.96);
-            --bar-border: #cbd5e1;
-            --pill-bg: #f1f5f9;
-            --pill-border: #cbd5e1;
-            --select-border: #94a3b8;
-            --btn-sec-bg: #f1f5f9;
-            --btn-sec-text: #1e293b;
-            --btn-sec-border: #cbd5e1;
-            --card-bg: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-            --card-border: #cbd5e1;
-            --card-divider: #e2e8f0;
-            --team-btn-bg: #f1f5f9;
-            --score-color: #0f172a;
-            --tap-hint: #94a3b8;
-            --vs-bg: #ffffff;
-            --vs-border: #94a3b8;
-            --vs-text: #334155;
-            --modal-bg: #ffffff;
-            --modal-border: #cbd5e1;
-            --input-bg: #f8fafc;
-            --input-border: #94a3b8;
-            --set-num-color: #d97706;
-            --lead-neutral: #334155;
-            --toast-bg: rgba(15, 23, 42, 0.95);
-            --toast-text: #ffffff;
-        }
+  <!-- Menghubungkan Manifest & Ikon Aplikasi -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-            -webkit-user-select: none;
-            -webkit-tap-highlight-color: transparent;
-            touch-action: manipulation;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-        }
-
-        html, body {
-            background-color: var(--bg-app);
-            color: var(--text-main);
-            height: 100dvh;
-            width: 100vw;
-            overflow: hidden;
-            transition: background-color 0.25s ease, color 0.25s ease;
-        }
-
-        .app-shell {
-            height: 100dvh;
-            width: 100vw;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 0.45rem;
-            padding: max(0.45rem, env(safe-area-inset-top)) max(0.55rem, env(safe-area-inset-right)) max(0.45rem, env(safe-area-inset-bottom)) max(0.55rem, env(safe-area-inset-left));
-            overflow: hidden;
-        }
-
-        /* Header Top Bar */
-        .top-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: var(--bar-bg);
-            border: 1px solid var(--bar-border);
-            border-radius: 0.9rem;
-            padding: 0.35rem 0.55rem;
-            flex-shrink: 0;
-            gap: 0.4rem;
-            min-height: 2.65rem;
-        }
-
-        .top-left, .top-right {
-            display: flex;
-            align-items: center;
-            gap: 0.35rem;
-            min-width: 0;
-        }
-
-        .sport-select-wrap {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            background: var(--pill-bg);
-            border: 1px solid var(--select-border);
-            border-radius: 0.65rem;
-            height: 2rem;
-            flex-shrink: 0;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
-        }
-        .sport-select-wrap:focus-within {
-            border-color: #10b981;
-            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
-        }
-
-        .sport-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 999px;
-            background: #10b981;
-            margin-left: 0.6rem;
-            flex-shrink: 0;
-            pointer-events: none;
-        }
-
-        .sport-dropdown {
-            appearance: none;
-            -webkit-appearance: none;
-            background: transparent;
-            border: none;
-            color: var(--text-main);
-            font-size: 0.74rem;
-            font-weight: 800;
-            padding: 0 1.75rem 0 0.45rem;
-            height: 100%;
-            cursor: pointer;
-            outline: none;
-            max-width: 195px;
-            text-overflow: ellipsis;
-        }
-        .sport-dropdown option, .sport-dropdown optgroup {
-            background-color: var(--modal-bg);
-            color: var(--text-main);
-            font-weight: 700;
-        }
-
-        .sport-chevron {
-            position: absolute;
-            right: 0.5rem;
-            pointer-events: none;
-            color: #94a3b8;
-        }
-
-        .rule-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            background: var(--pill-bg);
-            padding: 0 0.6rem;
-            height: 2rem;
-            border-radius: 0.65rem;
-            border: 1px solid var(--pill-border);
-            font-size: 0.72rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .act-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.3rem;
-            height: 2rem;
-            padding: 0 0.6rem;
-            border-radius: 0.65rem;
-            font-size: 0.72rem;
-            font-weight: 800;
-            cursor: pointer;
-            white-space: nowrap;
-            flex-shrink: 0;
-            transition: transform 0.1s ease, background-color 0.15s ease;
-        }
-        .act-btn:active {
-            transform: scale(0.95);
-        }
-
-        .icon-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 2rem;
-            height: 2rem;
-            border-radius: 0.65rem;
-            background: var(--btn-sec-bg);
-            color: var(--btn-sec-text);
-            border: 1px solid var(--btn-sec-border);
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: transform 0.1s ease, background-color 0.15s ease;
-        }
-        .icon-btn:active {
-            transform: scale(0.94);
-        }
-
-        /* Area Papan Skor Utama */
-        .court-grid {
-            flex: 1;
-            min-height: 0;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            gap: 0.65rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .score-card {
-            min-width: 0;
-            min-height: 0;
-            height: 100%;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 1.25rem;
-            padding: 0.65rem 0.85rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.1s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.25s ease;
-        }
-        .score-card:active {
-            transform: scale(0.99);
-        }
-        .glow-emerald {
-            box-shadow: inset 0 1px 0 rgba(16, 185, 129, 0.18), 0 0 28px rgba(16, 185, 129, 0.1);
-            border-color: rgba(16, 185, 129, 0.35);
-        }
-        .glow-red {
-            box-shadow: inset 0 1px 0 rgba(239, 68, 68, 0.18), 0 0 28px rgba(239, 68, 68, 0.1);
-            border-color: rgba(239, 68, 68, 0.35);
-        }
-        .glow-blue {
-            box-shadow: inset 0 1px 0 rgba(59, 130, 246, 0.2), 0 0 28px rgba(59, 130, 246, 0.12);
-            border-color: rgba(59, 130, 246, 0.35);
-        }
-        .glow-amber {
-            box-shadow: inset 0 1px 0 rgba(245, 158, 11, 0.2), 0 0 28px rgba(245, 158, 11, 0.12);
-            border-color: rgba(245, 158, 11, 0.35);
-        }
-        .serving-card {
-            border-color: rgba(245, 158, 11, 0.58) !important;
-            box-shadow: inset 0 0 24px rgba(245, 158, 11, 0.08), 0 0 28px rgba(245, 158, 11, 0.14);
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.4rem;
-            min-width: 0;
-            flex-shrink: 0;
-            z-index: 10;
-        }
-
-        .team-meta {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            min-width: 0;
-            flex: 1;
-        }
-
-        .team-name-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            background: var(--team-btn-bg);
-            padding: 0.25rem 0.55rem;
-            border-radius: 0.65rem;
-            border: 1px solid var(--pill-border);
-            color: var(--text-main);
-            cursor: pointer;
-            min-width: 0;
-            max-width: 100%;
-        }
-
-        .team-name-text {
-            font-weight: 900;
-            font-size: clamp(0.85rem, 1.8vw, 1.05rem);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            display: block;
-        }
-
-        .serve-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.22rem;
-            background: rgba(245, 158, 11, 0.2);
-            border: 1px solid rgba(245, 158, 11, 0.55);
-            color: #fbbf24;
-            padding: 0.18rem 0.5rem;
-            border-radius: 999px;
-            font-size: 0.64rem;
-            font-weight: 900;
-            letter-spacing: 0.4px;
-            flex-shrink: 0;
-        }
-
-        .point-status-pill {
-            display: inline-flex;
-            align-items: center;
-            background: rgba(239, 68, 68, 0.24);
-            border: 1px solid rgba(248, 113, 113, 0.7);
-            color: #fecaca;
-            padding: 0.18rem 0.5rem;
-            border-radius: 999px;
-            font-size: 0.62rem;
-            font-weight: 900;
-            letter-spacing: 0.4px;
-            flex-shrink: 0;
-        }
-
-        .set-counter-box {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-            background: var(--pill-bg);
-            padding: 0.22rem 0.55rem;
-            border-radius: 0.65rem;
-            border: 1px solid var(--pill-border);
-            flex-shrink: 0;
-        }
-
-        /* Area Tap Angka Skor Tengah (Aman tidak terpotong) */
-        .score-tap-zone {
-            flex: 1;
-            min-height: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 10;
-            position: relative;
-            overflow: hidden;
-            padding: 0.15rem 0;
-        }
-
-        .font-score {
-            font-family: 'Barlow Condensed', 'DIN Condensed', 'Arial Narrow', 'Roboto Condensed', system-ui, sans-serif;
-            font-size: clamp(6.5rem, min(52vh, 38vw), 28rem);
-            font-weight: 700;
-            line-height: 0.86;
-            letter-spacing: -0.015em;
-            font-variant-numeric: tabular-nums;
-            color: var(--score-color);
-            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
-            display: block;
-            margin: 0;
-            padding: 0;
-        }
-
-        .tap-hint {
-            font-size: 0.58rem;
-            color: var(--tap-hint);
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            opacity: 0.85;
-        }
-
-        /* Bar Bawah di dalam Kartu */
-        .card-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            z-index: 10;
-            border-top: 1px solid var(--card-divider);
-            padding-top: 0.35rem;
-            gap: 0.35rem;
-            flex-shrink: 0;
-        }
-
-        .minus-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.25rem;
-            padding: 0.28rem 0.55rem;
-            background: var(--btn-sec-bg);
-            color: var(--btn-sec-text);
-            border: 1px solid var(--btn-sec-border);
-            border-radius: 0.65rem;
-            cursor: pointer;
-            font-size: 0.68rem;
-            font-weight: 800;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .minus-btn:active {
-            transform: scale(0.95);
-        }
-
-        .stat-badges {
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-            min-width: 0;
-            overflow: hidden;
-        }
-
-        .mini-badge {
-            font-size: 0.65rem;
-            font-weight: 800;
-            padding: 0.2rem 0.5rem;
-            border-radius: 0.5rem;
-            background: var(--pill-bg);
-            border: 1px solid var(--pill-border);
-            color: var(--text-muted);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* Pembatas Tengah VS & Deuce */
-        .center-divider {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 25;
-            pointer-events: none;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.38rem;
-        }
-
-        .vs-whistle-btn {
-            pointer-events: auto;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 3.1rem;
-            height: 2.35rem;
-            padding: 0 0.85rem;
-            background: var(--vs-bg);
-            border: 1.5px solid var(--vs-border);
-            color: var(--vs-text);
-            font-weight: 900;
-            font-size: 0.88rem;
-            border-radius: 999px;
-            letter-spacing: 1.5px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-            cursor: pointer;
-            transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-        }
-        .vs-whistle-btn:hover {
-            border-color: #f59e0b;
-        }
-        .vs-whistle-btn:active,
-        .vs-whistle-btn.whistling {
-            transform: scale(0.93);
-            background: rgba(245, 158, 11, 0.28);
-            border-color: #f59e0b;
-            color: #fbbf24;
-            box-shadow: 0 0 24px rgba(245, 158, 11, 0.55);
-        }
-        body.light-theme .vs-whistle-btn.whistling {
-            background: #fef3c7;
-            border-color: #d97706;
-            color: #b45309;
-        }
-        body.full-size-mode .vs-whistle-btn {
-            min-width: 3.5rem;
-            height: 2.65rem;
-            font-size: 0.96rem;
-        }
-
-        /* Footer Bar Utama */
-        .bottom-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: var(--bar-bg);
-            border: 1px solid var(--bar-border);
-            border-radius: 0.9rem;
-            padding: 0.35rem 0.6rem;
-            flex-shrink: 0;
-            gap: 0.5rem;
-            min-height: 2.55rem;
-        }
-
-        /* Theme Overrides untuk Mode Terang */
-        body.light-theme .serve-pill {
-            background: #fef3c7;
-            border-color: #f59e0b;
-            color: #b45309;
-        }
-        body.light-theme .point-status-pill {
-            background: #fee2e2;
-            border-color: #ef4444;
-            color: #b91c1c;
-        }
-        body.light-theme #btnReadScore {
-            background: #e0f2fe !important;
-            color: #0369a1 !important;
-            border-color: #7dd3fc !important;
-        }
-        body.light-theme #btnWhistle {
-            background: #fef3c7 !important;
-            color: #b45309 !important;
-            border-color: #fcd34d !important;
-        }
-        body.light-theme #btnInstallApp {
-            background: #e0e7ff !important;
-            color: #4338ca !important;
-            border-color: #a5b4fc !important;
-        }
-        body.light-theme #btnResetGame {
-            background: #fee2e2 !important;
-            color: #b91c1c !important;
-            border-color: #fca5a5 !important;
-        }
-        body.light-theme .modal-box {
-            background: var(--modal-bg) !important;
-            border-color: var(--modal-border) !important;
-            color: var(--text-main) !important;
-        }
-        body.light-theme .modal-title {
-            color: #0f172a !important;
-        }
-        body.light-theme .modal-subtext {
-            color: #475569 !important;
-        }
-        body.light-theme .modal-divider {
-            border-color: #e2e8f0 !important;
-        }
-        body.light-theme .modal-input {
-            background: var(--input-bg) !important;
-            border-color: var(--input-border) !important;
-            color: #0f172a !important;
-        }
-
-        /* Banner Potret Non-Blocking */
-        .portrait-banner {
-            display: none;
-            background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.25));
-            border: 1px solid rgba(245, 158, 11, 0.4);
-            color: #fbbf24;
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 0.28rem 0.65rem;
-            border-radius: 0.65rem;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-            flex-shrink: 0;
-        }
-        @media screen and (orientation: portrait) {
-            .portrait-banner:not(.dismissed) {
-                display: flex;
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./database.js" onerror="console.info('database.js opsional tidak ditemukan, lanjut mode standar.')"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F7F3E9',
+              200: '#EFE6D5',
+            },
+            sage: {
+              50: '#F2F9F4',
+              100: '#E1F2E6',
+              500: '#2E9E5B',
+              600: '#238249',
+              700: '#1B6639',
             }
+          }
         }
-
-        @keyframes pulseBadge {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.05); opacity: 0.88; }
-        }
-        .tension-pulse {
-            animation: pulseBadge 1.4s infinite ease-in-out;
-        }
-
-        .hidden { display: none !important; }
-
-        /* Mode Full Size (Layar Penuh Tanpa Browser Bar & Fokus Papan Skor) */
-        body.full-size-mode .top-bar,
-        body.full-size-mode .bottom-bar,
-        body.full-size-mode .portrait-banner {
-            display: none !important;
-        }
-        body.full-size-mode .app-shell {
-            padding: max(0.35rem, env(safe-area-inset-top)) max(0.45rem, env(safe-area-inset-right)) max(0.35rem, env(safe-area-inset-bottom)) max(0.45rem, env(safe-area-inset-left));
-            gap: 0;
-        }
-        body.full-size-mode .font-score {
-            font-size: clamp(8rem, min(68vh, 44vw), 32rem);
-        }
-
-        /* Tombol Keluar Full Size diposisikan di atas pembatas tengah agar tidak menutupi SET 0 */
-        .exit-fullsize-btn {
-            display: none;
-            position: fixed;
-            top: max(0.5rem, env(safe-area-inset-top));
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 45;
-            align-items: center;
-            gap: 0.25rem;
-            background: var(--vs-bg);
-            border: 1px solid var(--vs-border);
-            color: var(--vs-text);
-            padding: 0.22rem 0.6rem;
-            border-radius: 999px;
-            font-size: 0.62rem;
-            font-weight: 800;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-            opacity: 0.9;
-            transition: opacity 0.15s ease, transform 0.1s ease;
-        }
-        .exit-fullsize-btn:active {
-            transform: translateX(-50%) scale(0.95);
-        }
-        body.full-size-mode .exit-fullsize-btn {
-            display: inline-flex;
-        }
-
-        /* Toast Notification */
-        #toastNotification {
-            position: fixed;
-            bottom: 3.4rem;
-            left: 50%;
-            transform: translateX(-50%) translateY(15px);
-            background: var(--toast-bg);
-            border: 1px solid #334155;
-            color: var(--toast-text);
-            padding: 0.45rem 0.9rem;
-            border-radius: 999px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-            z-index: 90;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.22s ease, transform 0.22s ease;
-            white-space: nowrap;
-        }
-        #toastNotification.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        /* Penyesuaian Layar Lanskap Sempit (HP 640px - 860px) */
-        @media (max-width: 860px) {
-            .hide-compact {
-                display: none !important;
-            }
-            .sport-dropdown {
-                max-width: 155px;
-                font-size: 0.7rem;
-            }
-            .act-btn {
-                padding: 0 0.5rem;
-                font-size: 0.68rem;
-            }
-        }
-
-        /* Penyesuaian Layar Lanskap HP (Tinggi <= 460px) agar skor tidak pernah terpotong */
-        @media (max-height: 460px) {
-            .app-shell {
-                gap: 0.35rem;
-                padding-top: 0.35rem;
-                padding-bottom: 0.35rem;
-            }
-            .score-card {
-                padding: 0.45rem 0.7rem;
-                border-radius: 1rem;
-            }
-            .tap-hint {
-                display: none;
-            }
-            .font-score {
-                font-size: clamp(6rem, min(48vh, 34vw), 18rem);
-                line-height: 0.88;
-            }
-            body.full-size-mode .font-score {
-                font-size: clamp(7.5rem, min(64vh, 42vw), 22rem);
-                line-height: 0.88;
-            }
-        }
-
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #090d16; }
-        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
-    </style>
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F3F5F2;
+    }
+    @keyframes scanLine {
+      0% { top: 8%; opacity: 0.2; }
+      50% { top: 88%; opacity: 1; }
+      100% { top: 8%; opacity: 0.2; }
+    }
+    .animate-scan {
+      animation: scanLine 2.2s ease-in-out infinite;
+    }
+  </style>
 </head>
-<body>
+<body class="min-h-screen text-slate-800 flex justify-center">
 
-    <!-- MAIN APP LANDSCAPE CONTAINER -->
-    <div id="app" class="app-shell">
-        
-        <!-- TOMBOL KELUAR MODE FULL SIZE -->
-        <button id="btnExitFullSize" onclick="toggleFullSizeMode()" title="Kembalikan Bar Navigasi & Browser" class="exit-fullsize-btn">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-            <span>Menu</span>
+  <!-- Mobile-First App Container -->
+  <div class="w-full max-w-md bg-cream-50 min-h-screen shadow-2xl flex flex-col relative border-x border-slate-200/70">
+
+    <!-- Top App Header (Sticky / Freeze saat scroll) -->
+    <header class="sticky top-0 z-30 bg-gradient-to-br from-sage-600 via-sage-500 to-teal-600 text-white px-4 pt-5 pb-4 rounded-b-3xl shadow-lg">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 shrink-0 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-inner border border-white/30">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-base font-extrabold tracking-tight leading-none truncate">Cek Jajan</h1>
+              <span class="shrink-0 text-[9px] font-extrabold tracking-wider bg-amber-300 text-amber-950 px-1.5 py-0.5 rounded-full">V.1.1</span>
+            </div>
+            <p class="text-[11px] text-emerald-50/90 mt-1 truncate">Kenali makananmu sebelum dimakan</p>
+          </div>
+        </div>
+
+        <!-- Tombol Pengaturan API Key & Install App -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnInstallPwa" type="button" onclick="triggerInstallApp()" class="px-2.5 py-2 rounded-xl bg-white text-sage-700 hover:bg-emerald-50 border border-white text-[11px] font-extrabold flex items-center gap-1 shadow-sm transition active:scale-95" title="Pasang Aplikasi ke Layar Utama HP">
+            <span>📲</span>
+            <span class="hidden sm:inline">Install</span>
+          </button>
+          <button id="btnOpenApiModal" type="button" onclick="toggleApiKeyModal(true)" class="px-2.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-[11px] font-bold flex items-center gap-1 transition active:scale-95" title="Atur Gemini API Key">
+            <span>🔑</span>
+            <span id="apiKeyStatusText">Set Key</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="mt-4 grid grid-cols-2 gap-1.5 bg-black/15 p-1 rounded-2xl backdrop-blur-sm">
+        <button id="tabScan" type="button" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-sage-700 shadow-sm transition flex items-center justify-center gap-1.5">
+          <span>📸</span>
+          <span>Pindai Snack</span>
         </button>
+        <button id="tabHistory" type="button" class="py-2.5 px-3 rounded-xl text-xs font-semibold text-white/90 hover:text-white transition flex items-center justify-center gap-1.5">
+          <span>🕒</span>
+          <span>Riwayat (<span id="historyCountBadge">0</span>)</span>
+        </button>
+      </div>
+    </header>
 
-        <!-- NON-BLOCKING PORTRAIT INFO BANNER -->
-        <div id="portraitBanner" class="portrait-banner">
-            <div style="display:flex; align-items:center; gap:0.4rem;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-                <span>Gunakan mode <strong>Lanskap</strong> di HP untuk tombol poin ekstra besar.</span>
-            </div>
-            <button onclick="document.getElementById('portraitBanner').classList.add('dismissed')" style="background:rgba(245,158,11,0.25); border:1px solid rgba(245,158,11,0.5); color:#fef3c7; border-radius:0.45rem; padding:0.12rem 0.45rem; font-size:0.65rem; font-weight:800; cursor:pointer;">Tutup</button>
-        </div>
-
-        <!-- HEADER TOP BAR -->
-        <header class="top-bar">
-            
-            <!-- Kiri: Dropdown Cabang Olahraga & Info Set -->
-            <div class="top-left">
-                <div class="sport-select-wrap" title="Pilih Jenis Permainan / Sistem Skor">
-                    <span id="sportIndicatorDot" class="sport-dot"></span>
-                    <select id="sportSelector" class="sport-dropdown" onchange="handleSportDropdownChange(this.value)">
-                        <optgroup label="Bulu Tangkis (Badminton)">
-                            <option value="badminton15" selected>Badminton • BWF 3×15</option>
-                            <option value="badminton21">Badminton • Klasik 3×21</option>
-                        </optgroup>
-                        <optgroup label="Olahraga Raket & Bola">
-                            <option value="tableTennis">Tenis Meja • 11 Poin</option>
-                            <option value="volleyball">Bola Voli • 25 Poin</option>
-                            <option value="takraw">Sepak Takraw • 21 Poin</option>
-                            <option value="tiebreak10">Padel / Tenis • Tie-Break 10</option>
-                            <option value="tiebreak7">Padel / Tenis • Tie-Break 7</option>
-                        </optgroup>
-                        <optgroup label="Lainnya">
-                            <option value="custom">Kustom (Atur Sendiri...)</option>
-                        </optgroup>
-                    </select>
-                    <svg class="sport-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-                </div>
-
-                <div class="rule-pill">
-                    <span style="color:var(--text-dim); font-weight:700;">Set</span>
-                    <span id="currentSetLabel" style="font-weight:900; color:var(--set-num-color);">1</span>
-                </div>
-            </div>
-
-            <!-- Kanan: Tombol Aksi Utama & Utilitas -->
-            <div class="top-right">
-                
-                <!-- Baca Skor -->
-                <button id="btnReadScore" onclick="readCurrentScore()" title="Baca Skor Saat Ini" class="act-btn" style="background:rgba(14, 165, 233, 0.15); color:#38bdf8; border:1px solid rgba(14, 165, 233, 0.35);">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                    <span>Baca Skor</span>
-                </button>
-
-                <!-- Peluit (Tahan) -->
-                <button id="btnWhistle" title="Tahan untuk membunyikan peluit" class="act-btn" style="background:rgba(245, 158, 11, 0.14); color:#fbbf24; border:1px solid rgba(245, 158, 11, 0.35);">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                    <span>Peluit</span>
-                </button>
-
-                <!-- Suara TTS Toggle -->
-                <button id="btnTTS" onclick="toggleTTS()" title="Suara Wasit Otomatis" class="act-btn" style="background:rgba(16, 185, 129, 0.14); color:#34d399; border:1px solid rgba(16, 185, 129, 0.35);">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
-                    <span id="ttsLabel">Suara: ON</span>
-                </button>
-
-                <!-- Pasang di HP (Otomatis muncul saat beforeinstallprompt siap) -->
-                <button id="btnInstallApp" style="display:none; background:rgba(99, 102, 241, 0.2); color:#a5b4fc; border:1px solid rgba(99, 102, 241, 0.4);" title="Instal Aplikasi ke HP" class="act-btn">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    <span>Instal App</span>
-                </button>
-
-                <!-- Ganti Tema (Gelap / Terang) -->
-                <button id="btnThemeToggle" onclick="toggleTheme()" title="Ganti Tema Gelap / Terang" class="icon-btn">
-                    <svg id="themeIconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-                    <svg id="themeIconMoon" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                </button>
-
-                <!-- Tukar Tempat -->
-                <button onclick="swapSides()" title="Tukar Sisi Lapangan" class="icon-btn">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
-                </button>
-
-                <!-- Full Size Tanpa Browser Bar -->
-                <button id="btnFullSize" onclick="toggleFullSizeMode()" title="Full Size Layar HP (Tanpa Bar Browser)" class="icon-btn">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
-                </button>
-
-                <!-- Pengaturan -->
-                <button onclick="openSettingsModal()" title="Pengaturan Pertandingan" class="icon-btn">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                </button>
-            </div>
-        </header>
-
-        <!-- MAIN SCOREBOARD COURT VIEW -->
-        <main class="court-grid">
-            
-            <!-- Center VS & Tension Divider -->
-            <div class="center-divider">
-                <button type="button" id="btnVsWhistle" class="vs-whistle-btn" title="Tekan & Tahan VS untuk Membunyikan Peluit">VS</button>
-                <div id="centerTensionBadge" class="hidden tension-pulse" style="background:linear-gradient(135deg, #f59e0b, #d97706); border:1px solid #fef3c7; color:#020617; font-weight:900; font-size:0.62rem; padding:0.18rem 0.6rem; border-radius:999px; letter-spacing:0.8px; box-shadow:0 6px 18px rgba(245,158,11,0.45); white-space:nowrap;">
-                    DEUCE
-                </div>
-            </div>
-
-            <!-- TEAM 1 CARD -->
-            <div id="cardP1" class="score-card glow-emerald serving-card">
-                
-                <!-- Top Card Bar -->
-                <div class="card-header">
-                    <div class="team-meta">
-                        <button onclick="openNameEditModal('p1')" class="team-name-btn" title="Ubah Nama Tim 1">
-                            <span id="p1Name" class="team-name-text">Tim 1</span>
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" style="flex-shrink:0;"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
-                        </button>
-
-                        <div id="p1ServeBadge" class="serve-pill">
-                            <svg width="10" height="10" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                            <span>SERVIS</span>
-                        </div>
-
-                        <div id="p1PointStatusBadge" class="hidden tension-pulse point-status-pill">
-                            GAME POINT
-                        </div>
-                    </div>
-
-                    <div class="set-counter-box">
-                        <span style="font-size:0.62rem; color:var(--text-dim); font-weight:800;">SET</span>
-                        <span id="p1Sets" style="font-size:1rem; font-weight:900; color:var(--set-num-color);">0</span>
-                    </div>
-                </div>
-
-                <!-- HUGE TOUCH TAP AREA INCREMENT POINT TIM 1 -->
-                <div onclick="addPoint('p1')" title="Ketuk untuk +1 Poin Tim 1" class="score-tap-zone">
-                    <span id="p1Score" class="font-score">0</span>
-                </div>
-
-                <!-- Bottom Card Bar -->
-                <div class="card-footer">
-                    <button onclick="minusPoint('p1')" title="Kurangi Poin Tim 1" class="minus-btn">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                        <span>-1 Poin</span>
-                    </button>
-
-                    <span class="tap-hint hide-compact">KETUK ANGKA +1</span>
-
-                    <div class="stat-badges">
-                        <span id="p1DiffBadge" class="mini-badge">SELISIH: 0</span>
-                        <span id="p1PositionHint" class="mini-badge">Kanan (Genap)</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TEAM 2 CARD -->
-            <div id="cardP2" class="score-card">
-                
-                <!-- Top Card Bar -->
-                <div class="card-header">
-                    <div class="set-counter-box">
-                        <span style="font-size:0.62rem; color:var(--text-dim); font-weight:800;">SET</span>
-                        <span id="p2Sets" style="font-size:1rem; font-weight:900; color:var(--set-num-color);">0</span>
-                    </div>
-
-                    <div class="team-meta" style="justify-content:flex-end;">
-                        <div id="p2PointStatusBadge" class="hidden tension-pulse point-status-pill">
-                            GAME POINT
-                        </div>
-
-                        <div id="p2ServeBadge" class="hidden serve-pill">
-                            <span>SERVIS</span>
-                            <svg width="10" height="10" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                        </div>
-
-                        <button onclick="openNameEditModal('p2')" class="team-name-btn" title="Ubah Nama Tim 2">
-                            <span id="p2Name" class="team-name-text">Tim 2</span>
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" style="flex-shrink:0;"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- HUGE TOUCH TAP AREA INCREMENT POINT TIM 2 -->
-                <div onclick="addPoint('p2')" title="Ketuk untuk +1 Poin Tim 2" class="score-tap-zone">
-                    <span id="p2Score" class="font-score">0</span>
-                </div>
-
-                <!-- Bottom Card Bar -->
-                <div class="card-footer">
-                    <div class="stat-badges">
-                        <span id="p2PositionHint" class="mini-badge">Kanan (Genap)</span>
-                        <span id="p2DiffBadge" class="mini-badge">SELISIH: 0</span>
-                    </div>
-
-                    <span class="tap-hint hide-compact">KETUK ANGKA +1</span>
-
-                    <button onclick="minusPoint('p2')" title="Kurangi Poin Tim 2" class="minus-btn">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                        <span>-1 Poin</span>
-                    </button>
-                </div>
-            </div>
-
-        </main>
-
-        <!-- FOOTER BOTTOM DISPLAY BAR -->
-        <footer class="bottom-bar">
-            
-            <!-- Status Selisih -->
-            <div style="display:flex; align-items:center; gap:0.45rem; min-width:0; overflow:hidden;">
-                <span class="hide-compact" style="font-size:0.64rem; color:var(--text-dim); font-weight:800; text-transform:uppercase; letter-spacing:0.8px; flex-shrink:0;">Status:</span>
-                <div style="padding:0.28rem 0.65rem; border-radius:0.65rem; background:var(--pill-bg); border:1px solid var(--pill-border); display:flex; align-items:center; gap:0.35rem; min-width:0; overflow:hidden;">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" style="flex-shrink:0;"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/></svg>
-                    <span id="pointLeadText" style="font-weight:900; font-size:0.74rem; color:var(--lead-neutral); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">SKOR SERI (0)</span>
-                </div>
-            </div>
-
-            <!-- Kontrol Global -->
-            <div style="display:flex; align-items:center; gap:0.35rem; flex-shrink:0;">
-                <button id="btnUndo" onclick="undoLastAction()" class="act-btn" style="background:var(--btn-sec-bg); color:var(--btn-sec-text); border:1px solid var(--btn-sec-border);">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
-                    <span>Undo</span>
-                </button>
-
-                <button id="btnResetGame" onclick="openResetConfirmModal()" class="act-btn" style="background:rgba(239, 68, 68, 0.14); color:#f87171; border:1px solid rgba(239, 68, 68, 0.35);">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                    <span>Reset Game</span>
-                </button>
-            </div>
-        </footer>
-
-    </div>
-
-    <!-- TOAST FEEDBACK -->
-    <div id="toastNotification"></div>
-
-    <!-- MODAL 1: EDIT TEAM NAME -->
-    <div id="nameEditModal" class="hidden" style="position:fixed; inset:0; z-index:60; background:rgba(2, 6, 23, 0.78); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1rem;">
-        <div class="modal-box" style="background:#0f172a; border:1px solid #1e293b; width:100%; max-width:360px; border-radius:1.25rem; padding:1.2rem; display:flex; flex-direction:column; gap:0.9rem; box-shadow:0 25px 50px -12px rgba(0, 0, 0, 0.6);">
-            <div class="modal-divider" style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #1e293b; padding-bottom:0.65rem;">
-                <h3 id="nameEditModalTitle" class="modal-title" style="font-weight:800; font-size:0.95rem; color:#ffffff;">Ubah Nama Tim</h3>
-                <button onclick="closeNameEditModal()" style="background:none; border:none; color:#94a3b8; cursor:pointer;">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
-            </div>
-
+    <!-- Modal Pengaturan API Key -->
+    <div id="apiKeyModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-base">🔑</span>
             <div>
-                <label class="modal-subtext" style="display:block; font-size:0.75rem; font-weight:700; color:#94a3b8; margin-bottom:0.4rem;">Nama Baru:</label>
-                <input type="text" id="inputModalTeamName" class="modal-input" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.75rem; padding:0.6rem 0.8rem; color:#ffffff; font-weight:800; font-size:0.9rem; outline:none;" placeholder="Masukkan nama tim..." autofocus>
+              <h3 class="text-sm font-extrabold text-slate-800">Google Gemini API Key</h3>
+              <p class="text-[11px] text-slate-500">Tersimpan aman di browser perangkat ini</p>
             </div>
-
-            <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
-                <button onclick="closeNameEditModal()" style="padding:0.5rem 1rem; background:#1e293b; color:#cbd5e1; font-weight:800; border-radius:0.75rem; border:none; cursor:pointer; font-size:0.75rem;">Batal</button>
-                <button onclick="saveNameFromModal()" style="padding:0.5rem 1.2rem; background:#f59e0b; color:#020617; font-weight:900; border-radius:0.75rem; border:none; cursor:pointer; font-size:0.75rem;">Simpan Nama</button>
-            </div>
+          </div>
+          <button type="button" onclick="toggleApiKeyModal(false)" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-2 py-1">✕</button>
         </div>
+
+        <div class="space-y-2">
+          <label for="apiKeyInput" class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Masukkan API Key dari Google AI Studio</label>
+          <input
+            type="password"
+            id="apiKeyInput"
+            placeholder="Tempel kode API key (AIza... / AQ...)"
+            class="w-full px-3.5 py-2.5 rounded-2xl text-xs font-mono text-slate-800 bg-slate-50 border border-slate-200 focus:outline-none focus:border-sage-500 focus:bg-white"
+          />
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            Belum punya? Dapatkan gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-sage-600 font-bold underline">aistudio.google.com/apikey</a>.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" onclick="removeSavedApiKey()" class="py-2.5 px-3 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 transition">
+            Hapus
+          </button>
+          <button type="button" onclick="saveApiKeyFromModal()" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-sage-600 hover:bg-sage-700 shadow-sm transition">
+            Simpan API Key
+          </button>
+        </div>
+      </div>
     </div>
 
-    <!-- MODAL 2: RESET CONFIRMATION -->
-    <div id="resetModal" class="hidden" style="position:fixed; inset:0; z-index:60; background:rgba(2, 6, 23, 0.78); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1rem;">
-        <div class="modal-box" style="background:#0f172a; border:1px solid #1e293b; width:100%; max-width:340px; border-radius:1.25rem; padding:1.2rem; display:flex; flex-direction:column; align-items:center; text-align:center; gap:0.85rem;">
-            <div style="width:44px; height:44px; border-radius:999px; background:rgba(239, 68, 68, 0.12); border:1px solid rgba(239, 68, 68, 0.35); color:#f87171; display:flex; align-items:center; justify-content:center;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            </div>
+    <!-- Modal Panduan Install ke HP (Android & iOS) -->
+    <div id="installGuideModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center text-lg">📲</span>
             <div>
-                <h3 class="modal-title" style="font-weight:800; font-size:1.05rem; color:#ffffff;">Reset Seluruh Game?</h3>
-                <p class="modal-subtext" style="font-size:0.75rem; color:#94a3b8; margin-top:0.25rem; line-height:1.4;">Seluruh poin, set, dan giliran servis akan diulang dari awal (0 - 0).</p>
+              <h3 class="text-sm font-extrabold text-slate-800">Install ke Layar Utama HP</h3>
+              <p class="text-[11px] text-slate-500">Buka aplikasi layar penuh seperti app asli</p>
             </div>
-            <div style="display:flex; align-items:center; gap:0.5rem; width:100%;">
-                <button onclick="closeResetConfirmModal()" style="flex:1; padding:0.55rem; background:#1e293b; color:#cbd5e1; border-radius:0.75rem; border:none; font-weight:800; font-size:0.75rem; cursor:pointer;">Batal</button>
-                <button onclick="confirmResetGame()" style="flex:1; padding:0.55rem; background:#dc2626; color:#ffffff; border-radius:0.75rem; border:none; font-weight:900; font-size:0.75rem; cursor:pointer;">Ya, Reset</button>
-            </div>
+          </div>
+          <button type="button" onclick="toggleInstallGuideModal(false)" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-2 py-1">✕</button>
         </div>
+
+        <!-- Panduan Otomatis (Jika browser mendukung prompt langsung) -->
+        <div id="nativeInstallPromptBox" class="hidden p-3.5 rounded-2xl bg-sage-50 border border-sage-200 space-y-2.5">
+          <p class="text-xs text-slate-700 leading-relaxed">
+            Perangkat kamu mendukung instalasi langsung satu klik ke layar utama!
+          </p>
+          <button type="button" onclick="executeNativeInstall()" class="w-full py-2.5 px-4 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-sm transition">
+            Pasang Sekarang
+          </button>
+        </div>
+
+        <!-- Panduan Manual Android & iOS -->
+        <div class="space-y-2.5 text-xs text-slate-700">
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <p class="font-extrabold text-slate-800 flex items-center gap-1.5"><span>🤖</span> Pengguna Android (Chrome):</p>
+            <ol class="list-decimal list-inside text-[11px] text-slate-600 space-y-0.5 leading-relaxed">
+              <li>Ketuk ikon titik tiga (<strong>⋮</strong>) di pojok kanan atas Chrome.</li>
+              <li>Pilih <strong>"Tambahkan ke Layar utama"</strong> atau <strong>"Install app"</strong>.</li>
+              <li>Ketuk <strong>Install / Tambahkan</strong> untuk konfirmasi.</li>
+            </ol>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <p class="font-extrabold text-slate-800 flex items-center gap-1.5"><span>🍎</span> Pengguna iPhone / iPad (Safari):</p>
+            <ol class="list-decimal list-inside text-[11px] text-slate-600 space-y-0.5 leading-relaxed">
+              <li>Ketuk tombol <strong>Bagikan / Share</strong> (ikon kotak dengan panah ke atas) di bagian bawah Safari.</li>
+              <li>Gulir ke bawah dan pilih <strong>"Tambahkan ke Layar Utama"</strong> (Add to Home Screen).</li>
+              <li>Ketuk <strong>Tambah (Add)</strong> di pojok kanan atas.</li>
+            </ol>
+          </div>
+
+          <!-- Generator Ikon PNG Resmi untuk Admin/Developer -->
+          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200/80 space-y-2">
+            <p class="font-extrabold text-amber-900 text-[11px]">🛠️ Setup GitHub Pages (Wajib untuk WebAPK):</p>
+            <p class="text-[10px] text-amber-800 leading-relaxed">
+              Agar Android menginstalnya sebagai <strong>Aplikasi Penuh</strong> (bukan shortcut), unduh 2 ikon PNG ini lalu upload ke folder GitHub yang sama dengan <code>index.html</code>:
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="downloadGeneratedIcon(192)" class="py-1.5 px-2.5 rounded-xl bg-white border border-amber-300 text-amber-900 text-[11px] font-bold hover:bg-amber-100 transition">
+                ⬇️ icon-192.png
+              </button>
+              <button type="button" onclick="downloadGeneratedIcon(512)" class="py-1.5 px-2.5 rounded-xl bg-white border border-amber-300 text-amber-900 text-[11px] font-bold hover:bg-amber-100 transition">
+                ⬇️ icon-512.png
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" onclick="toggleInstallGuideModal(false)" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+          Mengerti
+        </button>
+      </div>
     </div>
 
-    <!-- MODAL 3: MATCH SETTINGS -->
-    <div id="settingsModal" class="hidden" style="position:fixed; inset:0; z-index:60; background:rgba(2, 6, 23, 0.78); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1rem;">
-        <div class="modal-box" style="background:#0f172a; border:1px solid #1e293b; width:100%; max-width:430px; max-height:92dvh; overflow-y:auto; border-radius:1.25rem; padding:1.15rem; display:flex; flex-direction:column; gap:0.85rem;">
-            <div class="modal-divider" style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #1e293b; padding-bottom:0.6rem;">
-                <h3 class="modal-title" style="font-weight:800; font-size:1rem; color:#ffffff;">Pengaturan Pertandingan</h3>
-                <button onclick="closeSettingsModal()" style="background:none; border:none; color:#94a3b8; cursor:pointer;">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
-            </div>
-
-            <div style="display:flex; flex-direction:column; gap:0.7rem; font-size:0.75rem;">
-                <div>
-                    <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Tema Tampilan Papan Skor:</label>
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
-                        <button type="button" id="btnThemeDark" onclick="setTheme('dark')" style="padding:0.48rem; border:1px solid #10b981; background:rgba(16, 185, 129, 0.15); color:#34d399; font-weight:800; border-radius:0.6rem; cursor:pointer;">
-                            🌙 Tema Gelap (Indoor)
-                        </button>
-                        <button type="button" id="btnThemeLight" onclick="setTheme('light')" style="padding:0.48rem; border:1px solid #334155; background:#020617; color:#94a3b8; font-weight:800; border-radius:0.6rem; cursor:pointer;">
-                            ☀️ Tema Terang (Outdoor)
-                        </button>
-                    </div>
-                </div>
-
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
-                    <div>
-                        <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Nama Tim 1:</label>
-                        <input type="text" id="settingP1Name" class="modal-input" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.6rem; padding:0.48rem; color:#ffffff; font-weight:700; outline:none;" placeholder="Tim 1">
-                    </div>
-                    <div>
-                        <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Nama Tim 2:</label>
-                        <input type="text" id="settingP2Name" class="modal-input" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.6rem; padding:0.48rem; color:#ffffff; font-weight:700; outline:none;" placeholder="Tim 2">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Preset Cabang Olahraga:</label>
-                    <select id="settingPresetSport" class="modal-input" onchange="applyPresetInSettings()" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.6rem; padding:0.48rem; color:#ffffff; font-weight:700; outline:none;">
-                        <option value="badminton15">Badminton • BWF 3×15 (Deuce 14-14 • Cap 21)</option>
-                        <option value="badminton21">Badminton • Klasik 3×21 (Deuce 20-20 • Cap 30)</option>
-                        <option value="tableTennis">Tenis Meja • 11 Poin (Servis tiap 2 poin)</option>
-                        <option value="volleyball">Bola Voli • 25 Poin (Best of 5)</option>
-                        <option value="takraw">Sepak Takraw • 21 Poin (Cap 25)</option>
-                        <option value="tiebreak10">Padel / Tenis • Super Tie-Break 10 Poin</option>
-                        <option value="tiebreak7">Padel / Tenis • Tie-Break 7 Poin</option>
-                        <option value="custom">Kustom (Atur Target, Set & Servis di bawah)</option>
-                    </select>
-                </div>
-
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
-                    <div>
-                        <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Target Poin Menang:</label>
-                        <input type="number" id="settingTargetPoints" class="modal-input" min="1" max="99" value="15" oninput="markCustomPreset()" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.6rem; padding:0.48rem; color:#ffffff; font-weight:700; outline:none;">
-                    </div>
-                    <div>
-                        <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Batas Maksimal (Cap):</label>
-                        <input type="number" id="settingPointCap" class="modal-input" min="0" max="99" value="21" placeholder="0 = Tanpa batas" oninput="markCustomPreset()" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.6rem; padding:0.48rem; color:#ffffff; font-weight:700; outline:none;">
-                    </div>
-                </div>
-
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
-                    <div>
-                        <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Format Set (Best of):</label>
-                        <select id="settingMaxSets" class="modal-input" oninput="markCustomPreset()" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.6rem; padding:0.48rem; color:#ffffff; font-weight:700; outline:none;">
-                            <option value="1">1 Set Langsung</option>
-                            <option value="3" selected>Best of 3 Sets</option>
-                            <option value="5">Best of 5 Sets</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Aturan Giliran Servis:</label>
-                        <select id="settingServeRule" class="modal-input" oninput="markCustomPreset()" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.6rem; padding:0.48rem; color:#ffffff; font-weight:700; outline:none;">
-                            <option value="rally">Pemenang Poin Servis (Badminton/Voli)</option>
-                            <option value="alternate2">Ganti Tiap 2 Poin (Tenis Meja)</option>
-                            <option value="tiebreak">Tie-Break Tenis (1 lalu tiap 2 poin)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Servis Pertama Pertandingan:</label>
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
-                        <button type="button" id="btnServerP1" onclick="setInitialServer('p1')" style="padding:0.48rem; border:1px solid #f59e0b; background:rgba(245, 158, 11, 0.15); color:#fbbf24; font-weight:800; border-radius:0.6rem; cursor:pointer;">
-                            <span id="btnServerP1Label">Tim 1</span>
-                        </button>
-                        <button type="button" id="btnServerP2" onclick="setInitialServer('p2')" style="padding:0.48rem; border:1px solid #334155; background:#020617; color:#94a3b8; font-weight:800; border-radius:0.6rem; cursor:pointer;">
-                            <span id="btnServerP2Label">Tim 2</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="modal-divider" style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #1e293b; padding-top:0.65rem;">
-                <button onclick="document.getElementById('settingsModal').classList.add('hidden'); triggerManualInstallGuide();" style="padding:0.45rem 0.75rem; background:rgba(99, 102, 241, 0.18); color:#a5b4fc; border:1px solid rgba(99, 102, 241, 0.35); font-weight:800; border-radius:0.65rem; cursor:pointer; font-size:0.72rem;">Cara Instal di HP</button>
-                <button onclick="closeSettingsModal()" style="padding:0.48rem 1.2rem; background:#f59e0b; color:#020617; font-weight:900; border-radius:0.7rem; border:none; cursor:pointer; font-size:0.75rem;">Simpan & Terapkan</button>
-            </div>
-        </div>
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="hidden mx-4 mt-3 px-4 py-3 rounded-2xl bg-slate-800 text-white text-xs font-medium shadow-lg flex items-center justify-between gap-2 transition-all">
+      <span id="toastMessage">Pesan notifikasi</span>
+      <button type="button" onclick="hideToast()" class="text-slate-300 hover:text-white font-bold px-1">✕</button>
     </div>
 
-    <!-- MODAL 4: WINNER CELEBRATION -->
-    <div id="winnerModal" class="hidden" style="position:fixed; inset:0; z-index:70; background:rgba(2, 6, 23, 0.88); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:1rem;">
-        <div class="modal-box" style="background:#0f172a; border:2px solid rgba(245, 158, 11, 0.5); width:100%; max-width:350px; border-radius:1.5rem; padding:1.35rem; text-align:center; display:flex; flex-direction:column; align-items:center; gap:0.9rem; box-shadow:0 25px 50px -12px rgba(245, 158, 11, 0.3);">
-            <div style="width:64px; height:64px; background:rgba(245, 158, 11, 0.12); border:2px solid rgba(245, 158, 11, 0.4); border-radius:999px; display:flex; align-items:center; justify-content:center; color:#fbbf24;">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-            </div>
+    <!-- MAIN VIEW 1: PINDAI SNACK -->
+    <main id="viewScan" class="flex-1 px-4 pt-4 pb-10 space-y-4">
 
-            <div>
-                <span style="font-size:0.65rem; font-weight:900; letter-spacing:2px; color:#f59e0b; text-transform:uppercase;">PEMENANG PERTANDINGAN</span>
-                <h2 id="winnerName" class="modal-title" style="font-size:1.6rem; font-weight:900; color:#ffffff; margin-top:0.15rem;">Tim 1</h2>
-            </div>
+      <!-- 1. Profil Pengguna -->
+      <section class="bg-white rounded-3xl p-4 shadow-sm border border-cream-200 space-y-3.5">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-sm">👤</span>
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Profil</h2>
+          </div>
+        </div>
 
-            <div id="winnerScoreDetail" class="modal-input" style="background:#020617; border:1px solid #1e293b; border-radius:0.85rem; padding:0.45rem 0.9rem; width:100%; font-size:0.78rem; font-weight:700; color:#cbd5e1;">
-                Skor Set: 2 - 1
-            </div>
-
-            <button onclick="restartMatchAfterWin()" style="width:100%; padding:0.7rem; background:linear-gradient(to right, #f59e0b, #d97706); color:#020617; font-weight:900; border-radius:0.9rem; border:none; cursor:pointer; font-size:0.82rem; letter-spacing:1px; text-transform:uppercase;">
-                Main Lagi
+        <!-- Rentang Usia (Kategori Indonesia) -->
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Kategori Usia</label>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="ageSelectorContainer">
+            <button type="button" data-age="Bayi (0–1 Tahun)" class="age-btn py-2 px-2.5 rounded-2xl text-left border border-slate-200 bg-slate-50 text-slate-600 hover:border-sage-500 transition">
+              <div class="text-xs font-bold leading-tight">👶 Bayi</div>
+              <div class="text-[10px] opacity-80 mt-0.5">0–1 tahun</div>
             </button>
+            <button type="button" data-age="Balita (1–5 Tahun)" class="age-btn py-2 px-2.5 rounded-2xl text-left border border-slate-200 bg-slate-50 text-slate-600 hover:border-sage-500 transition">
+              <div class="text-xs font-bold leading-tight">🧒 Balita</div>
+              <div class="text-[10px] opacity-80 mt-0.5">1–5 tahun</div>
+            </button>
+            <button type="button" data-age="Anak (5–11 Tahun)" class="age-btn py-2 px-2.5 rounded-2xl text-left border border-slate-200 bg-slate-50 text-slate-600 hover:border-sage-500 transition">
+              <div class="text-xs font-bold leading-tight">🎒 Anak</div>
+              <div class="text-[10px] opacity-80 mt-0.5">5–11 tahun</div>
+            </button>
+            <button type="button" data-age="Remaja (10–19 Tahun)" class="age-btn py-2 px-2.5 rounded-2xl text-left border border-slate-200 bg-slate-50 text-slate-600 hover:border-sage-500 transition">
+              <div class="text-xs font-bold leading-tight">🧑 Remaja</div>
+              <div class="text-[10px] opacity-80 mt-0.5">10–19 tahun</div>
+            </button>
+            <button type="button" data-age="Dewasa (19–59 Tahun)" class="age-btn py-2 px-2.5 rounded-2xl text-left border border-slate-200 bg-slate-50 text-slate-600 hover:border-sage-500 transition">
+              <div class="text-xs font-bold leading-tight">💼 Dewasa</div>
+              <div class="text-[10px] opacity-80 mt-0.5">19–59 tahun</div>
+            </button>
+            <button type="button" data-age="Lansia (60+ Tahun)" class="age-btn py-2 px-2.5 rounded-2xl text-left border border-slate-200 bg-slate-50 text-slate-600 hover:border-sage-500 transition">
+              <div class="text-xs font-bold leading-tight">👴 Lansia</div>
+              <div class="text-[10px] opacity-80 mt-0.5">60+ tahun</div>
+            </button>
+          </div>
         </div>
-    </div>
 
-    <!-- MODAL 5: CARA PASANG DI HP -->
-    <div id="installGuideModal" class="hidden" style="position:fixed; inset:0; z-index:80; background:rgba(2, 6, 23, 0.85); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1rem;">
-        <div class="modal-box" style="background:#0f172a; border:1px solid #334155; width:100%; max-width:430px; border-radius:1.25rem; padding:1.15rem; display:flex; flex-direction:column; gap:0.8rem;">
-            <div class="modal-divider" style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #1e293b; padding-bottom:0.6rem;">
-                <h3 class="modal-title" style="font-weight:800; font-size:0.95rem; color:#ffffff;">Pasang ke Layar Utama HP</h3>
-                <button onclick="document.getElementById('installGuideModal').classList.add('hidden')" style="background:none; border:none; color:#94a3b8; cursor:pointer;">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <!-- Jenis Kelamin -->
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Jenis Kelamin</label>
+          <div class="grid grid-cols-2 gap-2" id="genderSelectorContainer">
+            <button type="button" data-gender="Laki-laki" class="gender-btn py-2.5 px-3 rounded-2xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-sage-500 transition flex items-center justify-center gap-1.5">
+              <span>👦</span>
+              <span>Laki-laki</span>
+            </button>
+            <button type="button" data-gender="Perempuan" class="gender-btn py-2.5 px-3 rounded-2xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-sage-500 transition flex items-center justify-center gap-1.5">
+              <span>👧</span>
+              <span>Perempuan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kondisi Khusus Perempuan (Muncul saat Perempuan dipilih) -->
+        <div id="femaleConditionWrapper" class="hidden pt-0.5">
+          <label class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Kondisi Khusus</label>
+          <div class="grid grid-cols-3 gap-2" id="femaleConditionContainer">
+            <button type="button" data-condition="Normal" class="condition-btn active py-2 px-2 rounded-2xl text-xs font-extrabold border-2 border-sage-500 bg-sage-50 text-sage-700 shadow-sm transition">
+              ✨ Normal
+            </button>
+            <button type="button" data-condition="Ibu Hamil" class="condition-btn py-2 px-2 rounded-2xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-sage-500 transition">
+              🤰 Ibu Hamil
+            </button>
+            <button type="button" data-condition="Ibu Menyusui" class="condition-btn py-2 px-2 rounded-2xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-sage-500 transition">
+              🤱 Menyusui
+            </button>
+          </div>
+        </div>
+
+        <!-- Riwayat Alergi -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Riwayat Alergi (Opsional)</label>
+            <span id="allergyActiveLabel" class="text-[11px] font-medium text-sage-600">Tidak ada alergi dipilih</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="allergyContainer">
+            <button type="button" data-allergy="Susu" class="allergy-btn py-2 px-3 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition">
+              🥛 Susu
+            </button>
+            <button type="button" data-allergy="Kacang" class="allergy-btn py-2 px-3 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition">
+              🥜 Kacang
+            </button>
+            <button type="button" data-allergy="Gluten" class="allergy-btn py-2 px-3 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition">
+              🌾 Gluten
+            </button>
+            <button type="button" data-allergy="Telur" class="allergy-btn py-2 px-3 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition">
+              🥚 Telur
+            </button>
+            <button type="button" data-allergy="Kedelai" class="allergy-btn py-2 px-3 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition">
+              🫘 Kedelai
+            </button>
+            <button type="button" data-allergy="Makanan Laut" class="allergy-btn py-2 px-3 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition">
+              🦐 Makanan Laut
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Scan / Upload Foto Komposisi atau Makanan -->
+      <section class="bg-white rounded-3xl p-4 shadow-sm border border-cream-200 space-y-3.5">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-sm">📷</span>
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Foto Kemasan atau Makanan Langsung</h2>
+            <p class="text-[11px] text-slate-500">Bisa foto label komposisi maupun foto jajanan/makanan langsung</p>
+          </div>
+        </div>
+
+        <!-- Input Nama Produk (Opsional) -->
+        <div>
+          <label for="productNameInput" class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+            Nama Makanan / Produk (Opsional)
+          </label>
+          <input
+            type="text"
+            id="productNameInput"
+            placeholder="Contoh: Cilok Kuah, Pisang Goreng, Biskuit Marie..."
+            class="w-full px-3.5 py-2.5 rounded-2xl text-xs font-medium text-slate-800 bg-slate-50 border border-slate-200 focus:outline-none focus:border-sage-500 focus:bg-white transition placeholder:text-slate-400"
+          />
+          <p class="text-[10px] text-slate-400 mt-1">Membantu AI mengenali jenis makanan atau merek kemasan secara lebih akurat.</p>
+        </div>
+
+        <!-- Hidden File Inputs untuk Mode Scan Kamera & Upload Galeri -->
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" />
+        <input type="file" id="galleryInput" accept="image/*" class="hidden" />
+
+        <!-- Area Pilihan Scan / Upload & Preview -->
+        <div id="uploadDropzone" class="rounded-3xl border-2 border-dashed border-sage-500/40 bg-sage-50/50 p-4 text-center transition">
+          <!-- Default State: 2 Tombol Pilihan Mode -->
+          <div id="emptyUploadState" class="py-2 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-white shadow-sm border border-sage-100 mx-auto flex items-center justify-center text-sage-600">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-slate-800">Ambil Foto Label atau Makanan</p>
+              <p class="text-xs text-slate-500 mt-0.5">Mendukung foto label gizi maupun foto makanan langsung (tanpa kemasan)</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button
+                type="button"
+                onclick="document.getElementById('cameraInput').click()"
+                class="py-3 px-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-sm transition flex flex-col items-center justify-center gap-1"
+              >
+                <span class="text-base">📷</span>
+                <span>Scan Kamera</span>
+              </button>
+              <button
+                type="button"
+                onclick="document.getElementById('galleryInput').click()"
+                class="py-3 px-3 rounded-2xl bg-white hover:bg-cream-100 text-sage-800 border border-sage-300 text-xs font-bold shadow-sm transition flex flex-col items-center justify-center gap-1"
+              >
+                <span class="text-base">🖼️</span>
+                <span>Upload Galeri</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Image Preview State -->
+          <div id="previewUploadState" class="hidden relative">
+            <img id="imagePreview" src="" alt="Preview Komposisi Kemasan" class="w-full max-h-56 object-contain rounded-2xl mx-auto bg-slate-900/5" />
+            <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-600 px-1">
+              <span id="compressionBadge" class="inline-flex items-center gap-1 font-medium text-sage-700 bg-sage-100 px-2.5 py-0.5 rounded-full">
+                ⚡ Siap dipindai AI
+              </span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="document.getElementById('cameraInput').click()" class="font-bold text-sage-700 hover:underline">
+                  Scan Ulang
                 </button>
+                <span class="text-slate-300">|</span>
+                <button type="button" onclick="document.getElementById('galleryInput').click()" class="font-bold text-sage-700 hover:underline">
+                  Ganti File
+                </button>
+              </div>
             </div>
-            <div class="modal-subtext" style="font-size:0.78rem; color:#cbd5e1; line-height:1.5; display:flex; flex-direction:column; gap:0.55rem;">
-                <p><strong>1. Android (Google Chrome):</strong><br>Ketuk ikon <strong>titik tiga (⋮)</strong> di pojok kanan atas browser, lalu pilih <strong>"Tambahkan ke layar utama"</strong> (<em>Add to Home screen</em>) atau <strong>"Instal aplikasi"</strong>.</p>
-                <p><strong>2. iPhone / iPad (Safari):</strong><br>Ketuk ikon <strong>Bagikan (Share)</strong> di bawah layar, lalu gulir dan pilih <strong>"Tambah ke Layar Utama"</strong> (<em>Add to Home Screen</em>).</p>
-                <div style="padding-top:0.25rem; border-top:1px dashed #334155; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
-                    <span style="font-size:0.7rem; color:#94a3b8;">Butuh file ikon PNG 192 & 512 untuk repo GitHub?</span>
-                    <button type="button" onclick="downloadPWAIcons()" style="padding:0.35rem 0.65rem; background:#1e293b; color:#38bdf8; border:1px solid #334155; border-radius:0.5rem; font-size:0.68rem; font-weight:800; cursor:pointer; white-space:nowrap;">Unduh Ikon PNG</button>
-                </div>
-            </div>
-            <button onclick="document.getElementById('installGuideModal').classList.add('hidden')" style="width:100%; padding:0.5rem; background:#059669; color:#ffffff; font-weight:800; border-radius:0.7rem; border:none; cursor:pointer; font-size:0.78rem;">Mengerti</button>
+          </div>
         </div>
-    </div>
 
-    <!-- JAVASCRIPT APPLICATION LOGIC -->
-    <script>
-        const SPORT_PRESETS = {
-            badminton15: {
-                label: 'Badminton (BWF 3×15)',
-                sportCategory: 'badminton',
-                targetPoints: 15,
-                pointCap: 21,
-                intervalPoint: 8,
-                maxSets: 3,
-                serveRule: 'rally',
-                showCourtPos: true,
-                themeColor: '#10b981',
-                glowClass: 'glow-emerald'
-            },
-            badminton21: {
-                label: 'Badminton (Klasik 3×21)',
-                sportCategory: 'badminton',
-                targetPoints: 21,
-                pointCap: 30,
-                intervalPoint: 11,
-                maxSets: 3,
-                serveRule: 'rally',
-                showCourtPos: true,
-                themeColor: '#0ea5e9',
-                glowClass: 'glow-blue'
-            },
-            tableTennis: {
-                label: 'Tenis Meja (11 Poin)',
-                sportCategory: 'tableTennis',
-                targetPoints: 11,
-                pointCap: null,
-                intervalPoint: null,
-                maxSets: 5,
-                serveRule: 'alternate2',
-                showCourtPos: false,
-                themeColor: '#ef4444',
-                glowClass: 'glow-red'
-            },
-            volleyball: {
-                label: 'Bola Voli (25 Poin)',
-                sportCategory: 'volleyball',
-                targetPoints: 25,
-                pointCap: null,
-                intervalPoint: null,
-                maxSets: 5,
-                serveRule: 'rally',
-                showCourtPos: false,
-                themeColor: '#3b82f6',
-                glowClass: 'glow-blue'
-            },
-            takraw: {
-                label: 'Sepak Takraw (21 Poin)',
-                sportCategory: 'takraw',
-                targetPoints: 21,
-                pointCap: 25,
-                intervalPoint: null,
-                maxSets: 3,
-                serveRule: 'rally',
-                showCourtPos: false,
-                themeColor: '#f59e0b',
-                glowClass: 'glow-amber'
-            },
-            tiebreak10: {
-                label: 'Super Tie-Break (10 Poin)',
-                sportCategory: 'tiebreak',
-                targetPoints: 10,
-                pointCap: null,
-                intervalPoint: null,
-                maxSets: 1,
-                serveRule: 'tiebreak',
-                showCourtPos: false,
-                themeColor: '#10b981',
-                glowClass: 'glow-emerald'
-            },
-            tiebreak7: {
-                label: 'Tie-Break (7 Poin)',
-                sportCategory: 'tiebreak',
-                targetPoints: 7,
-                pointCap: null,
-                intervalPoint: null,
-                maxSets: 3,
-                serveRule: 'tiebreak',
-                showCourtPos: false,
-                themeColor: '#10b981',
-                glowClass: 'glow-emerald'
-            }
-        };
+        <!-- Analyze CTA Button -->
+        <button id="btnAnalyze" type="button" disabled class="w-full py-3.5 px-4 rounded-2xl font-bold text-sm text-white bg-slate-300 cursor-not-allowed shadow-sm transition flex items-center justify-center gap-2">
+          <span>🔍</span>
+          <span>Analisis Makanan / Komposisi</span>
+        </button>
+      </section>
 
-        let state = {
-            theme: 'dark',
-            presetKey: 'badminton15',
-            sportLabel: 'Badminton (BWF 3×15)',
-            sportCategory: 'badminton',
-            serveRule: 'rally',
-            showCourtPos: true,
-            targetPoints: 15,
-            pointCap: 21,
-            intervalPoint: 8,
-            maxSets: 3,
-            currentSet: 1,
-            p1: { name: 'Tim 1', score: 0, setsWon: 0 },
-            p2: { name: 'Tim 2', score: 0, setsWon: 0 },
-            server: 'p1',
-            initialServer: 'p1',
-            ttsEnabled: true,
-            intervalAnnouncedThisSet: false,
-            setHistory: [],
-            undoStack: [],
-            editingPlayerKey: null
-        };
+      <!-- Loading Scanner State -->
+      <section id="loadingCard" class="hidden bg-white rounded-3xl p-5 shadow-md border border-sage-200 text-center space-y-3">
+        <div class="relative w-16 h-16 mx-auto rounded-2xl bg-sage-50 border border-sage-200 flex items-center justify-center overflow-hidden">
+          <span class="text-2xl">🔬</span>
+          <div class="absolute left-0 right-0 h-1 bg-sage-500 shadow-[0_0_8px_#2E9E5B] animate-scan"></div>
+        </div>
+        <div>
+          <h3 id="loadingStepTitle" class="text-sm font-extrabold text-slate-800">Membaca label komposisi...</h3>
+          <p id="loadingStepDesc" class="text-xs text-slate-500 mt-1">AI Gemini sedang memeriksa kadar gula, natrium & bahan tambahan pangan</p>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+          <div id="loadingProgressBar" class="bg-sage-500 h-2 rounded-full transition-all duration-500" style="width: 35%"></div>
+        </div>
+      </section>
 
-        const ttsNumbersIndonesian = {
-            0: 'Nol', 1: 'Satu', 2: 'Dua', 3: 'Tiga', 4: 'Empat', 5: 'Lima',
-            6: 'Enam', 7: 'Tujuh', 8: 'Delapan', 9: 'Sembilan', 10: 'Sepuluh',
-            11: 'Sebelas', 12: 'Dua belas', 13: 'Tiga belas', 14: 'Empat belas',
-            15: 'Lima belas', 16: 'Enam belas', 17: 'Tujuh belas', 18: 'Delapan belas',
-            19: 'Sembilan belas', 20: 'Dua puluh', 21: 'Dua puluh satu', 22: 'Dua puluh dua',
-            23: 'Dua puluh tiga', 24: 'Dua puluh empat', 25: 'Dua puluh lima',
-            26: 'Dua puluh enam', 27: 'Dua puluh tujuh', 28: 'Dua puluh delapan',
-            29: 'Dua puluh sembilan', 30: 'Tiga puluh'
-        };
+      <!-- 3. Kartu Hasil Analisis AI -->
+      <section id="resultSection" class="hidden space-y-3.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+            <span>📋</span> Laporan Analisis Gizi AI
+          </h2>
+          <span id="resultProfileTag" class="text-[11px] font-semibold bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full">
+            Anak (5–11 Tahun)
+          </span>
+        </div>
 
-        // TOAST NOTIFICATION
-        let toastTimer = null;
-        function showToast(msg) {
-            const toast = document.getElementById('toastNotification');
-            if (!toast) return;
-            toast.innerText = msg;
-            toast.classList.add('show');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.remove('show');
-            }, 2200);
-        }
+        <!-- Main Status Card -->
+        <div id="resultStatusCard" class="rounded-3xl p-5 shadow-sm border-2 bg-white space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span id="statusBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide uppercase">
+                ✅ AMAN DIKONSUMSI
+              </span>
+              <h3 id="productNameText" class="text-base font-extrabold text-slate-900 mt-2.5 leading-snug">
+                Nama Produk
+              </h3>
+            </div>
 
-        // SCREEN WAKE LOCK (Layar tetap menyala selama bertanding)
-        let wakeLock = null;
-        async function requestWakeLock() {
-            if ('wakeLock' in navigator) {
-                try {
-                    wakeLock = await navigator.wakeLock.request('screen');
-                } catch (err) {}
-            }
-        }
-        document.addEventListener('visibilitychange', () => {
-            if (wakeLock !== null && document.visibilityState === 'visible') {
-                requestWakeLock();
-            }
+            <!-- Score Circle -->
+            <div id="scoreBox" class="shrink-0 w-16 h-16 rounded-2xl flex flex-col items-center justify-center border">
+              <span class="text-[10px] font-bold uppercase opacity-75">Skor</span>
+              <div class="flex items-baseline">
+                <span id="scoreValueText" class="text-xl font-black">8</span>
+                <span class="text-[11px] font-bold opacity-70">/10</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Peringatan Alergi Jika Cocok dengan Profil -->
+          <div id="allergyWarningBanner" class="hidden rounded-2xl bg-rose-600 text-white p-3.5 flex items-start gap-2.5 shadow-sm">
+            <span class="text-lg shrink-0">🚨</span>
+            <div>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider">Peringatan Alergi!</h4>
+              <p id="allergyWarningText" class="text-xs text-rose-50 mt-0.5 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Ringkasan Singkat -->
+          <div class="p-3.5 rounded-2xl bg-cream-100/80 border border-cream-200">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Kesimpulan Ahli Gizi AI</p>
+            <p id="summaryText" class="text-sm text-slate-800 leading-relaxed font-medium"></p>
+          </div>
+
+          <!-- Bahan Perlu Diwaspadai -->
+          <div id="watchIngredientsSection" class="space-y-2">
+            <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+              <span>🔍</span> Bahan Perlu Diwaspadai
+            </h4>
+            <div id="watchIngredientsList" class="space-y-2"></div>
+          </div>
+
+          <!-- Poin Positif -->
+          <div id="positivePointsSection" class="space-y-2">
+            <h4 class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5">
+              <span>🌿</span> Poin Positif
+            </h4>
+            <ul id="positivePointsList" class="space-y-1.5"></ul>
+          </div>
+
+          <!-- Poin Negatif -->
+          <div id="negativePointsSection" class="space-y-2">
+            <h4 class="text-xs font-extrabold text-rose-700 uppercase tracking-wider flex items-center gap-1.5">
+              <span>⚠️</span> Poin Negatif
+            </h4>
+            <ul id="negativePointsList" class="space-y-1.5"></ul>
+          </div>
+
+          <!-- Info Alergen Terdeteksi -->
+          <div id="allergenSection" class="space-y-1.5">
+            <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Info Alergen Kemasan</h4>
+            <div id="allergenChips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Saran Penyajian -->
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3.5 flex items-start gap-2.5">
+            <span class="text-lg shrink-0">💡</span>
+            <div>
+              <h4 class="text-xs font-extrabold text-sky-900 uppercase tracking-wider">Saran Penyajian</h4>
+              <p id="servingAdviceText" class="text-xs text-sky-900/90 mt-1 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Tombol Salin Ringkasan -->
+          <div class="pt-1">
+            <button type="button" onclick="copyReportSummary()" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <span>📋</span> Salin Ringkasan Hasil
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MAIN VIEW 2: RIWAYAT SCAN -->
+    <main id="viewHistory" class="hidden flex-1 px-4 pt-4 pb-10 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-800">Riwayat Pengecekan</h2>
+          <p class="text-xs text-slate-500">Bandingkan skor jajanan yang pernah dipindai</p>
+        </div>
+        <button id="btnClearHistory" type="button" onclick="clearAllHistory()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 transition">
+          Hapus Semua
+        </button>
+      </div>
+
+      <!-- Empty History State -->
+      <div id="emptyHistoryState" class="bg-white rounded-3xl p-8 text-center border border-cream-200 space-y-3">
+        <div class="w-14 h-14 rounded-2xl bg-cream-100 text-slate-400 mx-auto flex items-center justify-center text-2xl">
+          🗂️
+        </div>
+        <h3 class="text-sm font-bold text-slate-800">Belum Ada Riwayat Scan</h3>
+        <p class="text-xs text-slate-500 max-w-[240px] mx-auto">
+          Hasil pemindaian foto kemasan akan otomatis tersimpan di sini agar mudah dibandingkan.
+        </p>
+        <button type="button" onclick="switchTab('scan')" class="mt-2 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sage-500 text-white text-xs font-bold shadow-sm hover:bg-sage-600 transition">
+          Mulai Pindai Sekarang
+        </button>
+      </div>
+
+      <!-- History List Container -->
+      <div id="historyListContainer" class="space-y-2.5"></div>
+    </main>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI STORAGE & API KEY
+    // =========================================================================
+    const STORAGE_KEY = 'cekjajan_anak_ai_history_v1';
+    const API_KEY_STORAGE = 'cekjajan_gemini_api_key_v1';
+    const HARDCODED_API_KEY = '';
+
+    function getActiveApiKey() {
+      const saved = localStorage.getItem(API_KEY_STORAGE) || '';
+      return (saved || HARDCODED_API_KEY).trim();
+    }
+
+    function updateApiKeyBadge() {
+      const hasKey = Boolean(getActiveApiKey());
+      const badgeText = document.getElementById('apiKeyStatusText');
+      const btn = document.getElementById('btnOpenApiModal');
+      if (hasKey) {
+        badgeText.textContent = 'Key Aktif';
+        btn.className = 'px-2.5 py-2 rounded-xl bg-emerald-400/25 hover:bg-emerald-400/35 border border-emerald-200/50 text-[11px] font-bold flex items-center gap-1 transition active:scale-95';
+      } else {
+        badgeText.textContent = 'Set Key';
+        btn.className = 'px-2.5 py-2 rounded-xl bg-amber-400 text-amber-950 hover:bg-amber-300 border border-amber-200 text-[11px] font-extrabold flex items-center gap-1 shadow-sm transition active:scale-95';
+      }
+    }
+
+    function toggleApiKeyModal(show) {
+      const modal = document.getElementById('apiKeyModal');
+      if (show) {
+        document.getElementById('apiKeyInput').value = localStorage.getItem(API_KEY_STORAGE) || '';
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function saveApiKeyFromModal() {
+      const val = document.getElementById('apiKeyInput').value.trim();
+      if (!val) {
+        showToast('Silakan tempel kode API Key terlebih dahulu.', 'error');
+        return;
+      }
+      localStorage.setItem(API_KEY_STORAGE, val);
+      updateApiKeyBadge();
+      toggleApiKeyModal(false);
+      showToast('API Key Gemini berhasil disimpan!', 'success');
+    }
+
+    function removeSavedApiKey() {
+      localStorage.removeItem(API_KEY_STORAGE);
+      document.getElementById('apiKeyInput').value = '';
+      updateApiKeyBadge();
+      showToast('API Key dihapus dari browser.', 'info');
+    }
+
+    // =========================================================================
+    // 2. PWA INSTALL & ICON GENERATOR
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    function isAppInstalledMode() {
+      return window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.navigator.standalone === true;
+    }
+
+    function syncInstallButtonVisibility() {
+      const btnInstall = document.getElementById('btnInstallPwa');
+      if (!btnInstall) return;
+      if (isAppInstalledMode()) {
+        btnInstall.classList.add('hidden');
+      }
+    }
+
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' })
+          .then((reg) => console.log('Service Worker aktif:', reg.scope))
+          .catch((err) => console.warn('Gagal mendaftarkan Service Worker:', err));
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const nativeBox = document.getElementById('nativeInstallPromptBox');
+      if (nativeBox) nativeBox.classList.remove('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btnInstall = document.getElementById('btnInstallPwa');
+      if (btnInstall) btnInstall.classList.add('hidden');
+      toggleInstallGuideModal(false);
+      showToast('Aplikasi Cek Jajan berhasil dipasang di layar utama!', 'success');
+    });
+
+    function toggleInstallGuideModal(show) {
+      const modal = document.getElementById('installGuideModal');
+      if (!modal) return;
+      if (show) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    async function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        await executeNativeInstall();
+      } else {
+        toggleInstallGuideModal(true);
+      }
+    }
+
+    async function executeNativeInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        deferredInstallPrompt = null;
+        toggleInstallGuideModal(false);
+      }
+    }
+
+    function downloadGeneratedIcon(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, '#238249');
+      grad.addColorStop(1, '#0D9488');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.95)';
+      ctx.lineWidth = Math.round(size * 0.065);
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size * 0.31, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(size * 0.36, size * 0.51);
+      ctx.lineTo(size * 0.46, size * 0.61);
+      ctx.lineTo(size * 0.65, size * 0.41);
+      ctx.stroke();
+
+      const link = document.createElement('a');
+      link.download = `icon-${size}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast(`File icon-${size}.png berhasil diunduh!`, 'success');
+    }
+
+    // =========================================================================
+    // 3. APPLICATION STATE & INISIALISASI
+    // =========================================================================
+    const state = {
+      ageGroup: '',
+      gender: '',
+      femaleCondition: 'Normal',
+      allergies: [],
+      imageBase64: null,
+      imageMimeType: 'image/jpeg',
+      currentResult: null,
+      history: []
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      syncInstallButtonVisibility();
+      updateApiKeyBadge();
+      loadHistoryFromStorage();
+      setupNavigationTabs();
+      setupProfileSelectors();
+      setupImageUploader();
+      setupAnalyzeButton();
+
+      if (!getActiveApiKey()) {
+        toggleApiKeyModal(true);
+      }
+    });
+
+    // =========================================================================
+    // 4. NAVIGATION & PROFILE SELECTORS
+    // =========================================================================
+    function setupNavigationTabs() {
+      const tabScan = document.getElementById('tabScan');
+      const tabHistory = document.getElementById('tabHistory');
+      if (tabScan) tabScan.addEventListener('click', () => switchTab('scan'));
+      if (tabHistory) tabHistory.addEventListener('click', () => switchTab('history'));
+    }
+
+    function switchTab(tabName) {
+      const tabScan = document.getElementById('tabScan');
+      const tabHistory = document.getElementById('tabHistory');
+      const viewScan = document.getElementById('viewScan');
+      const viewHistory = document.getElementById('viewHistory');
+
+      if (tabName === 'scan') {
+        viewScan.classList.remove('hidden');
+        viewHistory.classList.add('hidden');
+        tabScan.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-sage-700 shadow-sm transition flex items-center justify-center gap-1.5';
+        tabHistory.className = 'py-2.5 px-3 rounded-xl text-xs font-semibold text-white/90 hover:text-white transition flex items-center justify-center gap-1.5';
+      } else {
+        viewScan.classList.add('hidden');
+        viewHistory.classList.remove('hidden');
+        tabHistory.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-sage-700 shadow-sm transition flex items-center justify-center gap-1.5';
+        tabScan.className = 'py-2.5 px-3 rounded-xl text-xs font-semibold text-white/90 hover:text-white transition flex items-center justify-center gap-1.5';
+        renderHistoryList();
+      }
+    }
+
+    function setupProfileSelectors() {
+      const ageButtons = document.querySelectorAll('.age-btn');
+      ageButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          ageButtons.forEach(b => {
+            b.className = 'age-btn py-2 px-2.5 rounded-2xl text-left border border-slate-200 bg-slate-50 text-slate-600 hover:border-sage-500 transition';
+            const titleDiv = b.querySelector('div:first-child');
+            const subDiv = b.querySelector('div:last-child');
+            if (titleDiv) titleDiv.className = 'text-xs font-bold leading-tight';
+            if (subDiv) subDiv.className = 'text-[10px] opacity-80 mt-0.5';
+          });
+          btn.className = 'age-btn active py-2 px-2.5 rounded-2xl text-left border-2 border-sage-500 bg-sage-50 text-sage-700 shadow-sm transition';
+          const activeTitle = btn.querySelector('div:first-child');
+          const activeSub = btn.querySelector('div:last-child');
+          if (activeTitle) activeTitle.className = 'text-xs font-extrabold leading-tight';
+          if (activeSub) activeSub.className = 'text-[10px] opacity-90 mt-0.5';
+          state.ageGroup = btn.getAttribute('data-age');
         });
+      });
 
-        // FULL SIZE LAYAR PENUH (SEMBUNYIKAN BAR BROWSER & MENU)
-        function toggleFullSizeMode() {
-            const isEnteringFull = !document.body.classList.contains('full-size-mode');
-            document.body.classList.toggle('full-size-mode', isEnteringFull);
+      const genderButtons = document.querySelectorAll('.gender-btn');
+      const femaleConditionWrapper = document.getElementById('femaleConditionWrapper');
+      genderButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          genderButtons.forEach(b => {
+            b.className = 'gender-btn py-2.5 px-3 rounded-2xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-sage-500 transition flex items-center justify-center gap-1.5';
+          });
+          btn.className = 'gender-btn active py-2.5 px-3 rounded-2xl text-xs font-extrabold border-2 border-sage-500 bg-sage-50 text-sage-700 shadow-sm transition flex items-center justify-center gap-1.5';
+          state.gender = btn.getAttribute('data-gender');
 
-            if (isEnteringFull) {
-                requestWakeLock();
-                const docEl = document.documentElement;
-                if (!document.fullscreenElement && docEl.requestFullscreen) {
-                    docEl.requestFullscreen().then(() => {
-                        if (screen.orientation && screen.orientation.lock) {
-                            screen.orientation.lock('landscape').catch(() => {});
-                        }
-                    }).catch(() => {});
-                }
+          if (femaleConditionWrapper) {
+            if (state.gender === 'Perempuan') {
+              femaleConditionWrapper.classList.remove('hidden');
             } else {
-                if (document.fullscreenElement && document.exitFullscreen) {
-                    document.exitFullscreen().catch(() => {});
-                }
+              femaleConditionWrapper.classList.add('hidden');
             }
-        }
-
-        document.addEventListener('fullscreenchange', () => {
-            if (!document.fullscreenElement && document.body.classList.contains('full-size-mode')) {
-                document.body.classList.remove('full-size-mode');
-            }
+          }
         });
-
-        // WHISTLE SYNTHESIZER
-        let audioCtx = null;
-        let whistleOsc1 = null;
-        let whistleOsc2 = null;
-        let whistleGain = null;
-        let isWhistleBlowing = false;
-
-        function getAudioContext() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-            return audioCtx;
-        }
-
-        function startWhistle() {
-            if (isWhistleBlowing) return;
-            try {
-                const ctx = getAudioContext();
-                isWhistleBlowing = true;
-
-                whistleOsc1 = ctx.createOscillator();
-                whistleOsc2 = ctx.createOscillator();
-                whistleGain = ctx.createGain();
-
-                whistleOsc1.type = 'sine';
-                whistleOsc2.type = 'triangle';
-
-                whistleOsc1.frequency.setValueAtTime(2800, ctx.currentTime);
-                whistleOsc2.frequency.setValueAtTime(3050, ctx.currentTime);
-
-                whistleGain.gain.setValueAtTime(0, ctx.currentTime);
-                whistleGain.gain.linearRampToValueAtTime(0.45, ctx.currentTime + 0.04);
-
-                whistleOsc1.connect(whistleGain);
-                whistleOsc2.connect(whistleGain);
-                whistleGain.connect(ctx.destination);
-
-                whistleOsc1.start();
-                whistleOsc2.start();
-
-                const headerWhistle = document.getElementById('btnWhistle');
-                const vsWhistle = document.getElementById('btnVsWhistle');
-                if (headerWhistle) headerWhistle.style.background = 'rgba(245, 158, 11, 0.45)';
-                if (vsWhistle) vsWhistle.classList.add('whistling');
-            } catch (e) {}
-        }
-
-        function stopWhistle() {
-            if (!isWhistleBlowing) return;
-            try {
-                const ctx = getAudioContext();
-                if (whistleGain) {
-                    whistleGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.05);
-                }
-                setTimeout(() => {
-                    if (whistleOsc1) whistleOsc1.stop();
-                    if (whistleOsc2) whistleOsc2.stop();
-                    whistleOsc1 = null;
-                    whistleOsc2 = null;
-                    isWhistleBlowing = false;
-                }, 50);
-
-                const headerWhistle = document.getElementById('btnWhistle');
-                const vsWhistle = document.getElementById('btnVsWhistle');
-                if (headerWhistle) headerWhistle.style.background = 'rgba(245, 158, 11, 0.14)';
-                if (vsWhistle) vsWhistle.classList.remove('whistling');
-            } catch (e) {}
-        }
-
-        // TTS ANNOUNCEMENTS
-        function speakText(text, forceSpeak = false) {
-            if (!state.ttsEnabled && !forceSpeak) return;
-            if ('speechSynthesis' in window) {
-                try {
-                    window.speechSynthesis.cancel();
-                    const utterance = new SpeechSynthesisUtterance(text);
-                    utterance.lang = 'id-ID';
-                    utterance.rate = 1.05;
-                    utterance.pitch = 1.0;
-                    window.speechSynthesis.speak(utterance);
-                } catch (e) {}
-            }
-        }
-
-        function toggleTTS() {
-            state.ttsEnabled = !state.ttsEnabled;
-            const btn = document.getElementById('btnTTS');
-            const label = document.getElementById('ttsLabel');
-            const isLight = state.theme === 'light';
-
-            if (state.ttsEnabled) {
-                btn.style.background = isLight ? "#d1fae5" : "rgba(16, 185, 129, 0.14)";
-                btn.style.color = isLight ? "#047857" : "#34d399";
-                btn.style.borderColor = isLight ? "#6ee7b7" : "rgba(16, 185, 129, 0.35)";
-                label.innerText = "Suara: ON";
-                speakText("Suara diaktifkan", true);
-                showToast("Suara Wasit: AKTIF");
-            } else {
-                btn.style.background = isLight ? "#f1f5f9" : "#1e293b";
-                btn.style.color = isLight ? "#64748b" : "#94a3b8";
-                btn.style.borderColor = isLight ? "#cbd5e1" : "#334155";
-                label.innerText = "Suara: OFF";
-                showToast("Suara Wasit: NONAKTIF");
-            }
-        }
-
-        // TEMA GELAP / TERANG
-        function setTheme(themeName, silent = false) {
-            state.theme = themeName === 'light' ? 'light' : 'dark';
-            const isLight = state.theme === 'light';
-            document.body.classList.toggle('light-theme', isLight);
-
-            const sunIcon = document.getElementById('themeIconSun');
-            const moonIcon = document.getElementById('themeIconMoon');
-            if (sunIcon && moonIcon) {
-                sunIcon.classList.toggle('hidden', isLight);
-                moonIcon.classList.toggle('hidden', !isLight);
-            }
-
-            const btnDark = document.getElementById('btnThemeDark');
-            const btnLight = document.getElementById('btnThemeLight');
-            if (btnDark && btnLight) {
-                if (!isLight) {
-                    btnDark.style.background = 'rgba(16, 185, 129, 0.18)';
-                    btnDark.style.borderColor = '#10b981';
-                    btnDark.style.color = '#34d399';
-                    btnLight.style.background = '#020617';
-                    btnLight.style.borderColor = '#334155';
-                    btnLight.style.color = '#94a3b8';
-                } else {
-                    btnLight.style.background = '#fef3c7';
-                    btnLight.style.borderColor = '#f59e0b';
-                    btnLight.style.color = '#b45309';
-                    btnDark.style.background = '#f1f5f9';
-                    btnDark.style.borderColor = '#cbd5e1';
-                    btnDark.style.color = '#475569';
-                }
-            }
-
-            const ttsBtn = document.getElementById('btnTTS');
-            if (ttsBtn) {
-                if (state.ttsEnabled) {
-                    ttsBtn.style.background = isLight ? '#d1fae5' : 'rgba(16, 185, 129, 0.14)';
-                    ttsBtn.style.color = isLight ? '#047857' : '#34d399';
-                    ttsBtn.style.borderColor = isLight ? '#6ee7b7' : 'rgba(16, 185, 129, 0.35)';
-                } else {
-                    ttsBtn.style.background = isLight ? '#f1f5f9' : '#1e293b';
-                    ttsBtn.style.color = isLight ? '#64748b' : '#94a3b8';
-                    ttsBtn.style.borderColor = isLight ? '#cbd5e1' : '#334155';
-                }
-            }
-
-            const metaTheme = document.querySelector('meta[name="theme-color"]');
-            if (metaTheme) {
-                metaTheme.setAttribute('content', isLight ? '#ffffff' : '#0f172a');
-            }
-
-            try {
-                localStorage.setItem('pwa_scoreboard_theme', state.theme);
-            } catch (e) {}
-
-            updateUI();
-            if (!silent) {
-                showToast(isLight ? '☀️ Tema Terang diaktifkan' : '🌙 Tema Gelap diaktifkan');
-            }
-        }
-
-        function toggleTheme() {
-            setTheme(state.theme === 'dark' ? 'light' : 'dark');
-        }
-
-        function readCurrentScore() {
-            const p1Name = state.p1.name;
-            const p2Name = state.p2.name;
-
-            const p1ScoreText = ttsNumbersIndonesian[state.p1.score] || state.p1.score;
-            const p2ScoreText = ttsNumbersIndonesian[state.p2.score] || state.p2.score;
-
-            const diff = state.p1.score - state.p2.score;
-            let leadStatusText = "";
-
-            if (diff === 0) {
-                leadStatusText = "skor seri";
-            } else if (diff > 0) {
-                const diffText = ttsNumbersIndonesian[diff] || diff;
-                leadStatusText = `${p1Name} unggul ${diffText}`;
-            } else {
-                const absDiff = Math.abs(diff);
-                const diffText = ttsNumbersIndonesian[absDiff] || absDiff;
-                leadStatusText = `${p2Name} unggul ${diffText}`;
-            }
-
-            const announcement = `${p1Name} ${p1ScoreText}, ${p2Name} ${p2ScoreText}, ${leadStatusText}`;
-            speakText(announcement, true);
-            showToast(`🔊 "${announcement}"`);
-        }
-
-        // GAME LOGIC
-        function saveSnapshot() {
-            state.undoStack.push(JSON.parse(JSON.stringify({
-                currentSet: state.currentSet,
-                p1: { ...state.p1 },
-                p2: { ...state.p2 },
-                server: state.server,
-                intervalAnnouncedThisSet: state.intervalAnnouncedThisSet,
-                setHistory: [...state.setHistory]
-            })));
-            if (state.undoStack.length > 25) state.undoStack.shift();
-            updateUndoButton();
-        }
-
-        function addPoint(player) {
-            requestWakeLock();
-            saveSnapshot();
-
-            if (player === 'p1') {
-                state.p1.score++;
-            } else {
-                state.p2.score++;
-            }
-
-            handleServeLogic(player);
-            const specialAlert = checkIntervalAndSpecialVoice();
-            if (!specialAlert) {
-                announceScore();
-            }
-            checkSetStatus();
-            updateUI();
-        }
-
-        function minusPoint(player) {
-            if (state[player].score > 0) {
-                saveSnapshot();
-                state[player].score--;
-                if (state.intervalPoint && state.p1.score < state.intervalPoint && state.p2.score < state.intervalPoint) {
-                    state.intervalAnnouncedThisSet = false;
-                }
-                updateUI();
-                showToast(`Poin ${state[player].name} dikurangi (-1)`);
-            }
-        }
-
-        function handleServeLogic(scoringPlayer) {
-            if (state.serveRule === 'rally') {
-                state.server = scoringPlayer;
-            } else if (state.serveRule === 'alternate2') {
-                const totalPoints = state.p1.score + state.p2.score;
-                const deuceThreshold = Math.max(1, state.targetPoints - 1);
-                const isDeuce = state.p1.score >= deuceThreshold && state.p2.score >= deuceThreshold;
-
-                if (isDeuce) {
-                    state.server = (state.server === 'p1') ? 'p2' : 'p1';
-                } else if (totalPoints % 2 === 0) {
-                    state.server = (state.server === 'p1') ? 'p2' : 'p1';
-                }
-            } else if (state.serveRule === 'tiebreak') {
-                const totalPoints = state.p1.score + state.p2.score;
-                if (totalPoints % 2 === 1) {
-                    state.server = (state.server === 'p1') ? 'p2' : 'p1';
-                }
-            }
-        }
-
-        function announceScore() {
-            const serverKey = state.server;
-            const receiverKey = serverKey === 'p1' ? 'p2' : 'p1';
-
-            const serverScore = state[serverKey].score;
-            const receiverScore = state[receiverKey].score;
-
-            const serverScoreText = ttsNumbersIndonesian[serverScore] || serverScore;
-            const receiverScoreText = ttsNumbersIndonesian[receiverScore] || receiverScore;
-
-            const tension = getMatchTensionState();
-            let suffix = "";
-            if (tension.suddenDeath) {
-                suffix = ", poin penentuan";
-            } else if (tension.p1Status === 'MATCH POINT' || tension.p2Status === 'MATCH POINT') {
-                suffix = ", match point";
-            } else if (tension.p1Status === 'GAME POINT' || tension.p2Status === 'GAME POINT') {
-                suffix = ", game point";
-            }
-
-            if (serverScore === receiverScore) {
-                speakText(`${serverScoreText} sama${suffix}`);
-            } else {
-                speakText(`${serverScoreText}, ${receiverScoreText}${suffix}`);
-            }
-        }
-
-        function checkIntervalAndSpecialVoice() {
-            if (!state.intervalPoint) return false;
-            const s1 = state.p1.score;
-            const s2 = state.p2.score;
-            const intPt = state.intervalPoint;
-            const intPtWord = ttsNumbersIndonesian[intPt] || intPt;
-
-            if (!state.intervalAnnouncedThisSet && (s1 === intPt || s2 === intPt) && Math.max(s1, s2) === intPt && Math.min(s1, s2) < intPt) {
-                state.intervalAnnouncedThisSet = true;
-                const serverScore = state[state.server].score;
-                const receiverScore = state[state.server === 'p1' ? 'p2' : 'p1'].score;
-                const sText = ttsNumbersIndonesian[serverScore] || serverScore;
-                const rText = ttsNumbersIndonesian[receiverScore] || receiverScore;
-
-                if (state.currentSet === state.maxSets && state.maxSets > 1) {
-                    speakText(`${sText}, ${rText}. Interval dan tukar tempat set penentu poin ${intPtWord}`);
-                    showToast(`🔄 Interval Set ${state.currentSet} (Poin ${intPt}): Tukar Tempat!`);
-                } else {
-                    speakText(`${sText}, ${rText}. Interval poin ${intPtWord}`);
-                    showToast(`⏱️ Interval Set ${state.currentSet} (Poin ${intPt})`);
-                }
-                return true;
-            }
-            return false;
-        }
-
-        function checkSetStatus() {
-            const target = state.targetPoints;
-            const cap = state.pointCap;
-            const s1 = state.p1.score;
-            const s2 = state.p2.score;
-
-            let setEnded = false;
-            let setWinner = null;
-
-            if ((s1 >= target || s2 >= target) && Math.abs(s1 - s2) >= 2) {
-                setEnded = true;
-                setWinner = s1 > s2 ? 'p1' : 'p2';
-            } else if (cap && (s1 === cap || s2 === cap)) {
-                setEnded = true;
-                setWinner = s1 === cap ? 'p1' : 'p2';
-            }
-
-            if (setEnded) {
-                handleSetEnd(setWinner);
-            }
-        }
-
-        function handleSetEnd(winner) {
-            state[winner].setsWon++;
-            state.setHistory.push({ p1: state.p1.score, p2: state.p2.score });
-
-            startWhistle();
-            setTimeout(stopWhistle, 400);
-
-            const winnerName = state[winner].name;
-            speakText(`Set dimenangkan oleh ${winnerName}`);
-            showToast(`Set ${state.currentSet} dimenangkan ${winnerName}!`);
-
-            const neededSetsToWin = Math.ceil(state.maxSets / 2);
-
-            if (state.p1.setsWon >= neededSetsToWin || state.p2.setsWon >= neededSetsToWin) {
-                setTimeout(() => {
-                    announceMatchWinner(winner);
-                }, 700);
-            } else {
-                state.currentSet++;
-                state.p1.score = 0;
-                state.p2.score = 0;
-                state.intervalAnnouncedThisSet = false;
-                if (state.serveRule === 'rally') {
-                    state.server = winner;
-                } else {
-                    state.server = state.server === 'p1' ? 'p2' : 'p1';
-                }
-            }
-        }
-
-        function announceMatchWinner(winnerKey) {
-            const winnerName = state[winnerKey].name;
-            document.getElementById('winnerName').innerText = winnerName;
-            
-            const scoreDetail = state.setHistory.map(s => `${s.p1}-${s.p2}`).join(', ');
-            document.getElementById('winnerScoreDetail').innerText = `Skor Set (${state.p1.setsWon} - ${state.p2.setsWon}): ${scoreDetail}`;
-
-            document.getElementById('winnerModal').classList.remove('hidden');
-            speakText(`Selamat, pertandingan dimenangkan oleh ${winnerName}`);
-        }
-
-        function restartMatchAfterWin() {
-            document.getElementById('winnerModal').classList.add('hidden');
-            executeResetGame();
-        }
-
-        function openResetConfirmModal() {
-            document.getElementById('resetModal').classList.remove('hidden');
-        }
-
-        function closeResetConfirmModal() {
-            document.getElementById('resetModal').classList.add('hidden');
-        }
-
-        function confirmResetGame() {
-            closeResetConfirmModal();
-            executeResetGame();
-            speakText("Game direset");
-            showToast("Pertandingan direset ke 0 - 0");
-        }
-
-        function executeResetGame() {
-            state.p1.score = 0;
-            state.p2.score = 0;
-            state.p1.setsWon = 0;
-            state.p2.setsWon = 0;
-            state.currentSet = 1;
-            state.intervalAnnouncedThisSet = false;
-            state.setHistory = [];
-            state.undoStack = [];
-            state.server = state.initialServer;
-            updateUI();
-        }
-
-        function undoLastAction() {
-            if (state.undoStack.length === 0) return;
-            const lastState = state.undoStack.pop();
-            state.currentSet = lastState.currentSet;
-            state.p1 = { ...lastState.p1 };
-            state.p2 = { ...lastState.p2 };
-            state.server = lastState.server;
-            state.intervalAnnouncedThisSet = lastState.intervalAnnouncedThisSet || false;
-            state.setHistory = [...lastState.setHistory];
-            updateUI();
-            showToast("Aksi terakhir dibatalkan (Undo)");
-        }
-
-        function updateUndoButton() {
-            const btn = document.getElementById('btnUndo');
-            btn.style.opacity = state.undoStack.length === 0 ? "0.4" : "1";
-            btn.style.cursor = state.undoStack.length === 0 ? "not-allowed" : "pointer";
-        }
-
-        function handleSportDropdownChange(val) {
-            if (val === 'custom') {
-                document.getElementById('sportSelector').value = state.presetKey;
-                openSettingsModal(true);
-                return;
-            }
-            applySportPreset(val, true);
-        }
-
-        function applySportPreset(presetKey, shouldReset = true) {
-            const preset = SPORT_PRESETS[presetKey];
-            if (!preset) return;
-
-            state.presetKey = presetKey;
-            state.sportLabel = preset.label;
-            state.sportCategory = preset.sportCategory;
-            state.targetPoints = preset.targetPoints;
-            state.pointCap = preset.pointCap;
-            state.intervalPoint = preset.intervalPoint;
-            state.maxSets = preset.maxSets;
-            state.serveRule = preset.serveRule;
-            state.showCourtPos = preset.showCourtPos;
-
-            document.getElementById('sportSelector').value = presetKey;
-            document.getElementById('sportIndicatorDot').style.background = preset.themeColor;
-
-            const cardP1 = document.getElementById('cardP1');
-            cardP1.classList.remove('glow-emerald', 'glow-red', 'glow-blue', 'glow-amber');
-            cardP1.classList.add(preset.glowClass);
-
-            if (preset.showCourtPos) {
-                document.getElementById('p1PositionHint').classList.remove('hidden');
-                document.getElementById('p2PositionHint').classList.remove('hidden');
-            } else {
-                document.getElementById('p1PositionHint').classList.add('hidden');
-                document.getElementById('p2PositionHint').classList.add('hidden');
-            }
-
-            if (shouldReset) {
-                executeResetGame();
-                const capText = preset.pointCap ? ` • Cap ${preset.pointCap}` : '';
-                showToast(`${preset.label} (${preset.targetPoints} Poin${capText})`);
-            } else {
-                updateUI();
-            }
-        }
-
-        function swapSides() {
-            const tempP1 = { ...state.p1 };
-            state.p1 = { ...state.p2 };
-            state.p2 = tempP1;
-
-            state.server = state.server === 'p1' ? 'p2' : 'p1';
-            speakText("Tukar tempat");
-            updateUI();
-            showToast("Posisi lapangan kedua tim ditukar");
-        }
-
-        function openNameEditModal(playerKey) {
-            state.editingPlayerKey = playerKey;
-            const currentName = state[playerKey].name;
-            
-            document.getElementById('nameEditModalTitle').innerText = `Ubah Nama (${playerKey === 'p1' ? 'Tim 1' : 'Tim 2'})`;
-            const input = document.getElementById('inputModalTeamName');
-            input.value = currentName;
-            
-            document.getElementById('nameEditModal').classList.remove('hidden');
-            setTimeout(() => input.focus(), 100);
-        }
-
-        function closeNameEditModal() {
-            document.getElementById('nameEditModal').classList.add('hidden');
-            state.editingPlayerKey = null;
-        }
-
-        function saveNameFromModal() {
-            const playerKey = state.editingPlayerKey;
-            if (!playerKey) return;
-
-            const inputVal = document.getElementById('inputModalTeamName').value.trim();
-            if (inputVal !== "") {
-                state[playerKey].name = inputVal;
-                updateUI();
-                showToast(`Nama diubah menjadi "${inputVal}"`);
-            }
-            closeNameEditModal();
-        }
-
-        function getMatchTensionState() {
-            const s1 = state.p1.score;
-            const s2 = state.p2.score;
-            const target = state.targetPoints;
-            const cap = state.pointCap;
-            const neededSets = Math.ceil(state.maxSets / 2);
-
-            const deuceThreshold = Math.max(1, target - 1);
-            const isDeuce = s1 >= deuceThreshold && s2 >= deuceThreshold && s1 === s2;
-            const suddenDeath = cap ? (s1 === cap - 1 && s2 === cap - 1) : false;
-
-            const p1OnePointAway = (s1 >= target - 1 && s1 > s2) || (cap && s1 === cap - 1 && s2 === cap - 1);
-            const p2OnePointAway = (s2 >= target - 1 && s2 > s1) || (cap && s2 === cap - 1 && s1 === cap - 1);
-
-            let p1Status = null;
-            let p2Status = null;
-
-            if (p1OnePointAway) {
-                p1Status = (state.p1.setsWon + 1 >= neededSets) ? 'MATCH POINT' : 'GAME POINT';
-            }
-            if (p2OnePointAway) {
-                p2Status = (state.p2.setsWon + 1 >= neededSets) ? 'MATCH POINT' : 'GAME POINT';
-            }
-
-            return { isDeuce, suddenDeath, p1Status, p2Status };
-        }
-
-        function updateUI() {
-            document.getElementById('p1Name').innerText = state.p1.name;
-            document.getElementById('p2Name').innerText = state.p2.name;
-
-            const p1ScoreEl = document.getElementById('p1Score');
-            const p2ScoreEl = document.getElementById('p2Score');
-            p1ScoreEl.innerText = state.p1.score;
-            p2ScoreEl.innerText = state.p2.score;
-
-            document.getElementById('p1Sets').innerText = state.p1.setsWon;
-            document.getElementById('p2Sets').innerText = state.p2.setsWon;
-
-            document.getElementById('currentSetLabel').innerText = state.currentSet;
-
-            const p1Serve = document.getElementById('p1ServeBadge');
-            const p2Serve = document.getElementById('p2ServeBadge');
-            const cardP1 = document.getElementById('cardP1');
-            const cardP2 = document.getElementById('cardP2');
-
-            if (state.server === 'p1') {
-                p1Serve.classList.remove('hidden');
-                p2Serve.classList.add('hidden');
-                cardP1.classList.add('serving-card');
-                cardP2.classList.remove('serving-card');
-            } else {
-                p2Serve.classList.remove('hidden');
-                p1Serve.classList.add('hidden');
-                cardP2.classList.add('serving-card');
-                cardP1.classList.remove('serving-card');
-            }
-
-            if (state.showCourtPos) {
-                const p1Even = state.p1.score % 2 === 0;
-                const p2Even = state.p2.score % 2 === 0;
-                document.getElementById('p1PositionHint').innerText = p1Even ? 'Kanan (Genap)' : 'Kiri (Ganjil)';
-                document.getElementById('p2PositionHint').innerText = p2Even ? 'Kanan (Genap)' : 'Kiri (Ganjil)';
-            }
-
-            const tension = getMatchTensionState();
-            const centerBadge = document.getElementById('centerTensionBadge');
-            const p1StatusBadge = document.getElementById('p1PointStatusBadge');
-            const p2StatusBadge = document.getElementById('p2PointStatusBadge');
-
-            if (tension.suddenDeath) {
-                centerBadge.innerText = `POIN PENENTUAN (${state.pointCap})`;
-                centerBadge.classList.remove('hidden');
-            } else if (tension.isDeuce) {
-                centerBadge.innerText = 'DEUCE (SELISIH 2)';
-                centerBadge.classList.remove('hidden');
-            } else {
-                centerBadge.classList.add('hidden');
-            }
-
-            if (tension.p1Status) {
-                p1StatusBadge.innerText = tension.p1Status;
-                p1StatusBadge.classList.remove('hidden');
-            } else {
-                p1StatusBadge.classList.add('hidden');
-            }
-
-            if (tension.p2Status) {
-                p2StatusBadge.innerText = tension.p2Status;
-                p2StatusBadge.classList.remove('hidden');
-            } else {
-                p2StatusBadge.classList.add('hidden');
-            }
-
-            const diff = state.p1.score - state.p2.score;
-            const p1DiffBadge = document.getElementById('p1DiffBadge');
-            const p2DiffBadge = document.getElementById('p2DiffBadge');
-            const leadText = document.getElementById('pointLeadText');
-            const isLight = state.theme === 'light';
-
-            if (diff === 0) {
-                p1DiffBadge.innerText = 'SELISIH: 0';
-                p2DiffBadge.innerText = 'SELISIH: 0';
-                p1DiffBadge.style.color = isLight ? '#475569' : '#94a3b8';
-                p2DiffBadge.style.color = isLight ? '#475569' : '#94a3b8';
-                leadText.innerText = 'SKOR SERI (0)';
-                leadText.style.color = isLight ? '#334155' : '#cbd5e1';
-            } else if (diff > 0) {
-                p1DiffBadge.innerText = `UNGGUL +${diff}`;
-                p2DiffBadge.innerText = `TERTINGGAL -${diff}`;
-                p1DiffBadge.style.color = isLight ? '#059669' : '#34d399';
-                p2DiffBadge.style.color = isLight ? '#dc2626' : '#f87171';
-                leadText.innerText = `${state.p1.name.toUpperCase()} UNGGUL +${diff}`;
-                leadText.style.color = isLight ? '#059669' : '#34d399';
-            } else {
-                const absDiff = Math.abs(diff);
-                p1DiffBadge.innerText = `TERTINGGAL -${absDiff}`;
-                p2DiffBadge.innerText = `UNGGUL +${absDiff}`;
-                p1DiffBadge.style.color = isLight ? '#dc2626' : '#f87171';
-                p2DiffBadge.style.color = isLight ? '#4f46e5' : '#818cf8';
-                leadText.innerText = `${state.p2.name.toUpperCase()} UNGGUL +${absDiff}`;
-                leadText.style.color = isLight ? '#4f46e5' : '#818cf8';
-            }
-
-            document.getElementById('btnServerP1Label').innerText = state.p1.name;
-            document.getElementById('btnServerP2Label').innerText = state.p2.name;
-
-            updateUndoButton();
-        }
-
-        function openSettingsModal(forceCustom = false) {
-            document.getElementById('settingP1Name').value = state.p1.name;
-            document.getElementById('settingP2Name').value = state.p2.name;
-            document.getElementById('settingPresetSport').value = forceCustom ? 'custom' : state.presetKey;
-            document.getElementById('settingTargetPoints').value = state.targetPoints;
-            document.getElementById('settingPointCap').value = state.pointCap || 0;
-            document.getElementById('settingMaxSets').value = state.maxSets;
-            document.getElementById('settingServeRule').value = state.serveRule;
-            document.getElementById('settingsModal').classList.remove('hidden');
-        }
-
-        function applyPresetInSettings() {
-            const key = document.getElementById('settingPresetSport').value;
-            if (key === 'custom') return;
-            const p = SPORT_PRESETS[key];
-            if (!p) return;
-            document.getElementById('settingTargetPoints').value = p.targetPoints;
-            document.getElementById('settingPointCap').value = p.pointCap || 0;
-            document.getElementById('settingMaxSets').value = p.maxSets;
-            document.getElementById('settingServeRule').value = p.serveRule;
-        }
-
-        function markCustomPreset() {
-            document.getElementById('settingPresetSport').value = 'custom';
-        }
-
-        function closeSettingsModal() {
-            const inputP1 = document.getElementById('settingP1Name').value.trim();
-            const inputP2 = document.getElementById('settingP2Name').value.trim();
-            
-            if (inputP1) state.p1.name = inputP1;
-            if (inputP2) state.p2.name = inputP2;
-
-            const chosenPreset = document.getElementById('settingPresetSport').value;
-            const target = Math.max(1, parseInt(document.getElementById('settingTargetPoints').value) || 15);
-            const rawCap = parseInt(document.getElementById('settingPointCap').value) || 0;
-            const cap = rawCap > target ? rawCap : null;
-            const sets = parseInt(document.getElementById('settingMaxSets').value) || 3;
-            const serveRule = document.getElementById('settingServeRule').value;
-
-            const rulesChanged = (
-                chosenPreset !== state.presetKey ||
-                target !== state.targetPoints ||
-                cap !== state.pointCap ||
-                sets !== state.maxSets ||
-                serveRule !== state.serveRule
-            );
-
-            if (rulesChanged) {
-                if (chosenPreset !== 'custom' && SPORT_PRESETS[chosenPreset]) {
-                    applySportPreset(chosenPreset, false);
-                } else {
-                    state.presetKey = 'custom';
-                    state.sportLabel = `Kustom (${target} Poin)`;
-                    state.sportCategory = 'custom';
-                    state.targetPoints = target;
-                    state.pointCap = cap;
-                    state.intervalPoint = null;
-                    state.maxSets = sets;
-                    state.serveRule = serveRule;
-                    state.showCourtPos = false;
-
-                    document.getElementById('sportSelector').value = 'custom';
-                    document.getElementById('sportIndicatorDot').style.background = '#a855f7';
-                    document.getElementById('p1PositionHint').classList.add('hidden');
-                    document.getElementById('p2PositionHint').classList.add('hidden');
-                }
-                executeResetGame();
-            } else {
-                updateUI();
-            }
-
-            document.getElementById('settingsModal').classList.add('hidden');
-            showToast("Pengaturan pertandingan diterapkan");
-        }
-
-        function setInitialServer(player) {
-            state.initialServer = player;
-            state.server = player;
-            const b1 = document.getElementById('btnServerP1');
-            const b2 = document.getElementById('btnServerP2');
-
-            if (player === 'p1') {
-                b1.style.background = "rgba(245, 158, 11, 0.15)";
-                b1.style.borderColor = "#f59e0b";
-                b1.style.color = "#fbbf24";
-
-                b2.style.background = "#020617";
-                b2.style.borderColor = "#334155";
-                b2.style.color = "#94a3b8";
-            } else {
-                b2.style.background = "rgba(245, 158, 11, 0.15)";
-                b2.style.borderColor = "#f59e0b";
-                b2.style.color = "#fbbf24";
-
-                b1.style.background = "#020617";
-                b1.style.borderColor = "#334155";
-                b1.style.color = "#94a3b8";
-            }
-            updateUI();
-        }
-
-        // PWA SERVICE WORKER & INSTALL PROMPT HANDLER
-        let deferredPrompt = null;
-        const btnInstall = document.getElementById('btnInstallApp');
-
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js', { scope: './' })
-                    .then((reg) => console.log('Service Worker aktif:', reg.scope))
-                    .catch((err) => console.warn('Gagal mendaftarkan Service Worker:', err));
-            });
-        }
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            if (btnInstall) {
-                btnInstall.style.display = 'inline-flex';
-            }
+      });
+
+      const conditionButtons = document.querySelectorAll('.condition-btn');
+      conditionButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          conditionButtons.forEach(b => {
+            b.className = 'condition-btn py-2 px-2 rounded-2xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-sage-500 transition';
+          });
+          btn.className = 'condition-btn active py-2 px-2 rounded-2xl text-xs font-extrabold border-2 border-sage-500 bg-sage-50 text-sage-700 shadow-sm transition';
+          state.femaleCondition = btn.getAttribute('data-condition');
         });
+      });
 
-        if (btnInstall) {
-            btnInstall.addEventListener('click', async () => {
-                if (!deferredPrompt) {
-                    document.getElementById('installGuideModal').classList.remove('hidden');
-                    return;
-                }
-                deferredPrompt.prompt();
-                const { outcome } = await deferredPrompt.userChoice;
-                console.log('Hasil pilihan instalasi:', outcome);
-                deferredPrompt = null;
-                btnInstall.style.display = 'none';
-            });
-        }
+      const allergyButtons = document.querySelectorAll('.allergy-btn');
+      const allergyActiveLabel = document.getElementById('allergyActiveLabel');
 
-        window.addEventListener('appinstalled', () => {
-            deferredPrompt = null;
-            if (btnInstall) {
-                btnInstall.style.display = 'none';
-            }
-            showToast('Aplikasi berhasil diinstal di HP!');
+      allergyButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const allergy = btn.getAttribute('data-allergy');
+          const idx = state.allergies.indexOf(allergy);
+
+          if (idx === -1) {
+            state.allergies.push(allergy);
+            btn.className = 'allergy-btn py-2 px-3 rounded-xl text-xs font-bold border-2 border-rose-400 bg-rose-50 text-rose-700 shadow-sm transition';
+          } else {
+            state.allergies.splice(idx, 1);
+            btn.className = 'allergy-btn py-2 px-3 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition';
+          }
+
+          allergyActiveLabel.textContent =
+            state.allergies.length > 0
+              ? `Alergi: ${state.allergies.join(', ')}`
+              : 'Tidak ada alergi dipilih';
         });
+      });
+    }
 
-        function triggerManualInstallGuide() {
-            if (deferredPrompt && btnInstall) {
-                btnInstall.click();
-            } else {
-                document.getElementById('installGuideModal').classList.remove('hidden');
-            }
+    // =========================================================================
+    // 5. IMAGE UPLOAD & CLIENT-SIDE COMPRESSION
+    // =========================================================================
+    function setupImageUploader() {
+      const cameraInput = document.getElementById('cameraInput');
+      const galleryInput = document.getElementById('galleryInput');
+
+      const handleFileSelection = async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        try {
+          showToast('Memproses & mempertajam teks foto kemasan...', 'info');
+          const compressed = await compressImageToBase64(file, 850, 0.82);
+          state.imageBase64 = compressed.base64;
+          state.imageMimeType = compressed.mimeType;
+
+          document.getElementById('imagePreview').src = compressed.dataUrl;
+          document.getElementById('compressionBadge').textContent = `⚡ Siap (${compressed.sizeKb} KB)`;
+          document.getElementById('emptyUploadState').classList.add('hidden');
+          document.getElementById('previewUploadState').classList.remove('hidden');
+
+          const btnAnalyze = document.getElementById('btnAnalyze');
+          btnAnalyze.disabled = false;
+          btnAnalyze.className = 'w-full py-3.5 px-4 rounded-2xl font-bold text-sm text-white bg-sage-600 hover:bg-sage-700 active:scale-[0.99] shadow-md cursor-pointer transition flex items-center justify-center gap-2';
+
+          hideToast();
+        } catch (err) {
+          console.error('Image compression error:', err);
+          showToast('Gagal memproses foto. Silakan pilih gambar lain.', 'error');
         }
+      };
 
-        // Generator Ikon PNG 192x192 & 512x512 otomatis via Canvas untuk di-upload ke GitHub
-        function generateIconPNG(size, filename) {
+      cameraInput.addEventListener('change', handleFileSelection);
+      galleryInput.addEventListener('change', handleFileSelection);
+    }
+
+    function compressImageToBase64(file, maxWidth = 850, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('File tidak dapat dibaca.'));
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Format gambar tidak didukung.'));
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+
             const canvas = document.createElement('canvas');
-            canvas.width = size;
-            canvas.height = size;
+            canvas.width = width;
+            canvas.height = height;
             const ctx = canvas.getContext('2d');
+            ctx.filter = 'contrast(1.12) saturate(1.05)';
+            ctx.drawImage(img, 0, 0, width, height);
 
-            // Background rounded square
-            const r = size * 0.22;
-            ctx.fillStyle = '#0f172a';
-            ctx.beginPath();
-            ctx.moveTo(r, 0);
-            ctx.lineTo(size - r, 0);
-            ctx.quadraticCurveTo(size, 0, size, r);
-            ctx.lineTo(size, size - r);
-            ctx.quadraticCurveTo(size, size, size - r, size);
-            ctx.lineTo(r, size);
-            ctx.quadraticCurveTo(0, size, 0, size - r);
-            ctx.lineTo(0, r);
-            ctx.quadraticCurveTo(0, 0, r, 0);
-            ctx.closePath();
-            ctx.fill();
+            const mimeType = 'image/jpeg';
+            const dataUrl = canvas.toDataURL(mimeType, quality);
+            const base64 = dataUrl.split(',')[1];
+            const sizeKb = Math.round((base64.length * 3) / 4 / 1024);
 
-            // Border & garis tengah
-            ctx.strokeStyle = '#1e293b';
-            ctx.lineWidth = size * 0.025;
-            ctx.stroke();
-
-            ctx.strokeStyle = '#334155';
-            ctx.lineWidth = size * 0.015;
-            ctx.setLineDash([size * 0.03, size * 0.03]);
-            ctx.beginPath();
-            ctx.moveTo(size / 2, size * 0.14);
-            ctx.lineTo(size / 2, size * 0.86);
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            // Angka skor 15 & 14
-            ctx.font = `900 ${Math.round(size * 0.34)}px "Arial Black", Impact, sans-serif`;
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-
-            ctx.fillStyle = '#10b981';
-            ctx.fillText('15', size * 0.29, size * 0.53);
-
-            ctx.fillStyle = '#f59e0b';
-            ctx.fillText('14', size * 0.71, size * 0.53);
-
-            canvas.toBlob((blob) => {
-                if (!blob) return;
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = filename;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                setTimeout(() => URL.revokeObjectURL(url), 1000);
-            }, 'image/png');
-        }
-
-        function downloadPWAIcons() {
-            generateIconPNG(192, 'icon-192.png');
-            setTimeout(() => generateIconPNG(512, 'icon-512.png'), 350);
-            showToast('Mengunduh icon-192.png & icon-512.png...');
-        }
-
-        window.onload = function () {
-            try {
-                const savedTheme = localStorage.getItem('pwa_scoreboard_theme');
-                if (savedTheme === 'light' || savedTheme === 'dark') {
-                    setTheme(savedTheme, true);
-                } else {
-                    updateUI();
-                }
-            } catch (e) {
-                updateUI();
-            }
-
-            if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
-                if (btnInstall) btnInstall.style.display = 'none';
-            }
-
-            function bindWhistleEvents(el) {
-                if (!el) return;
-                el.addEventListener('mousedown', startWhistle);
-                el.addEventListener('mouseup', stopWhistle);
-                el.addEventListener('mouseleave', stopWhistle);
-
-                el.addEventListener('touchstart', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    startWhistle();
-                }, { passive: false });
-                el.addEventListener('touchend', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    stopWhistle();
-                }, { passive: false });
-                el.addEventListener('touchcancel', (e) => {
-                    e.preventDefault();
-                    stopWhistle();
-                }, { passive: false });
-            }
-
-            bindWhistleEvents(document.getElementById('btnWhistle'));
-            bindWhistleEvents(document.getElementById('btnVsWhistle'));
-
-            document.getElementById('inputModalTeamName').addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') {
-                    saveNameFromModal();
-                }
-            });
+            resolve({ dataUrl, base64, mimeType, sizeKb });
+          };
+          img.src = event.target.result;
         };
-    </script>
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // 6. ANALYZE FLOW & GEMINI MULTIMODAL API CALL
+    // =========================================================================
+    function setupAnalyzeButton() {
+      const btnAnalyze = document.getElementById('btnAnalyze');
+      btnAnalyze.addEventListener('click', async () => {
+        const apiKey = getActiveApiKey();
+        if (!apiKey) {
+          showToast('Silakan masukkan Google Gemini API Key terlebih dahulu.', 'error');
+          toggleApiKeyModal(true);
+          return;
+        }
+
+        if (!state.ageGroup) {
+          showToast('Silakan pilih Kategori Usia terlebih dahulu pada bagian Profil.', 'error');
+          document.getElementById('ageSelectorContainer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        if (!state.gender) {
+          showToast('Silakan pilih Jenis Kelamin terlebih dahulu pada bagian Profil.', 'error');
+          document.getElementById('genderSelectorContainer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        if (!state.imageBase64) {
+          showToast('Silakan ambil atau unggah foto komposisi terlebih dahulu.', 'error');
+          return;
+        }
+
+        const customProductName = document.getElementById('productNameInput').value.trim();
+
+        setLoadingState(true);
+        try {
+          const effectiveGenderLabel = (state.gender === 'Perempuan' && state.femaleCondition !== 'Normal')
+            ? `Perempuan (${state.femaleCondition})`
+            : state.gender;
+
+          const result = await callGeminiVisionAPI(
+            apiKey,
+            state.imageBase64,
+            state.imageMimeType,
+            state.ageGroup,
+            effectiveGenderLabel,
+            state.allergies,
+            customProductName
+          );
+
+          if (!result.nama_produk_terdeteksi || result.nama_produk_terdeteksi === 'Tidak terdeteksi') {
+            result.nama_produk_terdeteksi = customProductName || 'Produk Makanan / Kemasan';
+          }
+
+          result.skor_kesehatan = normalizeHealthScore(result.skor_kesehatan);
+
+          if (result.status_keamanan === 'FOTO_TIDAK_JELAS') {
+            showToast('Gambar kurang jelas atau bukan makanan/label gizi. Silakan ambil foto yang lebih terang & fokus.', 'error');
+            setLoadingState(false);
+            return;
+          }
+
+          renderAnalysisResult(result);
+          saveResultToHistory(result);
+        } catch (error) {
+          console.error('Gemini API Error:', error);
+          const msg = error?.message || 'Gagal menganalisis gambar.';
+          showToast(`Gagal memproses foto (${msg}). Pastikan API Key valid & koneksi internet stabil.`, 'error');
+        } finally {
+          setLoadingState(false);
+        }
+      });
+    }
+
+    function normalizeHealthScore(rawScore) {
+      let num = Number(rawScore);
+      if (isNaN(num)) return 5;
+      if (num > 10) {
+        num = Math.round(num / 10);
+      }
+      return Math.min(10, Math.max(1, Math.round(num)));
+    }
+
+    function getAgeNutritionGuideline(ageGroup) {
+      if (ageGroup.startsWith('Bayi')) {
+        return 'Bayi (0–1 tahun): DILARANG gula tambahan, madu (risiko botulisme), garam/natrium tinggi, pemanis buatan, pengawet sintetis, serta tekstur keras/bulat berisiko tersedak.';
+      }
+      if (ageGroup.startsWith('Balita')) {
+        return 'Balita (1–5 tahun, termasuk baduta): Batasi gula maksimal 15–20g/hari (camilan <5g) dan natrium <800mg/hari. Hindari pewarna/pemanis buatan dan MSG berlebih.';
+      }
+      if (ageGroup.startsWith('Anak')) {
+        return 'Anak usia sekolah (5–11 tahun): Batasi gula harian maksimal 25g (camilan <8g) dan natrium <1.200mg/hari. Waspadai pewarna sintetis, pemanis buatan, dan lemak trans.';
+      }
+      if (ageGroup.startsWith('Remaja')) {
+        return 'Remaja (10–19 tahun): Masa pertumbuhan cepat, butuh protein, kalsium & zat besi, namun batasi minuman/snack tinggi gula (>25–30g/hari), natrium tinggi (<1.500mg/hari), dan kafein berlebih.';
+      }
+      if (ageGroup.startsWith('Dewasa')) {
+        return 'Dewasa (19–59 tahun): Acuan GGL Kemenkes RI (maksimal Gula 50g/4 sdm, Garam 2.000mg natrium/1 sdt, Lemak 67g/5 sdm per hari). Perhatikan kalori & lemak jenuh.';
+      }
+      return 'Lansia (60+ tahun): Sangat ketat terhadap natrium/garam (risiko hipertensi), gula sederhana (risiko diabetes), lemak jenuh/gorengan (kolesterol), serta tekstur yang mudah dikunyah dan dicerna.';
+    }
+
+    async function callGeminiVisionAPI(apiKey, base64Image, mimeType, ageGroup, gender, allergies, customProductName = '') {
+      const allergyNote = allergies.length > 0
+        ? `Memiliki riwayat alergi: ${allergies.join(', ')}.`
+        : 'Tidak ada riwayat alergi khusus.';
+
+      const productHint = customProductName
+        ? `Nama makanan/produk diinput pengguna: "${customProductName}".`
+        : 'Deteksi nama makanan atau produk dari foto.';
+
+      const ageGuide = getAgeNutritionGuideline(ageGroup);
+
+      let conditionGuide = '';
+      if (gender.includes('Ibu Hamil')) {
+        conditionGuide = 'KHUSUS IBU HAMIL: Waspadai ketat kandungan kafein berlebih (batas aman <200mg/hari), alkohol/tape/fermentasi beralkohol, pemanis buatan tertentu (sakarin/siklamat), makanan/telur/daging mentah atau setengah matang, ikan tinggi merkuri, pengawet nitrit/nitrat, serta gula & natrium berlebih (risiko diabetes gestasional & preeklampsia). Soroti nutrisi penting seperti asam folat, zat besi, kalsium, dan protein.';
+      } else if (gender.includes('Ibu Menyusui')) {
+        conditionGuide = 'KHUSUS IBU MENYUSUI: Waspadai kandungan kafein tinggi (dapat masuk ke ASI dan membuat bayi gelisah/sulit tidur), alkohol, pemanis buatan & aditif sintetis berlebih, serta makanan terlalu pedas/asam jika memicu ketidaknyamanan pencernaan. Utamakan hidrasi, protein, kalsium, zat besi, dan lemak sehat pendukung kualitas ASI.';
+      }
+
+      const systemInstruction = `Kamu adalah ahli gizi Indonesia yang ramah, objektif, dan teliti. Kamu mampu menganalisis DUA jenis foto:
+A. FOTO LABEL KEMASAN (terlihat teks Komposisi / Ingredients atau Informasi Nilai Gizi).
+B. FOTO MAKANAN / JAJANAN LANGSUNG TANPA KEMASAN (misalnya gorengan, cilok, bakso, sosis tusuk, kue basah, roti, donat, buah, nasi, ayam goreng, minuman boba/es manis, kopi susu, dll.).
+
+Aturan wajib:
+1. Deteksi terlebih dahulu apakah gambar berisi Label Kemasan atau Makanan Langsung (Visual).
+2. Sesuaikan standar penilaian keamanan, takaran gula/garam/lemak, serta tekstur makanan dengan kelompok usia (${ageGroup}) dan profil (${gender}) berdasarkan Angka Kecukupan Gizi (AKG) Indonesia. ${conditionGuide}
+3. Jika FOTO LABEL KEMASAN: baca persis kata demi kata daftar komposisi dan angka Gula / Natrium (Garam) yang terlihat pada foto tanpa mengarang.
+4. Jika FOTO MAKANAN LANGSUNG (tanpa label): identifikasi jenis makanan/jajanan tersebut beserta bahan pembuat umum, cara pengolahan (digoreng minyak banyak/deep-fried, dibakar, dikukus, direbus, segar), perkiraan kandungan gula, garam/penyedap, lemak jenuh/minyak jelantah, serta pewarna/saus mencolok yang tampak secara visual.
+5. Tetap isi SEMUA field laporan dengan kualitas dan kedalaman yang sama persis baik untuk foto label maupun foto makanan langsung:
+   - "bahan_perlu_diwaspadai": cantumkan bahan/komponen berisiko dari label ATAU komponen berisiko dari makanan tersebut (misal: Minyak Goreng Jenuh / Deep-Fried, Saus Pedas / Pewarna Mencolok, Gula / Sirup Tinggi, Tepung Olahan & Penyedap, Risiko Tersedak Tusuk/Bentuk, Kafein).
+   - "poin_positif": manfaat nutrisi alami yang ada (misal: sumber protein, karbohidrat energi, vitamin/serat buah/sayur).
+   - "poin_negatif": kekurangan gizi (misal: tinggi lemak jenuh, rendah serat, tinggi gula/garam).
+   - "info_alergen": alergen dari label ATAU alergen umum yang biasanya terkandung dalam resep makanan tersebut (misal: Gluten/Terigu pada gorengan/cilok, Telur/Susu pada kue/roti, Kacang pada bumbu kacang, Ikan/Udang pada pempek/siomay).
+6. "skor_kesehatan" WAJIB bilangan bulat 1 sampai 10 (1 = sangat tidak sehat/tidak sesuai usia & kondisi, 10 = sangat sehat & sesuai). Jangan gunakan skala 100.
+7. Hanya isi status_keamanan = "FOTO_TIDAK_JELAS" apabila gambar benar-benar gelap, blur parah, atau sama sekali bukan makanan maupun label kemasan.`;
+
+      const userPrompt = `Analisis foto ini (baik berupa label kemasan maupun foto makanan/jajanan langsung) untuk profil ${gender}, kategori usia ${ageGroup}. ${allergyNote} ${productHint} Panduan gizi usia target: ${ageGuide}`;
+
+      const payload = {
+        systemInstruction: {
+          parts: [{ text: systemInstruction }]
+        },
+        contents: [
+          {
+            role: 'user',
+            parts: [
+              { text: userPrompt },
+              {
+                inlineData: {
+                  mimeType: mimeType,
+                  data: base64Image
+                }
+              }
+            ]
+          }
+        ],
+        generationConfig: {
+          temperature: 0.15,
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT',
+            properties: {
+              mode_analisis: {
+                type: 'STRING',
+                enum: ['LABEL_KEMASAN', 'FOTO_MAKANAN']
+              },
+              teks_komposisi_terbaca: {
+                type: 'STRING',
+                description: 'Salinan teks komposisi/gizi jika foto label, atau deskripsi visual makanan & perkiraan bahan utamanya jika foto makanan langsung'
+              },
+              nama_produk_terdeteksi: { type: 'STRING' },
+              status_keamanan: {
+                type: 'STRING',
+                enum: ['AMAN', 'BATASI', 'HINDARI', 'FOTO_TIDAK_JELAS']
+              },
+              skor_kesehatan: {
+                type: 'INTEGER',
+                description: 'Skor kelayakan gizi anak wajib skala 1 sampai 10'
+              },
+              ringkasan_singkat: { type: 'STRING' },
+              poin_positif: {
+                type: 'ARRAY',
+                items: { type: 'STRING' }
+              },
+              poin_negatif: {
+                type: 'ARRAY',
+                items: { type: 'STRING' }
+              },
+              bahan_perlu_diwaspadai: {
+                type: 'ARRAY',
+                items: {
+                  type: 'OBJECT',
+                  properties: {
+                    nama_bahan: { type: 'STRING' },
+                    alasan: { type: 'STRING' }
+                  },
+                  required: ['nama_bahan', 'alasan']
+                }
+              },
+              info_alergen: {
+                type: 'ARRAY',
+                items: { type: 'STRING' }
+              },
+              saran_penyajian: { type: 'STRING' }
+            },
+            required: [
+              'mode_analisis',
+              'teks_komposisi_terbaca',
+              'nama_produk_terdeteksi',
+              'status_keamanan',
+              'skor_kesehatan',
+              'ringkasan_singkat',
+              'poin_positif',
+              'poin_negatif',
+              'bahan_perlu_diwaspadai',
+              'info_alergen',
+              'saran_penyajian'
+            ]
+          }
+        }
+      };
+
+      const candidateModels = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-2.5-flash'];
+      let lastError = null;
+
+      for (const modelId of candidateModels) {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            let errDetail = '';
+            try {
+              const errJson = await response.json();
+              errDetail = errJson?.error?.message || '';
+            } catch (e) {}
+
+            if (response.status === 404 || response.status === 400) {
+              lastError = new Error(`HTTP ${response.status}${errDetail ? ': ' + errDetail : ''}`);
+              continue;
+            }
+            throw new Error(`HTTP ${response.status}${errDetail ? ': ' + errDetail : ''}`);
+          }
+
+          const data = await response.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!rawText) {
+            throw new Error('Respons AI kosong.');
+          }
+          return JSON.parse(rawText);
+        } catch (err) {
+          lastError = err;
+        }
+      }
+
+      throw lastError || new Error('Semua model Gemini gagal merespons.');
+    }
+
+    // =========================================================================
+    // 7. RENDERING NUTRITION REPORT CARD
+    // =========================================================================
+    function renderAnalysisResult(data) {
+      data.skor_kesehatan = normalizeHealthScore(data.skor_kesehatan);
+      state.currentResult = data;
+
+      const resultSection = document.getElementById('resultSection');
+      const resultProfileTag = document.getElementById('resultProfileTag');
+      const statusCard = document.getElementById('resultStatusCard');
+      const statusBadge = document.getElementById('statusBadge');
+      const scoreBox = document.getElementById('scoreBox');
+      const scoreValueText = document.getElementById('scoreValueText');
+      const productNameText = document.getElementById('productNameText');
+      const summaryText = document.getElementById('summaryText');
+
+      const displayGender = (state.gender === 'Perempuan' && state.femaleCondition !== 'Normal')
+        ? state.femaleCondition
+        : state.gender;
+
+      resultProfileTag.textContent = data.mode_analisis === 'FOTO_MAKANAN'
+        ? `🍽️ Foto • ${displayGender} • ${state.ageGroup}`
+        : `🏷️ Label • ${displayGender} • ${state.ageGroup}`;
+      productNameText.textContent = data.nama_produk_terdeteksi || 'Makanan / Produk Anak';
+      scoreValueText.textContent = data.skor_kesehatan;
+      summaryText.textContent = data.ringkasan_singkat || '-';
+
+      const status = (data.status_keamanan || 'BATASI').toUpperCase();
+      if (status === 'AMAN') {
+        statusCard.className = 'rounded-3xl p-5 shadow-sm border-2 border-emerald-200 bg-white space-y-4';
+        statusBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide uppercase bg-emerald-100 text-emerald-800';
+        statusBadge.innerHTML = '✅ AMAN DIKONSUMSI';
+        scoreBox.className = 'shrink-0 w-16 h-16 rounded-2xl flex flex-col items-center justify-center border border-emerald-200 bg-emerald-50 text-emerald-700';
+      } else if (status === 'HINDARI') {
+        statusCard.className = 'rounded-3xl p-5 shadow-sm border-2 border-rose-200 bg-white space-y-4';
+        statusBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide uppercase bg-rose-100 text-rose-800';
+        statusBadge.innerHTML = '⛔ SEBAIKNYA HINDARI';
+        scoreBox.className = 'shrink-0 w-16 h-16 rounded-2xl flex flex-col items-center justify-center border border-rose-200 bg-rose-50 text-rose-700';
+      } else {
+        statusCard.className = 'rounded-3xl p-5 shadow-sm border-2 border-amber-200 bg-white space-y-4';
+        statusBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide uppercase bg-amber-100 text-amber-800';
+        statusBadge.innerHTML = '⚠️ KONSUMSI TERBATAS';
+        scoreBox.className = 'shrink-0 w-16 h-16 rounded-2xl flex flex-col items-center justify-center border border-amber-200 bg-amber-50 text-amber-700';
+      }
+
+      const allergyWarningBanner = document.getElementById('allergyWarningBanner');
+      const allergyWarningText = document.getElementById('allergyWarningText');
+      const detectedAllergens = Array.isArray(data.info_alergen) ? data.info_alergen : [];
+      const matchedUserAllergies = state.allergies.filter(userAllergy =>
+        detectedAllergens.some(item => item.toLowerCase().includes(userAllergy.toLowerCase()))
+      );
+
+      if (matchedUserAllergies.length > 0) {
+        allergyWarningBanner.classList.remove('hidden');
+        allergyWarningText.textContent = `Produk ini terdeteksi mengandung ${matchedUserAllergies.join(', ')} yang sesuai dengan riwayat alergi kamu.`;
+      } else {
+        allergyWarningBanner.classList.add('hidden');
+      }
+
+      const watchList = document.getElementById('watchIngredientsList');
+      const watchItems = Array.isArray(data.bahan_perlu_diwaspadai) ? data.bahan_perlu_diwaspadai : [];
+      watchList.innerHTML = '';
+
+      if (watchItems.length === 0) {
+        watchList.innerHTML = `
+          <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-100 text-xs text-emerald-800 font-medium">
+            Tidak ditemukan bahan tambahan sintetis atau aditif berisiko tinggi pada komposisi.
+          </div>
+        `;
+      } else {
+        watchItems.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'p-3 rounded-2xl bg-rose-50/60 border border-rose-100';
+          card.innerHTML = `
+            <p class="text-xs font-bold text-rose-900">${escapeHtml(item.nama_bahan)}</p>
+            <p class="text-xs text-slate-700 mt-0.5 leading-relaxed">${escapeHtml(item.alasan)}</p>
+          `;
+          watchList.appendChild(card);
+        });
+      }
+
+      const positiveList = document.getElementById('positivePointsList');
+      const positiveItems = Array.isArray(data.poin_positif) ? data.poin_positif : [];
+      positiveList.innerHTML = '';
+
+      if (positiveItems.length === 0) {
+        positiveList.innerHTML = '<li class="text-xs text-slate-500 italic">Tidak ada keunggulan nutrisi yang menonjol.</li>';
+      } else {
+        positiveItems.forEach(point => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2 text-xs text-slate-700 bg-emerald-50/50 px-3 py-2 rounded-xl border border-emerald-100/80';
+          li.innerHTML = `<span class="text-emerald-600 font-bold mt-0.5">✓</span><span>${escapeHtml(point)}</span>`;
+          positiveList.appendChild(li);
+        });
+      }
+
+      const negativeList = document.getElementById('negativePointsList');
+      const negativeItems = Array.isArray(data.poin_negatif) ? data.poin_negatif : [];
+      negativeList.innerHTML = '';
+
+      if (negativeItems.length === 0) {
+        negativeList.innerHTML = '<li class="text-xs text-slate-500 italic">Tidak ada poin negatif signifikan yang ditemukan.</li>';
+      } else {
+        negativeItems.forEach(point => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2 text-xs text-slate-700 bg-rose-50/50 px-3 py-2 rounded-xl border border-rose-100/80';
+          li.innerHTML = `<span class="text-rose-600 font-bold mt-0.5">✕</span><span>${escapeHtml(point)}</span>`;
+          negativeList.appendChild(li);
+        });
+      }
+
+      const allergenChips = document.getElementById('allergenChips');
+      allergenChips.innerHTML = '';
+
+      if (detectedAllergens.length === 0) {
+        allergenChips.innerHTML = '<span class="text-xs text-slate-500">Tidak terdeteksi alergen utama</span>';
+      } else {
+        detectedAllergens.forEach(al => {
+          const isMatched = state.allergies.some(u => al.toLowerCase().includes(u.toLowerCase()));
+          const span = document.createElement('span');
+          span.className = isMatched
+            ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300'
+            : 'px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700';
+          span.textContent = al;
+          allergenChips.appendChild(span);
+        });
+      }
+
+      document.getElementById('servingAdviceText').textContent =
+        data.saran_penyajian || 'Sajikan dalam porsi wajar dan imbangi dengan air putih serta makanan bergizi seimbang.';
+
+      resultSection.classList.remove('hidden');
+      resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    let loadingInterval = null;
+    function setLoadingState(isLoading) {
+      const loadingCard = document.getElementById('loadingCard');
+      const resultSection = document.getElementById('resultSection');
+      const btnAnalyze = document.getElementById('btnAnalyze');
+      const stepTitle = document.getElementById('loadingStepTitle');
+      const stepDesc = document.getElementById('loadingStepDesc');
+      const progressBar = document.getElementById('loadingProgressBar');
+
+      if (isLoading) {
+        resultSection.classList.add('hidden');
+        loadingCard.classList.remove('hidden');
+        btnAnalyze.disabled = true;
+        btnAnalyze.classList.add('opacity-60', 'cursor-not-allowed');
+
+        const steps = [
+          { title: 'Membaca label komposisi...', desc: 'Mengekstrak daftar bahan dan tabel nilai gizi dari foto', pct: '30%' },
+          { title: 'Memeriksa gula, garam & BTP...', desc: 'Mencocokkan dengan batas aman ' + ((state.gender === 'Perempuan' && state.femaleCondition !== 'Normal') ? state.femaleCondition : state.gender) + ' (' + state.ageGroup + ')', pct: '65%' },
+          { title: 'Menyusun rekomendasi ahli gizi...', desc: 'Menyiapkan ringkasan & saran konsumsi', pct: '90%' }
+        ];
+        let stepIdx = 0;
+        stepTitle.textContent = steps[0].title;
+        stepDesc.textContent = steps[0].desc;
+        progressBar.style.width = steps[0].pct;
+
+        loadingInterval = setInterval(() => {
+          stepIdx = (stepIdx + 1) % steps.length;
+          stepTitle.textContent = steps[stepIdx].title;
+          stepDesc.textContent = steps[stepIdx].desc;
+          progressBar.style.width = steps[stepIdx].pct;
+        }, 1400);
+
+        loadingCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        clearInterval(loadingInterval);
+        loadingCard.classList.add('hidden');
+        if (state.imageBase64) {
+          btnAnalyze.disabled = false;
+          btnAnalyze.classList.remove('opacity-60', 'cursor-not-allowed');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 8. HISTORY MANAGEMENT (LOCALSTORAGE)
+    // =========================================================================
+    function loadHistoryFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        state.history = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        state.history = [];
+      }
+      updateHistoryBadge();
+    }
+
+    function saveResultToHistory(resultData) {
+      if (state.history.length > 0 && state.history[0].data.nama_produk_terdeteksi === resultData.nama_produk_terdeteksi) {
+        return;
+      }
+
+      const entry = {
+        id: Date.now(),
+        timestamp: new Date().toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'short',
+          hour: '2-digit',
+          minute: '2-digit'
+        }),
+        ageGroup: state.ageGroup,
+        gender: (state.gender === 'Perempuan' && state.femaleCondition !== 'Normal') ? `Perempuan (${state.femaleCondition})` : state.gender,
+        data: resultData
+      };
+
+      state.history.unshift(entry);
+      if (state.history.length > 30) {
+        state.history = state.history.slice(0, 30);
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.history));
+      } catch (e) {
+        console.warn('LocalStorage penuh:', e);
+      }
+      updateHistoryBadge();
+    }
+
+    function updateHistoryBadge() {
+      const badge = document.getElementById('historyCountBadge');
+      if (badge) badge.textContent = state.history.length;
+    }
+
+    function renderHistoryList() {
+      const container = document.getElementById('historyListContainer');
+      const emptyState = document.getElementById('emptyHistoryState');
+      const clearBtn = document.getElementById('btnClearHistory');
+
+      container.innerHTML = '';
+
+      if (state.history.length === 0) {
+        emptyState.classList.remove('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      clearBtn.classList.remove('hidden');
+
+      state.history.forEach(item => {
+        const d = item.data;
+        const normalizedScore = normalizeHealthScore(d.skor_kesehatan);
+        const status = (d.status_keamanan || 'BATASI').toUpperCase();
+        let badgeStyle = 'bg-amber-100 text-amber-800';
+        let badgeLabel = '⚠️ BATASI';
+
+        if (status === 'AMAN') {
+          badgeStyle = 'bg-emerald-100 text-emerald-800';
+          badgeLabel = '✅ AMAN';
+        } else if (status === 'HINDARI') {
+          badgeStyle = 'bg-rose-100 text-rose-800';
+          badgeLabel = '⛔ HINDARI';
+        }
+
+        const profileInfo = item.gender ? `${item.gender} • ${item.ageGroup}` : item.ageGroup;
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-3.5 border border-cream-200 shadow-sm hover:border-sage-400 transition cursor-pointer flex items-center justify-between gap-3';
+        card.onclick = () => {
+          state.ageGroup = item.ageGroup || state.ageGroup;
+          switchTab('scan');
+          renderAnalysisResult(d);
+        };
+
+        card.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeStyle}">${badgeLabel}</span>
+              <span class="text-[11px] text-slate-400 truncate">${escapeHtml(item.timestamp)} • ${escapeHtml(profileInfo)}</span>
+            </div>
+            <h4 class="text-sm font-bold text-slate-800 truncate">${escapeHtml(d.nama_produk_terdeteksi || 'Makanan / Snack')}</h4>
+            <p class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(d.ringkasan_singkat || '')}</p>
+          </div>
+          <div class="shrink-0 w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center justify-center">
+            <span class="text-sm font-black text-slate-800">${normalizedScore}</span>
+            <span class="text-[9px] font-bold text-slate-400">/10</span>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function clearAllHistory() {
+      state.history = [];
+      localStorage.removeItem(STORAGE_KEY);
+      updateHistoryBadge();
+      renderHistoryList();
+      showToast('Semua riwayat berhasil dihapus.', 'info');
+    }
+
+    // =========================================================================
+    // 9. UTILITIES (CLIPBOARD & TOAST)
+    // =========================================================================
+    function copyReportSummary() {
+      if (!state.currentResult) return;
+      const r = state.currentResult;
+      const profileLabel = (state.gender === 'Perempuan' && state.femaleCondition !== 'Normal')
+        ? `Perempuan - ${state.femaleCondition}, ${state.ageGroup}`
+        : `${state.gender}, ${state.ageGroup}`;
+      const negatifText = r.poin_negatif?.length ? `\nPoin Negatif: ${r.poin_negatif.join('; ')}` : '';
+      const text = `🍎 *Hasil Cek Jajan (${profileLabel})*\nProduk: ${r.nama_produk_terdeteksi}\nStatus: ${r.status_keamanan} (Skor ${normalizeHealthScore(r.skor_kesehatan)}/10)\nKesimpulan: ${r.ringkasan_singkat}${negatifText}\nSaran: ${r.saran_penyajian}`;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Ringkasan hasil berhasil disalin!', 'success');
+      } catch (err) {
+        showToast('Gagal menyalin teks.', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimeout = null;
+    function showToast(message, type = 'info') {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+
+      if (type === 'error') {
+        banner.className = 'mx-4 mt-3 px-4 py-3 rounded-2xl bg-rose-700 text-white text-xs font-medium shadow-lg flex items-center justify-between gap-2';
+      } else if (type === 'success') {
+        banner.className = 'mx-4 mt-3 px-4 py-3 rounded-2xl bg-emerald-700 text-white text-xs font-medium shadow-lg flex items-center justify-between gap-2';
+      } else {
+        banner.className = 'mx-4 mt-3 px-4 py-3 rounded-2xl bg-slate-800 text-white text-xs font-medium shadow-lg flex items-center justify-between gap-2';
+      }
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => hideToast(), 5000);
+      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function hideToast() {
+      document.getElementById('toastBanner').classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
 </body>
 </html>
