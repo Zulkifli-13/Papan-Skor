@@ -12,6 +12,7 @@
     
     <!-- Manifest & Ikon PWA -->
     <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23071122'/%3E%3Crect x='54' y='132' width='404' height='248' rx='36' fill='none' stroke='%23d98a2b' stroke-width='10'/%3E%3Crect x='68' y='146' width='376' height='220' rx='24' fill='none' stroke='%23d98a2b' stroke-width='6'/%3E%3Cline x1='256' y1='174' x2='256' y2='214' stroke='%23d98a2b' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='256' y1='298' x2='256' y2='338' stroke='%23d98a2b' stroke-width='7' stroke-linecap='round'/%3E%3Ctext x='256' y='262' fill='%23d98a2b' font-family='sans-serif' font-weight='800' font-size='44' text-anchor='middle' dominant-baseline='middle'%3EVS%3C/text%3E%3Crect x='116' y='182' width='68' height='148' rx='34' fill='none' stroke='%23ffffff' stroke-width='11'/%3E%3Cline x1='128' y1='310' x2='172' y2='202' stroke='%23ffffff' stroke-width='9' stroke-linecap='round'/%3E%3Crect x='328' y='182' width='68' height='148' rx='34' fill='none' stroke='%23d98a2b' stroke-width='11'/%3E%3Cline x1='340' y1='310' x2='384' y2='202' stroke='%23d98a2b' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
     <link rel="apple-touch-icon" href="./icon-192.png">
@@ -2089,8 +2090,7 @@
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js', { scope: './' })
-                    .then((reg) => console.log('Service Worker aktif:', reg.scope))
-                    .catch((err) => console.warn('Gagal mendaftarkan Service Worker:', err));
+                    .catch(() => {});
             });
         }
 
@@ -2105,12 +2105,11 @@
         if (btnInstall) {
             btnInstall.addEventListener('click', async () => {
                 if (!deferredPrompt) {
-                    document.getElementById('installGuideModal').classList.remove('hidden');
+                    triggerManualInstallGuide();
                     return;
                 }
                 deferredPrompt.prompt();
-                const { outcome } = await deferredPrompt.userChoice;
-                console.log('Hasil pilihan instalasi:', outcome);
+                await deferredPrompt.userChoice;
                 deferredPrompt = null;
                 btnInstall.style.display = 'none';
             });
@@ -2121,64 +2120,104 @@
             if (btnInstall) {
                 btnInstall.style.display = 'none';
             }
-            showToast('Aplikasi berhasil diinstal di HP!');
+            showToast('Aplikasi Papan Skor berhasil diinstal di HP!');
         });
 
         function triggerManualInstallGuide() {
-            if (deferredPrompt && btnInstall) {
-                btnInstall.click();
-            } else {
-                document.getElementById('installGuideModal').classList.remove('hidden');
-            }
+            document.getElementById('installGuideModal').classList.remove('hidden');
         }
 
-        // Generator Ikon PNG 192x192 & 512x512 otomatis via Canvas untuk di-upload ke GitHub
+        // Generator Ikon PNG 192x192 & 512x512 otomatis via Canvas sesuai logo minimalis 0 | VS | 0
+        function drawRoundedRectPath(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+        }
+
+        function drawSlashedZero(ctx, cx, cy, w, h, strokeColor, lineWidth) {
+            ctx.save();
+            ctx.strokeStyle = strokeColor;
+            ctx.lineWidth = lineWidth;
+            ctx.lineCap = 'round';
+
+            const r = w / 2;
+            drawRoundedRectPath(ctx, cx - w / 2, cy - h / 2, w, h, r);
+            ctx.stroke();
+
+            // Garis miring khas angka 0 papan skor
+            ctx.lineWidth = lineWidth * 0.82;
+            ctx.beginPath();
+            ctx.moveTo(cx - w * 0.31, cy + h * 0.34);
+            ctx.lineTo(cx + w * 0.31, cy - h * 0.34);
+            ctx.stroke();
+            ctx.restore();
+        }
+
         function generateIconPNG(size, filename) {
             const canvas = document.createElement('canvas');
             canvas.width = size;
             canvas.height = size;
             const ctx = canvas.getContext('2d');
 
-            // Background rounded square
-            const r = size * 0.22;
-            ctx.fillStyle = '#0f172a';
-            ctx.beginPath();
-            ctx.moveTo(r, 0);
-            ctx.lineTo(size - r, 0);
-            ctx.quadraticCurveTo(size, 0, size, r);
-            ctx.lineTo(size, size - r);
-            ctx.quadraticCurveTo(size, size, size - r, size);
-            ctx.lineTo(r, size);
-            ctx.quadraticCurveTo(0, size, 0, size - r);
-            ctx.lineTo(0, r);
-            ctx.quadraticCurveTo(0, 0, r, 0);
-            ctx.closePath();
+            const gold = '#d98a2b';
+            const white = '#ffffff';
+            const navyBg = '#071122';
+
+            // Latar belakang biru dongker gelap
+            drawRoundedRectPath(ctx, 0, 0, size, size, size * 0.22);
+            ctx.fillStyle = navyBg;
             ctx.fill();
 
-            // Border & garis tengah
-            ctx.strokeStyle = '#1e293b';
-            ctx.lineWidth = size * 0.025;
+            // Bingkai ganda Papan Skor (emas)
+            const outerX = size * 0.105;
+            const outerY = size * 0.255;
+            const outerW = size * 0.79;
+            const outerH = size * 0.49;
+
+            ctx.strokeStyle = gold;
+            ctx.lineWidth = size * 0.02;
+            drawRoundedRectPath(ctx, outerX, outerY, outerW, outerH, size * 0.072);
             ctx.stroke();
 
-            ctx.strokeStyle = '#334155';
-            ctx.lineWidth = size * 0.015;
-            ctx.setLineDash([size * 0.03, size * 0.03]);
+            const inset = size * 0.028;
+            ctx.lineWidth = size * 0.012;
+            drawRoundedRectPath(ctx, outerX + inset, outerY + inset, outerW - inset * 2, outerH - inset * 2, size * 0.05);
+            ctx.stroke();
+
+            // Garis pemisah vertikal atas & bawah di tengah
+            const cx = size * 0.5;
+            const cy = size * 0.5;
+            ctx.lineCap = 'round';
+            ctx.lineWidth = size * 0.014;
             ctx.beginPath();
-            ctx.moveTo(size / 2, size * 0.14);
-            ctx.lineTo(size / 2, size * 0.86);
+            ctx.moveTo(cx, size * 0.335);
+            ctx.lineTo(cx, size * 0.415);
+            ctx.moveTo(cx, size * 0.585);
+            ctx.lineTo(cx, size * 0.665);
             ctx.stroke();
-            ctx.setLineDash([]);
 
-            // Angka skor 15 & 14
-            ctx.font = `900 ${Math.round(size * 0.34)}px "Arial Black", Impact, sans-serif`;
+            // Tulisan "VS" emas di tengah
+            ctx.fillStyle = gold;
+            ctx.font = `700 ${Math.round(size * 0.088)}px system-ui, -apple-system, sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
+            ctx.fillText('VS', cx, cy + size * 0.004);
 
-            ctx.fillStyle = '#10b981';
-            ctx.fillText('15', size * 0.29, size * 0.53);
+            // Angka 0 kiri (Putih) & Angka 0 kanan (Emas)
+            const digitW = size * 0.132;
+            const digitH = size * 0.285;
+            const strokeW = size * 0.022;
 
-            ctx.fillStyle = '#f59e0b';
-            ctx.fillText('14', size * 0.71, size * 0.53);
+            drawSlashedZero(ctx, size * 0.295, cy, digitW, digitH, white, strokeW);
+            drawSlashedZero(ctx, size * 0.705, cy, digitW, digitH, gold, strokeW);
 
             canvas.toBlob((blob) => {
                 if (!blob) return;
