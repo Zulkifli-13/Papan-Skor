@@ -1,4 +1,4 @@
-const CACHE_NAME = 'papan-skor-pwa-v5';
+const CACHE_NAME = 'papan-skor-pwa-v6';
 
 const CORE_ASSETS = [
   './',
