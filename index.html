@@ -10,10 +10,11 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Papan Skor">
     
-    <!-- Inline Data URI Manifest & Icon agar 1 file HTML bisa di-install langsung ke Home Screen HP -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Ctext x='150' y='305' font-family='Arial Black,sans-serif' font-size='150' font-weight='900' fill='%2310b981' text-anchor='middle'%3E15%3C/text%3E%3Ctext x='362' y='305' font-family='Arial Black,sans-serif' font-size='150' font-weight='900' fill='%23f59e0b' text-anchor='middle'%3E14%3C/text%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Ctext x='150' y='305' font-family='Arial Black,sans-serif' font-size='150' font-weight='900' fill='%2310b981' text-anchor='middle'%3E15%3C/text%3E%3Ctext x='362' y='305' font-family='Arial Black,sans-serif' font-size='150' font-weight='900' fill='%23f59e0b' text-anchor='middle'%3E14%3C/text%3E%3C/svg%3E">
-    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Papan%20Skor%20Multi-Olahraga%22%2C%22short_name%22%3A%22Papan%20Skor%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22landscape%22%2C%22background_color%22%3A%22%23020617%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520512%2520512'%253E%253Crect%2520width%3D'512'%2520height%3D'512'%2520rx%3D'112'%2520fill%3D'%25230f172a'%2F%253E%253Ctext%2520x%3D'150'%2520y%3D'305'%2520font-family%3D'Arial%2520Black%2Csans-serif'%2520font-size%3D'150'%2520font-weight%3D'900'%2520fill%3D'%252310b981'%2520text-anchor%3D'middle'%253E15%253C%2Ftext%253E%253Ctext%2520x%3D'362'%2520y%3D'305'%2520font-family%3D'Arial%2520Black%2Csans-serif'%2520font-size%3D'150'%2520font-weight%3D'900'%2520fill%3D'%2523f59e0b'%2520text-anchor%3D'middle'%253E14%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+    <!-- Manifest & Ikon PWA -->
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
@@ -801,10 +802,10 @@
                     <span id="ttsLabel">Suara: ON</span>
                 </button>
 
-                <!-- Pasang di HP -->
-                <button id="btnInstallApp" onclick="handleInstallClick()" title="Pasang ke Layar Utama HP" class="act-btn hide-compact" style="background:rgba(99, 102, 241, 0.2); color:#a5b4fc; border:1px solid rgba(99, 102, 241, 0.4);">
+                <!-- Pasang di HP (Otomatis muncul saat beforeinstallprompt siap) -->
+                <button id="btnInstallApp" style="display:none; background:rgba(99, 102, 241, 0.2); color:#a5b4fc; border:1px solid rgba(99, 102, 241, 0.4);" title="Instal Aplikasi ke HP" class="act-btn">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    <span>Pasang App</span>
+                    <span>Instal App</span>
                 </button>
 
                 <!-- Ganti Tema (Gelap / Terang) -->
@@ -1101,7 +1102,7 @@
             </div>
 
             <div class="modal-divider" style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #1e293b; padding-top:0.65rem;">
-                <button onclick="document.getElementById('settingsModal').classList.add('hidden'); handleInstallClick();" style="padding:0.45rem 0.75rem; background:rgba(99, 102, 241, 0.18); color:#a5b4fc; border:1px solid rgba(99, 102, 241, 0.35); font-weight:800; border-radius:0.65rem; cursor:pointer; font-size:0.72rem;">Pasang App di HP</button>
+                <button onclick="document.getElementById('settingsModal').classList.add('hidden'); triggerManualInstallGuide();" style="padding:0.45rem 0.75rem; background:rgba(99, 102, 241, 0.18); color:#a5b4fc; border:1px solid rgba(99, 102, 241, 0.35); font-weight:800; border-radius:0.65rem; cursor:pointer; font-size:0.72rem;">Cara Instal di HP</button>
                 <button onclick="closeSettingsModal()" style="padding:0.48rem 1.2rem; background:#f59e0b; color:#020617; font-weight:900; border-radius:0.7rem; border:none; cursor:pointer; font-size:0.75rem;">Simpan & Terapkan</button>
             </div>
         </div>
@@ -1139,8 +1140,12 @@
                 </button>
             </div>
             <div class="modal-subtext" style="font-size:0.78rem; color:#cbd5e1; line-height:1.5; display:flex; flex-direction:column; gap:0.55rem;">
-                <p><strong>1. Android (Google Chrome):</strong><br>Ketuk ikon <strong>titik tiga (⋮)</strong> di pojok kanan atas browser, lalu pilih <strong>"Tambahkan ke layar utama"</strong> (<em>Add to Home screen</em>) atau <strong>"Instal aplikasi"</strong> agar terbuka penuh tanpa tampilan browser.</p>
+                <p><strong>1. Android (Google Chrome):</strong><br>Ketuk ikon <strong>titik tiga (⋮)</strong> di pojok kanan atas browser, lalu pilih <strong>"Tambahkan ke layar utama"</strong> (<em>Add to Home screen</em>) atau <strong>"Instal aplikasi"</strong>.</p>
                 <p><strong>2. iPhone / iPad (Safari):</strong><br>Ketuk ikon <strong>Bagikan (Share)</strong> di bawah layar, lalu gulir dan pilih <strong>"Tambah ke Layar Utama"</strong> (<em>Add to Home Screen</em>).</p>
+                <div style="padding-top:0.25rem; border-top:1px dashed #334155; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+                    <span style="font-size:0.7rem; color:#94a3b8;">Butuh file ikon PNG 192 & 512 untuk repo GitHub?</span>
+                    <button type="button" onclick="downloadPWAIcons()" style="padding:0.35rem 0.65rem; background:#1e293b; color:#38bdf8; border:1px solid #334155; border-radius:0.5rem; font-size:0.68rem; font-weight:800; cursor:pointer; white-space:nowrap;">Unduh Ikon PNG</button>
+                </div>
             </div>
             <button onclick="document.getElementById('installGuideModal').classList.add('hidden')" style="width:100%; padding:0.5rem; background:#059669; color:#ffffff; font-weight:800; border-radius:0.7rem; border:none; cursor:pointer; font-size:0.78rem;">Mengerti</button>
         </div>
@@ -2081,22 +2086,121 @@
             updateUI();
         }
 
-        // INSTALL PROMPT HANDLER
+        // PWA SERVICE WORKER & INSTALL PROMPT HANDLER
         let deferredPrompt = null;
+        const btnInstall = document.getElementById('btnInstallApp');
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js', { scope: './' })
+                    .then((reg) => console.log('Service Worker aktif:', reg.scope))
+                    .catch((err) => console.warn('Gagal mendaftarkan Service Worker:', err));
+            });
+        }
+
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
+            if (btnInstall) {
+                btnInstall.style.display = 'inline-flex';
+            }
         });
 
-        function handleInstallClick() {
-            if (deferredPrompt) {
+        if (btnInstall) {
+            btnInstall.addEventListener('click', async () => {
+                if (!deferredPrompt) {
+                    document.getElementById('installGuideModal').classList.remove('hidden');
+                    return;
+                }
                 deferredPrompt.prompt();
-                deferredPrompt.userChoice.then(() => {
-                    deferredPrompt = null;
-                });
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log('Hasil pilihan instalasi:', outcome);
+                deferredPrompt = null;
+                btnInstall.style.display = 'none';
+            });
+        }
+
+        window.addEventListener('appinstalled', () => {
+            deferredPrompt = null;
+            if (btnInstall) {
+                btnInstall.style.display = 'none';
+            }
+            showToast('Aplikasi berhasil diinstal di HP!');
+        });
+
+        function triggerManualInstallGuide() {
+            if (deferredPrompt && btnInstall) {
+                btnInstall.click();
             } else {
                 document.getElementById('installGuideModal').classList.remove('hidden');
             }
+        }
+
+        // Generator Ikon PNG 192x192 & 512x512 otomatis via Canvas untuk di-upload ke GitHub
+        function generateIconPNG(size, filename) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // Background rounded square
+            const r = size * 0.22;
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.moveTo(r, 0);
+            ctx.lineTo(size - r, 0);
+            ctx.quadraticCurveTo(size, 0, size, r);
+            ctx.lineTo(size, size - r);
+            ctx.quadraticCurveTo(size, size, size - r, size);
+            ctx.lineTo(r, size);
+            ctx.quadraticCurveTo(0, size, 0, size - r);
+            ctx.lineTo(0, r);
+            ctx.quadraticCurveTo(0, 0, r, 0);
+            ctx.closePath();
+            ctx.fill();
+
+            // Border & garis tengah
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = size * 0.025;
+            ctx.stroke();
+
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = size * 0.015;
+            ctx.setLineDash([size * 0.03, size * 0.03]);
+            ctx.beginPath();
+            ctx.moveTo(size / 2, size * 0.14);
+            ctx.lineTo(size / 2, size * 0.86);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Angka skor 15 & 14
+            ctx.font = `900 ${Math.round(size * 0.34)}px "Arial Black", Impact, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            ctx.fillStyle = '#10b981';
+            ctx.fillText('15', size * 0.29, size * 0.53);
+
+            ctx.fillStyle = '#f59e0b';
+            ctx.fillText('14', size * 0.71, size * 0.53);
+
+            canvas.toBlob((blob) => {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }, 'image/png');
+        }
+
+        function downloadPWAIcons() {
+            generateIconPNG(192, 'icon-192.png');
+            setTimeout(() => generateIconPNG(512, 'icon-512.png'), 350);
+            showToast('Mengunduh icon-192.png & icon-512.png...');
         }
 
         window.onload = function () {
@@ -2112,7 +2216,7 @@
             }
 
             if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
-                document.getElementById('btnInstallApp').style.display = 'none';
+                if (btnInstall) btnInstall.style.display = 'none';
             }
 
             function bindWhistleEvents(el) {
