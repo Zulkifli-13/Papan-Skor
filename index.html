@@ -37,7 +37,6 @@
             --card-divider: rgba(30, 41, 59, 0.85);
             --team-btn-bg: rgba(2, 6, 23, 0.75);
             --score-color: #ffffff;
-            --score-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
             --tap-hint: #475569;
             --vs-bg: rgba(2, 6, 23, 0.96);
             --vs-border: #334155;
@@ -70,7 +69,6 @@
             --card-divider: #e2e8f0;
             --team-btn-bg: #f1f5f9;
             --score-color: #0f172a;
-            --score-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
             --tap-hint: #94a3b8;
             --vs-bg: #ffffff;
             --vs-border: #94a3b8;
@@ -105,7 +103,6 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* Layout Utama yang Terkunci Rapi di Layar Lanskap */
         .app-shell {
             height: 100dvh;
             width: 100vw;
@@ -117,7 +114,7 @@
             overflow: hidden;
         }
 
-        /* Header Top Bar Proporsional */
+        /* Header Top Bar */
         .top-bar {
             display: flex;
             align-items: center;
@@ -138,7 +135,6 @@
             min-width: 0;
         }
 
-        /* Dropdown Cabang Olahraga Modern */
         .sport-select-wrap {
             position: relative;
             display: inline-flex;
@@ -245,7 +241,7 @@
             transform: scale(0.94);
         }
 
-        /* Area Papan Skor Utama (2 Kolom Seimbang, Tidak Meluber) */
+        /* Area Papan Skor Utama */
         .court-grid {
             flex: 1;
             min-height: 0;
@@ -270,29 +266,6 @@
             position: relative;
             overflow: hidden;
             transition: transform 0.1s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.25s ease;
-        }
-        .score-card:active {
-            transform: scale(0.99);
-        }
-        .glow-emerald {
-            box-shadow: inset 0 1px 0 rgba(16, 185, 129, 0.12), 0 0 20px rgba(16, 185, 129, 0.08);
-            border-color: rgba(16, 185, 129, 0.3);
-        }
-        .glow-red {
-            box-shadow: inset 0 1px 0 rgba(239, 68, 68, 0.12), 0 0 20px rgba(239, 68, 68, 0.08);
-            border-color: rgba(239, 68, 68, 0.3);
-        }
-        .glow-blue {
-            box-shadow: inset 0 1px 0 rgba(59, 130, 246, 0.14), 0 0 20px rgba(59, 130, 246, 0.09);
-            border-color: rgba(59, 130, 246, 0.3);
-        }
-        .glow-amber {
-            box-shadow: inset 0 1px 0 rgba(245, 158, 11, 0.14), 0 0 20px rgba(245, 158, 11, 0.09);
-            border-color: rgba(245, 158, 11, 0.3);
-        }
-        .serving-card {
-            border-color: rgba(245, 158, 11, 0.52) !important;
-            box-shadow: inset 0 0 16px rgba(245, 158, 11, 0.06), 0 0 20px rgba(245, 158, 11, 0.12);
         }
         .score-card:active {
             transform: scale(0.99);
@@ -399,7 +372,7 @@
             flex-shrink: 0;
         }
 
-        /* Area Tap Angka Skor Tengah */
+        /* Area Tap Angka Skor Tengah (Aman tidak terpotong) */
         .score-tap-zone {
             flex: 1;
             min-height: 0;
@@ -410,13 +383,14 @@
             z-index: 10;
             position: relative;
             overflow: hidden;
+            padding: 0.15rem 0;
         }
 
         .font-score {
             font-family: 'Barlow Condensed', 'DIN Condensed', 'Arial Narrow', 'Roboto Condensed', system-ui, sans-serif;
-            font-size: clamp(11.5rem, min(80vh, 45vw), 32rem);
+            font-size: clamp(6.5rem, min(52vh, 38vw), 28rem);
             font-weight: 700;
-            line-height: 0.78;
+            line-height: 0.86;
             letter-spacing: -0.015em;
             font-variant-numeric: tabular-nums;
             color: var(--score-color);
@@ -444,7 +418,7 @@
             justify-content: space-between;
             z-index: 10;
             border-top: 1px solid var(--card-divider);
-            padding-top: 0.4rem;
+            padding-top: 0.35rem;
             gap: 0.35rem;
             flex-shrink: 0;
         }
@@ -453,7 +427,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.25rem;
-            padding: 0.3rem 0.55rem;
+            padding: 0.28rem 0.55rem;
             background: var(--btn-sec-bg);
             color: var(--btn-sec-text);
             border: 1px solid var(--btn-sec-border);
@@ -479,7 +453,7 @@
         .mini-badge {
             font-size: 0.65rem;
             font-weight: 800;
-            padding: 0.22rem 0.5rem;
+            padding: 0.2rem 0.5rem;
             border-radius: 0.5rem;
             background: var(--pill-bg);
             border: 1px solid var(--pill-border);
@@ -529,7 +503,7 @@
             min-height: 2.55rem;
         }
 
-        /* Theme Overrides untuk Elemen Kontras Tinggi di Mode Terang */
+        /* Theme Overrides untuk Mode Terang */
         body.light-theme .serve-pill {
             background: #fef3c7;
             border-color: #f59e0b;
@@ -579,13 +553,6 @@
             border-color: var(--input-border) !important;
             color: #0f172a !important;
         }
-        body.light-theme .history-item-card {
-            background: #f8fafc !important;
-            border-color: #cbd5e1 !important;
-        }
-        body.light-theme .history-teams {
-            color: #0f172a !important;
-        }
 
         /* Banner Potret Non-Blocking */
         .portrait-banner {
@@ -618,7 +585,7 @@
 
         .hidden { display: none !important; }
 
-        /* Mode Full Size (Sembunyikan Top & Bottom Bar, Papan Skor Penuh) */
+        /* Mode Full Size (Layar Penuh Tanpa Browser Bar & Fokus Papan Skor) */
         body.full-size-mode .top-bar,
         body.full-size-mode .bottom-bar,
         body.full-size-mode .portrait-banner {
@@ -629,28 +596,29 @@
             gap: 0;
         }
         body.full-size-mode .font-score {
-            font-size: clamp(13rem, min(88vh, 48vw), 36rem);
+            font-size: clamp(8rem, min(68vh, 44vw), 32rem);
         }
 
+        /* Tombol Keluar Full Size diposisikan di atas pembatas tengah agar tidak menutupi SET 0 */
         .exit-fullsize-btn {
             display: none;
             position: fixed;
-            top: 0.55rem;
+            top: max(0.5rem, env(safe-area-inset-top));
             left: 50%;
             transform: translateX(-50%);
             z-index: 45;
             align-items: center;
-            gap: 0.3rem;
+            gap: 0.25rem;
             background: var(--vs-bg);
             border: 1px solid var(--vs-border);
             color: var(--vs-text);
-            padding: 0.25rem 0.65rem;
+            padding: 0.22rem 0.6rem;
             border-radius: 999px;
-            font-size: 0.66rem;
+            font-size: 0.62rem;
             font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-            opacity: 0.85;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            opacity: 0.9;
             transition: opacity 0.15s ease, transform 0.1s ease;
         }
         .exit-fullsize-btn:active {
@@ -700,12 +668,12 @@
             }
         }
 
-        /* Penyesuaian Layar Sangat Pendek (Tinggi <= 390px) */
-        @media (max-height: 390px) {
+        /* Penyesuaian Layar Lanskap HP (Tinggi <= 460px) agar skor tidak pernah terpotong */
+        @media (max-height: 460px) {
             .app-shell {
-                gap: 0.3rem;
-                padding-top: 0.3rem;
-                padding-bottom: 0.3rem;
+                gap: 0.35rem;
+                padding-top: 0.35rem;
+                padding-bottom: 0.35rem;
             }
             .score-card {
                 padding: 0.45rem 0.7rem;
@@ -715,7 +683,12 @@
                 display: none;
             }
             .font-score {
-                font-size: clamp(9rem, min(74vh, 38vw), 18rem);
+                font-size: clamp(6rem, min(48vh, 34vw), 18rem);
+                line-height: 0.88;
+            }
+            body.full-size-mode .font-score {
+                font-size: clamp(7.5rem, min(64vh, 42vw), 22rem);
+                line-height: 0.88;
             }
         }
 
@@ -730,9 +703,9 @@
     <div id="app" class="app-shell">
         
         <!-- TOMBOL KELUAR MODE FULL SIZE -->
-        <button id="btnExitFullSize" onclick="toggleFullSizeMode()" title="Kembalikan Bar Navigasi" class="exit-fullsize-btn">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-            <span>Tampilkan Menu</span>
+        <button id="btnExitFullSize" onclick="toggleFullSizeMode()" title="Kembalikan Bar Navigasi & Browser" class="exit-fullsize-btn">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            <span>Menu</span>
         </button>
 
         <!-- NON-BLOCKING PORTRAIT INFO BANNER -->
@@ -816,19 +789,14 @@
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
                 </button>
 
-                <!-- Full Size Papan Skor (Sembunyikan Header & Footer) -->
-                <button id="btnFullSize" onclick="toggleFullSizeMode()" title="Full Size Papan Skor" class="icon-btn">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                <!-- Full Size Tanpa Browser Bar -->
+                <button id="btnFullSize" onclick="toggleFullSizeMode()" title="Full Size Layar HP (Tanpa Bar Browser)" class="icon-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
                 </button>
 
                 <!-- Pengaturan -->
                 <button onclick="openSettingsModal()" title="Pengaturan Pertandingan" class="icon-btn">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                </button>
-
-                <!-- Layar Penuh -->
-                <button onclick="toggleFullscreen()" title="Layar Penuh" class="icon-btn">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
                 </button>
             </div>
         </header>
@@ -1023,7 +991,6 @@
             </div>
 
             <div style="display:flex; flex-direction:column; gap:0.7rem; font-size:0.75rem;">
-                <!-- Pilihan Tema Tampilan -->
                 <div>
                     <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Tema Tampilan Papan Skor:</label>
                     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
@@ -1143,9 +1110,8 @@
                 </button>
             </div>
             <div class="modal-subtext" style="font-size:0.78rem; color:#cbd5e1; line-height:1.5; display:flex; flex-direction:column; gap:0.55rem;">
-                <p><strong>1. Android (Google Chrome):</strong><br>Ketuk ikon <strong>titik tiga (⋮)</strong> di pojok kanan atas browser, lalu pilih <strong>"Tambahkan ke layar utama"</strong> (<em>Add to Home screen</em>).</p>
+                <p><strong>1. Android (Google Chrome):</strong><br>Ketuk ikon <strong>titik tiga (⋮)</strong> di pojok kanan atas browser, lalu pilih <strong>"Tambahkan ke layar utama"</strong> (<em>Add to Home screen</em>) atau <strong>"Instal aplikasi"</strong> agar terbuka penuh tanpa tampilan browser.</p>
                 <p><strong>2. iPhone / iPad (Safari):</strong><br>Ketuk ikon <strong>Bagikan (Share)</strong> di bawah layar, lalu gulir dan pilih <strong>"Tambah ke Layar Utama"</strong> (<em>Add to Home Screen</em>).</p>
-                <p style="color:#f59e0b; font-size:0.72rem;">Catatan: Buka file HTML langsung di browser HP agar menu pemasangan muncul.</p>
             </div>
             <button onclick="document.getElementById('installGuideModal').classList.add('hidden')" style="width:100%; padding:0.5rem; background:#059669; color:#ffffff; font-weight:800; border-radius:0.7rem; border:none; cursor:pointer; font-size:0.78rem;">Mengerti</button>
         </div>
@@ -1274,7 +1240,6 @@
             29: 'Dua puluh sembilan', 30: 'Tiga puluh'
         };
 
-        // Toast Helper
         let toastTimer = null;
         function showToast(msg) {
             const el = document.getElementById('toastNotification');
@@ -1301,7 +1266,7 @@
             }
         });
 
-        // WHISTLE SYNTHESIZER (Web Audio API)
+        // WHISTLE SYNTHESIZER
         let audioCtx = null;
         let whistleOsc1 = null;
         let whistleOsc2 = null;
@@ -1404,7 +1369,7 @@
             }
         }
 
-        // PENGATURAN TEMA (GELAP / TERANG)
+        // TEMA GELAP / TERANG
         function setTheme(themeName, silent = false) {
             state.theme = themeName === 'light' ? 'light' : 'dark';
             const isLight = state.theme === 'light';
@@ -1437,7 +1402,6 @@
                 }
             }
 
-            // Segarkan gaya tombol TTS agar sesuai tema aktif
             const ttsBtn = document.getElementById('btnTTS');
             if (ttsBtn) {
                 if (state.ttsEnabled) {
@@ -1543,10 +1507,8 @@
 
         function handleServeLogic(scoringPlayer) {
             if (state.serveRule === 'rally') {
-                // Pemenang reli memegang servis (Badminton, Voli, Takraw)
                 state.server = scoringPlayer;
             } else if (state.serveRule === 'alternate2') {
-                // Tenis Meja: ganti servis tiap 2 poin, atau tiap 1 poin saat deuce
                 const totalPoints = state.p1.score + state.p2.score;
                 const deuceThreshold = Math.max(1, state.targetPoints - 1);
                 const isDeuce = state.p1.score >= deuceThreshold && state.p2.score >= deuceThreshold;
@@ -1557,7 +1519,6 @@
                     state.server = (state.server === 'p1') ? 'p2' : 'p1';
                 }
             } else if (state.serveRule === 'tiebreak') {
-                // Tenis / Padel Tie-Break: poin ke-1 ganti servis, lalu ganti setiap poin ganjil (1, 3, 5, ...)
                 const totalPoints = state.p1.score + state.p2.score;
                 if (totalPoints % 2 === 1) {
                     state.server = (state.server === 'p1') ? 'p2' : 'p1';
@@ -1735,7 +1696,6 @@
 
         function handleSportDropdownChange(val) {
             if (val === 'custom') {
-                // Kembalikan pilihan visual ke preset saat ini lalu buka pengaturan kustom
                 document.getElementById('sportSelector').value = state.presetKey;
                 openSettingsModal(true);
                 return;
@@ -1857,8 +1817,6 @@
             const p2ScoreEl = document.getElementById('p2Score');
             p1ScoreEl.innerText = state.p1.score;
             p2ScoreEl.innerText = state.p2.score;
-            p1ScoreEl.classList.toggle('two-digits', state.p1.score >= 10);
-            p2ScoreEl.classList.toggle('two-digits', state.p2.score >= 10);
 
             document.getElementById('p1Sets').innerText = state.p1.setsWon;
             document.getElementById('p2Sets').innerText = state.p2.setsWon;
@@ -1891,7 +1849,6 @@
                 document.getElementById('p2PositionHint').innerText = p2Even ? 'Kanan (Genap)' : 'Kiri (Ganjil)';
             }
 
-            // Indikator Tensi Pertandingan (Deuce / Game Point / Match Point / Sudden Death)
             const tension = getMatchTensionState();
             const centerBadge = document.getElementById('centerTensionBadge');
             const p1StatusBadge = document.getElementById('p1PointStatusBadge');
@@ -2059,22 +2016,40 @@
             updateUI();
         }
 
+        // FULL SIZE LAYAR HP (Menyembunyikan bilah browser via Fullscreen API + menyembunyikan bar menu aplikasi)
         function toggleFullSizeMode() {
-            const isFull = document.body.classList.toggle('full-size-mode');
-            if (isFull) {
-                showToast("Mode Full Size aktif — ketuk 'Tampilkan Menu' di atas untuk keluar");
+            const isEnteringFull = !document.body.classList.contains('full-size-mode');
+            document.body.classList.toggle('full-size-mode', isEnteringFull);
+
+            if (isEnteringFull) {
+                const docEl = document.documentElement;
+                const reqFS = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen;
+                if (reqFS && !document.fullscreenElement && !document.webkitFullscreenElement) {
+                    reqFS.call(docEl).catch(() => {});
+                }
+                if (screen.orientation && screen.orientation.lock) {
+                    screen.orientation.lock('landscape').catch(() => {});
+                }
+                showToast("Mode Layar Penuh aktif");
+            } else {
+                if (document.fullscreenElement || document.webkitFullscreenElement) {
+                    const exitFS = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+                    if (exitFS) exitFS.call(document).catch(() => {});
+                }
             }
         }
 
-        function toggleFullscreen() {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen().catch(() => {
-                    showToast("Mode layar penuh dibatasi di jendela pratinjau");
-                });
-            } else if (document.exitFullscreen) {
-                document.exitFullscreen();
+        // Sinkronisasi jika pengguna keluar dari fullscreen lewat tombol sistem HP / gestur swipe
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement && document.body.classList.contains('full-size-mode')) {
+                document.body.classList.remove('full-size-mode');
             }
-        }
+        });
+        document.addEventListener('webkitfullscreenchange', () => {
+            if (!document.webkitFullscreenElement && document.body.classList.contains('full-size-mode')) {
+                document.body.classList.remove('full-size-mode');
+            }
+        });
 
         // INSTALL PROMPT HANDLER
         let deferredPrompt = null;
