@@ -1,4 +1,4 @@
-const CACHE_NAME = 'papan-skor-pwa-v3';
+const CACHE_NAME = 'papan-skor-pwa-v4';
 
 const CORE_ASSETS = [
   '/Papan-Skor/',
@@ -9,11 +9,6 @@ const CORE_ASSETS = [
 const OPTIONAL_ASSETS = [
   '/Papan-Skor/icon-192.png',
   '/Papan-Skor/icon-512.png'
-];
-
-const OPTIONAL_ASSETS = [
-  './icon-192.png',
-  './icon-512.png'
 ];
 
 // Tahap Install: Simpan aset inti & ikon secara terpisah agar tidak gagal jika ikon belum terunggah
