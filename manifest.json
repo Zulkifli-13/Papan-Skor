@@ -1,10 +1,9 @@
 {
-"id": "/Papan-Skor/",
 "name": "Papan Skor Multi-Olahraga",
 "short_name": "Papan Skor",
 "description": "Aplikasi papan skor digital untuk Badminton (BWF 3x15 & 3x21), Tenis Meja, Voli, Takraw, dan olahraga lainnya.",
-"start_url": "/Papan-Skor/index.html",
-"scope": "/Papan-Skor/",
+"start_url": "./index.html",
+"scope": "./",
 "display": "standalone",
 "orientation": "landscape",
 "background_color": "#020617",
