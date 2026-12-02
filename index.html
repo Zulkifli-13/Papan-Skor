@@ -618,6 +618,48 @@
 
         .hidden { display: none !important; }
 
+        /* Mode Full Size (Sembunyikan Top & Bottom Bar, Papan Skor Penuh) */
+        body.full-size-mode .top-bar,
+        body.full-size-mode .bottom-bar,
+        body.full-size-mode .portrait-banner {
+            display: none !important;
+        }
+        body.full-size-mode .app-shell {
+            padding: max(0.35rem, env(safe-area-inset-top)) max(0.45rem, env(safe-area-inset-right)) max(0.35rem, env(safe-area-inset-bottom)) max(0.45rem, env(safe-area-inset-left));
+            gap: 0;
+        }
+        body.full-size-mode .font-score {
+            font-size: clamp(13rem, min(88vh, 48vw), 36rem);
+        }
+
+        .exit-fullsize-btn {
+            display: none;
+            position: fixed;
+            top: 0.55rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 45;
+            align-items: center;
+            gap: 0.3rem;
+            background: var(--vs-bg);
+            border: 1px solid var(--vs-border);
+            color: var(--vs-text);
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.66rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+            opacity: 0.85;
+            transition: opacity 0.15s ease, transform 0.1s ease;
+        }
+        .exit-fullsize-btn:active {
+            transform: translateX(-50%) scale(0.95);
+        }
+        body.full-size-mode .exit-fullsize-btn {
+            display: inline-flex;
+        }
+
         /* Toast Notification */
         #toastNotification {
             position: fixed;
@@ -687,6 +729,12 @@
     <!-- MAIN APP LANDSCAPE CONTAINER -->
     <div id="app" class="app-shell">
         
+        <!-- TOMBOL KELUAR MODE FULL SIZE -->
+        <button id="btnExitFullSize" onclick="toggleFullSizeMode()" title="Kembalikan Bar Navigasi" class="exit-fullsize-btn">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            <span>Tampilkan Menu</span>
+        </button>
+
         <!-- NON-BLOCKING PORTRAIT INFO BANNER -->
         <div id="portraitBanner" class="portrait-banner">
             <div style="display:flex; align-items:center; gap:0.4rem;">
@@ -768,9 +816,9 @@
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
                 </button>
 
-                <!-- Riwayat -->
-                <button onclick="openHistoryModal()" title="Riwayat Pertandingan" class="icon-btn">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <!-- Full Size Papan Skor (Sembunyikan Header & Footer) -->
+                <button id="btnFullSize" onclick="toggleFullSizeMode()" title="Full Size Papan Skor" class="icon-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
                 </button>
 
                 <!-- Pengaturan -->
@@ -1085,32 +1133,7 @@
         </div>
     </div>
 
-    <!-- MODAL 5: MATCH HISTORY -->
-    <div id="historyModal" class="hidden" style="position:fixed; inset:0; z-index:60; background:rgba(2, 6, 23, 0.78); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1rem;">
-        <div class="modal-box" style="background:#0f172a; border:1px solid #1e293b; width:100%; max-width:460px; border-radius:1.25rem; padding:1.15rem; display:flex; flex-direction:column; gap:0.8rem; max-height:85dvh;">
-            <div class="modal-divider" style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #1e293b; padding-bottom:0.6rem;">
-                <h3 class="modal-title" style="font-weight:800; font-size:1rem; color:#ffffff;">Riwayat Pertandingan</h3>
-                <button onclick="closeHistoryModal()" style="background:none; border:none; color:#94a3b8; cursor:pointer;">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
-            </div>
-
-            <div id="historyListContainer" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:0.45rem; padding-right:0.2rem;">
-                <div style="text-align:center; color:#64748b; font-size:0.8rem; padding:1.75rem 0;">Belum ada riwayat tersimpan</div>
-            </div>
-
-            <div class="modal-divider" style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #1e293b; padding-top:0.65rem;">
-                <button id="btnClearHistory" onclick="handleClearHistoryClick()" style="padding:0.4rem 0.7rem; background:rgba(239, 68, 68, 0.12); color:#f87171; border:1px solid rgba(239, 68, 68, 0.25); border-radius:0.65rem; font-size:0.7rem; font-weight:800; cursor:pointer;">
-                    Hapus Riwayat
-                </button>
-                <button onclick="closeHistoryModal()" style="padding:0.4rem 0.95rem; background:#1e293b; color:#cbd5e1; font-weight:800; border-radius:0.65rem; border:none; cursor:pointer; font-size:0.75rem;">
-                    Tutup
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL 6: CARA PASANG DI HP -->
+    <!-- MODAL 5: CARA PASANG DI HP -->
     <div id="installGuideModal" class="hidden" style="position:fixed; inset:0; z-index:80; background:rgba(2, 6, 23, 0.85); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1rem;">
         <div class="modal-box" style="background:#0f172a; border:1px solid #334155; width:100%; max-width:430px; border-radius:1.25rem; padding:1.15rem; display:flex; flex-direction:column; gap:0.8rem;">
             <div class="modal-divider" style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #1e293b; padding-bottom:0.6rem;">
@@ -1656,8 +1679,6 @@
 
             document.getElementById('winnerModal').classList.remove('hidden');
             speakText(`Selamat, pertandingan dimenangkan oleh ${winnerName}`);
-
-            saveMatchToHistory(winnerName);
         }
 
         function restartMatchAfterWin() {
@@ -2038,77 +2059,10 @@
             updateUI();
         }
 
-        function saveMatchToHistory(winnerName) {
-            try {
-                const record = {
-                    id: Date.now(),
-                    date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
-                    sport: state.sportLabel,
-                    p1: state.p1.name,
-                    p2: state.p2.name,
-                    winner: winnerName,
-                    scores: state.setHistory.map(s => `${s.p1}-${s.p2}`).join(', ')
-                };
-
-                let history = JSON.parse(localStorage.getItem('pwa_scoreboard_history') || '[]');
-                history.unshift(record);
-                localStorage.setItem('pwa_scoreboard_history', JSON.stringify(history));
-            } catch (e) {}
-        }
-
-        let confirmClearArmed = false;
-        function openHistoryModal() {
-            confirmClearArmed = false;
-            const clearBtn = document.getElementById('btnClearHistory');
-            if (clearBtn) clearBtn.innerText = 'Hapus Riwayat';
-
-            const historyListContainer = document.getElementById('historyListContainer');
-            let history = [];
-            try {
-                history = JSON.parse(localStorage.getItem('pwa_scoreboard_history') || '[]');
-            } catch (e) {}
-
-            if (history.length === 0) {
-                historyListContainer.innerHTML = `<div style="text-align:center; color:#64748b; font-size:0.8rem; padding:1.75rem 0;">Belum ada riwayat pertandingan tersimpan</div>`;
-            } else {
-                historyListContainer.innerHTML = history.map(item => `
-                    <div class="history-item-card" style="background:#020617; border:1px solid #1e293b; padding:0.55rem 0.75rem; border-radius:0.8rem; display:flex; flex-direction:column; gap:0.2rem; font-size:0.74rem;">
-                        <div style="display:flex; align-items:center; justify-content:space-between; color:#64748b;">
-                            <span style="font-weight:900; color:#f59e0b; text-transform:uppercase;">${item.sport}</span>
-                            <span>${item.date}</span>
-                        </div>
-                        <div class="history-teams" style="display:flex; align-items:center; justify-content:space-between; color:#ffffff; font-weight:800;">
-                            <span>${item.p1} vs ${item.p2}</span>
-                            <span style="color:#10b981;">Menang: ${item.winner}</span>
-                        </div>
-                        <div style="color:#64748b; font-size:0.68rem;">Skor Set: ${item.scores}</div>
-                    </div>
-                `).join('');
-            }
-
-            document.getElementById('historyModal').classList.remove('hidden');
-        }
-
-        function closeHistoryModal() {
-            document.getElementById('historyModal').classList.add('hidden');
-        }
-
-        function handleClearHistoryClick() {
-            const btn = document.getElementById('btnClearHistory');
-            if (!confirmClearArmed) {
-                confirmClearArmed = true;
-                btn.innerText = 'Klik Lagi untuk Konfirmasi';
-                setTimeout(() => {
-                    confirmClearArmed = false;
-                    if (btn) btn.innerText = 'Hapus Riwayat';
-                }, 3000);
-            } else {
-                try {
-                    localStorage.removeItem('pwa_scoreboard_history');
-                } catch (e) {}
-                confirmClearArmed = false;
-                openHistoryModal();
-                showToast("Riwayat pertandingan dihapus");
+        function toggleFullSizeMode() {
+            const isFull = document.body.classList.toggle('full-size-mode');
+            if (isFull) {
+                showToast("Mode Full Size aktif — ketuk 'Tampilkan Menu' di atas untuk keluar");
             }
         }
 
