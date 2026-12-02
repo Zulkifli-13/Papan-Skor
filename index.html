@@ -776,8 +776,6 @@
                 <div class="rule-pill">
                     <span style="color:var(--text-dim); font-weight:700;">Set</span>
                     <span id="currentSetLabel" style="font-weight:900; color:var(--set-num-color);">1</span>
-                    <span class="hide-compact" style="color:var(--select-border);">•</span>
-                    <span id="matchRuleLabel" class="hide-compact" style="color:var(--text-muted); font-weight:700;">Best of 3 (15 Poin • Cap 21)</span>
                 </div>
             </div>
 
@@ -1892,8 +1890,6 @@
             document.getElementById('p2Sets').innerText = state.p2.setsWon;
 
             document.getElementById('currentSetLabel').innerText = state.currentSet;
-            const capLabel = state.pointCap ? ` • Cap ${state.pointCap}` : '';
-            document.getElementById('matchRuleLabel').innerText = `Best of ${state.maxSets} (${state.targetPoints} Poin${capLabel})`;
 
             const p1Serve = document.getElementById('p1ServeBadge');
             const p2Serve = document.getElementById('p2ServeBadge');
