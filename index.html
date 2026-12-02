@@ -1269,18 +1269,20 @@
             29: 'Dua puluh sembilan', 30: 'Tiga puluh'
         };
 
+        // TOAST NOTIFICATION
         let toastTimer = null;
         function showToast(msg) {
-            const el = document.getElementById('toastNotification');
-            el.innerText = msg;
-            el.classList.add('show');
-            clearTimeout(toastTimer);
+            const toast = document.getElementById('toastNotification');
+            if (!toast) return;
+            toast.innerText = msg;
+            toast.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
-                el.classList.remove('show');
+                toast.classList.remove('show');
             }, 2200);
         }
 
-        // SCREEN WAKE LOCK
+        // SCREEN WAKE LOCK (Layar tetap menyala selama bertanding)
         let wakeLock = null;
         async function requestWakeLock() {
             if ('wakeLock' in navigator) {
@@ -1292,6 +1294,34 @@
         document.addEventListener('visibilitychange', () => {
             if (wakeLock !== null && document.visibilityState === 'visible') {
                 requestWakeLock();
+            }
+        });
+
+        // FULL SIZE LAYAR PENUH (SEMBUNYIKAN BAR BROWSER & MENU)
+        function toggleFullSizeMode() {
+            const isEnteringFull = !document.body.classList.contains('full-size-mode');
+            document.body.classList.toggle('full-size-mode', isEnteringFull);
+
+            if (isEnteringFull) {
+                requestWakeLock();
+                const docEl = document.documentElement;
+                if (!document.fullscreenElement && docEl.requestFullscreen) {
+                    docEl.requestFullscreen().then(() => {
+                        if (screen.orientation && screen.orientation.lock) {
+                            screen.orientation.lock('landscape').catch(() => {});
+                        }
+                    }).catch(() => {});
+                }
+            } else {
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                }
+            }
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement && document.body.classList.contains('full-size-mode')) {
+                document.body.classList.remove('full-size-mode');
             }
         });
 
@@ -2049,19 +2079,6 @@
                 b1.style.color = "#94a3b8";
             }
             updateUI();
-        }
-
-        // FULL SIZE LAYAR PENUH TANPA POP-UP BROWSER
-        function toggleFullSizeMode() {
-            const isEnteringFull = !document.body.classList.contains('full-size-mode');
-            document.body.classList.toggle('full-size-mode', isEnteringFull);
-
-            if (isEnteringFull) {
-                requestWakeLock();
-                if (screen.orientation && screen.orientation.lock) {
-                    screen.orientation.lock('landscape').catch(() => {});
-                }
-            }
         }
 
         // INSTALL PROMPT HANDLER
