@@ -2,8 +2,8 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Papan Skor Badminton & Tenis Meja</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Papan Skor Multi-Olahraga</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,67 +11,576 @@
     <meta name="apple-mobile-web-app-title" content="Papan Skor">
     
     <!-- Inline Data URI Manifest & Icon agar 1 file HTML bisa di-install langsung ke Home Screen HP -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Ctext x='150' y='305' font-family='Arial Black,sans-serif' font-size='150' font-weight='900' fill='%2310b981' text-anchor='middle'%3E21%3C/text%3E%3Ctext x='362' y='305' font-family='Arial Black,sans-serif' font-size='150' font-weight='900' fill='%23f59e0b' text-anchor='middle'%3E19%3C/text%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Ctext x='150' y='305' font-family='Arial Black,sans-serif' font-size='150' font-weight='900' fill='%2310b981' text-anchor='middle'%3E21%3C/text%3E%3Ctext x='362' y='305' font-family='Arial Black,sans-serif' font-size='150' font-weight='900' fill='%23f59e0b' text-anchor='middle'%3E19%3C/text%3E%3C/svg%3E">
-    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Papan%20Skor%20Badminton%20%26%20Tenis%20Meja%22%2C%22short_name%22%3A%22Papan%20Skor%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22landscape%22%2C%22background_color%22%3A%22%23020617%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520512%2520512'%253E%253Crect%2520width%3D'512'%2520height%3D'512'%2520rx%3D'112'%2520fill%3D'%25230f172a'%2F%253E%253Ctext%2520x%3D'150'%2520y%3D'305'%2520font-family%3D'Arial%2520Black%2Csans-serif'%2520font-size%3D'150'%2520font-weight%3D'900'%2520fill%3D'%252310b981'%2520text-anchor%3D'middle'%253E21%253C%2Ftext%3E%253Ctext%2520x%3D'362'%2520y%3D'305'%2520font-family%3D'Arial%2520Black%2Csans-serif'%2520font-size%3D'150'%2520font-weight%3D'900'%2520fill%3D'%2523f59e0b'%2520text-anchor%3D'middle'%253E19%253C%2Ftext%3E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Ctext x='150' y='305' font-family='Arial Black,sans-serif' font-size='150' font-weight='900' fill='%2310b981' text-anchor='middle'%3E15%3C/text%3E%3Ctext x='362' y='305' font-family='Arial Black,sans-serif' font-size='150' font-weight='900' fill='%23f59e0b' text-anchor='middle'%3E14%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Ctext x='150' y='305' font-family='Arial Black,sans-serif' font-size='150' font-weight='900' fill='%2310b981' text-anchor='middle'%3E15%3C/text%3E%3Ctext x='362' y='305' font-family='Arial Black,sans-serif' font-size='150' font-weight='900' fill='%23f59e0b' text-anchor='middle'%3E14%3C/text%3E%3C/svg%3E">
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Papan%20Skor%20Multi-Olahraga%22%2C%22short_name%22%3A%22Papan%20Skor%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22landscape%22%2C%22background_color%22%3A%22%23020617%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520512%2520512'%253E%253Crect%2520width%3D'512'%2520height%3D'512'%2520rx%3D'112'%2520fill%3D'%25230f172a'%2F%253E%253Ctext%2520x%3D'150'%2520y%3D'305'%2520font-family%3D'Arial%2520Black%2Csans-serif'%2520font-size%3D'150'%2520font-weight%3D'900'%2520fill%3D'%252310b981'%2520text-anchor%3D'middle'%253E15%253C%2Ftext%253E%253Ctext%2520x%3D'362'%2520y%3D'305'%2520font-family%3D'Arial%2520Black%2Csans-serif'%2520font-size%3D'150'%2520font-weight%3D'900'%2520fill%3D'%2523f59e0b'%2520text-anchor%3D'middle'%253E14%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
 
     <style>
+        :root {
+            --bg-app: #020617;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            --bar-bg: rgba(15, 23, 42, 0.94);
+            --bar-border: #1e293b;
+            --pill-bg: #020617;
+            --pill-border: #1e293b;
+            --select-border: #334155;
+            --btn-sec-bg: #1e293b;
+            --btn-sec-text: #e2e8f0;
+            --btn-sec-border: #334155;
+            --card-bg: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(9, 14, 28, 0.98) 100%);
+            --card-border: #1e293b;
+            --card-divider: rgba(30, 41, 59, 0.85);
+            --team-btn-bg: rgba(2, 6, 23, 0.75);
+            --score-color: #ffffff;
+            --score-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+            --tap-hint: #475569;
+            --vs-bg: rgba(2, 6, 23, 0.96);
+            --vs-border: #334155;
+            --vs-text: #cbd5e1;
+            --modal-bg: #0f172a;
+            --modal-border: #1e293b;
+            --input-bg: #020617;
+            --input-border: #334155;
+            --set-num-color: #fbbf24;
+            --lead-neutral: #cbd5e1;
+            --toast-bg: rgba(15, 23, 42, 0.97);
+            --toast-text: #f8fafc;
+        }
+
+        body.light-theme {
+            --bg-app: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-dim: #64748b;
+            --bar-bg: rgba(255, 255, 255, 0.96);
+            --bar-border: #cbd5e1;
+            --pill-bg: #f1f5f9;
+            --pill-border: #cbd5e1;
+            --select-border: #94a3b8;
+            --btn-sec-bg: #f1f5f9;
+            --btn-sec-text: #1e293b;
+            --btn-sec-border: #cbd5e1;
+            --card-bg: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            --card-border: #cbd5e1;
+            --card-divider: #e2e8f0;
+            --team-btn-bg: #f1f5f9;
+            --score-color: #0f172a;
+            --score-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+            --tap-hint: #94a3b8;
+            --vs-bg: #ffffff;
+            --vs-border: #94a3b8;
+            --vs-text: #334155;
+            --modal-bg: #ffffff;
+            --modal-border: #cbd5e1;
+            --input-bg: #f8fafc;
+            --input-border: #94a3b8;
+            --set-num-color: #d97706;
+            --lead-neutral: #334155;
+            --toast-bg: rgba(15, 23, 42, 0.95);
+            --toast-text: #ffffff;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             user-select: none;
             -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
             touch-action: manipulation;
             font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
         }
 
-        body {
-            background-color: #020617;
-            color: #f8fafc;
-            height: 100vh;
+        html, body {
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            height: 100dvh;
             width: 100vw;
             overflow: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Layout Utama yang Terkunci Rapi di Layar Lanskap */
+        .app-shell {
+            height: 100dvh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.45rem;
+            padding: max(0.45rem, env(safe-area-inset-top)) max(0.55rem, env(safe-area-inset-right)) max(0.45rem, env(safe-area-inset-bottom)) max(0.55rem, env(safe-area-inset-left));
+            overflow: hidden;
+        }
+
+        /* Header Top Bar Proporsional */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bar-bg);
+            border: 1px solid var(--bar-border);
+            border-radius: 0.9rem;
+            padding: 0.35rem 0.55rem;
+            flex-shrink: 0;
+            gap: 0.4rem;
+            min-height: 2.65rem;
+        }
+
+        .top-left, .top-right {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            min-width: 0;
+        }
+
+        /* Dropdown Cabang Olahraga Modern */
+        .sport-select-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            background: var(--pill-bg);
+            border: 1px solid var(--select-border);
+            border-radius: 0.65rem;
+            height: 2rem;
+            flex-shrink: 0;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .sport-select-wrap:focus-within {
+            border-color: #10b981;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+        }
+
+        .sport-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #10b981;
+            margin-left: 0.6rem;
+            flex-shrink: 0;
+            pointer-events: none;
+        }
+
+        .sport-dropdown {
+            appearance: none;
+            -webkit-appearance: none;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 0 1.75rem 0 0.45rem;
+            height: 100%;
+            cursor: pointer;
+            outline: none;
+            max-width: 195px;
+            text-overflow: ellipsis;
+        }
+        .sport-dropdown option, .sport-dropdown optgroup {
+            background-color: var(--modal-bg);
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .sport-chevron {
+            position: absolute;
+            right: 0.5rem;
+            pointer-events: none;
+            color: #94a3b8;
+        }
+
+        .rule-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--pill-bg);
+            padding: 0 0.6rem;
+            height: 2rem;
+            border-radius: 0.65rem;
+            border: 1px solid var(--pill-border);
+            font-size: 0.72rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .act-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            height: 2rem;
+            padding: 0 0.6rem;
+            border-radius: 0.65rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+        .act-btn:active {
+            transform: scale(0.95);
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 0.65rem;
+            background: var(--btn-sec-bg);
+            color: var(--btn-sec-text);
+            border: 1px solid var(--btn-sec-border);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+        .icon-btn:active {
+            transform: scale(0.94);
+        }
+
+        /* Area Papan Skor Utama (2 Kolom Seimbang, Tidak Meluber) */
+        .court-grid {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 0.65rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .score-card {
+            min-width: 0;
+            min-height: 0;
+            height: 100%;
+            background: var(--card-bg);
+            border: 1.5px solid var(--card-border);
+            border-radius: 1.25rem;
+            padding: 0.65rem 0.85rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.1s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.25s ease;
+        }
+        .score-card:active {
+            transform: scale(0.99);
+        }
+        .glow-emerald {
+            box-shadow: inset 0 1px 0 rgba(16, 185, 129, 0.18), 0 0 28px rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.35);
+        }
+        .glow-red {
+            box-shadow: inset 0 1px 0 rgba(239, 68, 68, 0.18), 0 0 28px rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+        .glow-blue {
+            box-shadow: inset 0 1px 0 rgba(59, 130, 246, 0.2), 0 0 28px rgba(59, 130, 246, 0.12);
+            border-color: rgba(59, 130, 246, 0.35);
+        }
+        .glow-amber {
+            box-shadow: inset 0 1px 0 rgba(245, 158, 11, 0.2), 0 0 28px rgba(245, 158, 11, 0.12);
+            border-color: rgba(245, 158, 11, 0.35);
+        }
+        .serving-card {
+            border-color: rgba(245, 158, 11, 0.58) !important;
+            box-shadow: inset 0 0 24px rgba(245, 158, 11, 0.08), 0 0 28px rgba(245, 158, 11, 0.14);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+            min-width: 0;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .team-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .team-name-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--team-btn-bg);
+            padding: 0.25rem 0.55rem;
+            border-radius: 0.65rem;
+            border: 1px solid var(--pill-border);
+            color: var(--text-main);
+            cursor: pointer;
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .team-name-text {
+            font-weight: 900;
+            font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: block;
+        }
+
+        .serve-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.22rem;
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid rgba(245, 158, 11, 0.55);
+            color: #fbbf24;
+            padding: 0.18rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.64rem;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+            flex-shrink: 0;
+        }
+
+        .point-status-pill {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(239, 68, 68, 0.24);
+            border: 1px solid rgba(248, 113, 113, 0.7);
+            color: #fecaca;
+            padding: 0.18rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.62rem;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+            flex-shrink: 0;
+        }
+
+        .set-counter-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: var(--pill-bg);
+            padding: 0.22rem 0.55rem;
+            border-radius: 0.65rem;
+            border: 1px solid var(--pill-border);
+            flex-shrink: 0;
+        }
+
+        /* Area Tap Angka Skor Tengah */
+        .score-tap-zone {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            position: relative;
         }
 
         .font-score {
             font-family: Impact, 'Arial Black', sans-serif;
-            line-height: 0.85;
+            font-size: clamp(4.2rem, 23vh, 11rem);
+            font-weight: 900;
+            line-height: 0.9;
             letter-spacing: -2px;
+            color: var(--score-color);
+            text-shadow: var(--score-shadow);
         }
 
-        /* Banner Peringatan Potret (Non-blocking di simulasi preview agar tetap bisa diklik) */
+        .tap-hint {
+            font-size: 0.62rem;
+            color: var(--tap-hint);
+            font-weight: 800;
+            margin-top: 0.2rem;
+            letter-spacing: 0.6px;
+        }
+
+        /* Bar Bawah di dalam Kartu */
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 10;
+            border-top: 1px solid var(--card-divider);
+            padding-top: 0.4rem;
+            gap: 0.35rem;
+            flex-shrink: 0;
+        }
+
+        .minus-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.3rem 0.55rem;
+            background: var(--btn-sec-bg);
+            color: var(--btn-sec-text);
+            border: 1px solid var(--btn-sec-border);
+            border-radius: 0.65rem;
+            cursor: pointer;
+            font-size: 0.68rem;
+            font-weight: 800;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .minus-btn:active {
+            transform: scale(0.95);
+        }
+
+        .stat-badges {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .mini-badge {
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 0.22rem 0.5rem;
+            border-radius: 0.5rem;
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Pembatas Tengah VS & Deuce */
+        .center-divider {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .vs-badge {
+            background: var(--vs-bg);
+            border: 2px solid var(--vs-border);
+            color: var(--vs-text);
+            font-weight: 900;
+            font-size: 0.7rem;
+            padding: 0.22rem 0.65rem;
+            border-radius: 999px;
+            letter-spacing: 1.5px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Footer Bar Utama */
+        .bottom-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bar-bg);
+            border: 1px solid var(--bar-border);
+            border-radius: 0.9rem;
+            padding: 0.35rem 0.6rem;
+            flex-shrink: 0;
+            gap: 0.5rem;
+            min-height: 2.55rem;
+        }
+
+        /* Theme Overrides untuk Elemen Kontras Tinggi di Mode Terang */
+        body.light-theme .serve-pill {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #b45309;
+        }
+        body.light-theme .point-status-pill {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #b91c1c;
+        }
+        body.light-theme #btnReadScore {
+            background: #e0f2fe !important;
+            color: #0369a1 !important;
+            border-color: #7dd3fc !important;
+        }
+        body.light-theme #btnWhistle {
+            background: #fef3c7 !important;
+            color: #b45309 !important;
+            border-color: #fcd34d !important;
+        }
+        body.light-theme #btnInstallApp {
+            background: #e0e7ff !important;
+            color: #4338ca !important;
+            border-color: #a5b4fc !important;
+        }
+        body.light-theme #btnResetGame {
+            background: #fee2e2 !important;
+            color: #b91c1c !important;
+            border-color: #fca5a5 !important;
+        }
+        body.light-theme .modal-box {
+            background: var(--modal-bg) !important;
+            border-color: var(--modal-border) !important;
+            color: var(--text-main) !important;
+        }
+        body.light-theme .modal-title {
+            color: #0f172a !important;
+        }
+        body.light-theme .modal-subtext {
+            color: #475569 !important;
+        }
+        body.light-theme .modal-divider {
+            border-color: #e2e8f0 !important;
+        }
+        body.light-theme .modal-input {
+            background: var(--input-bg) !important;
+            border-color: var(--input-border) !important;
+            color: #0f172a !important;
+        }
+        body.light-theme .history-item-card {
+            background: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+        }
+        body.light-theme .history-teams {
+            color: #0f172a !important;
+        }
+
+        /* Banner Potret Non-Blocking */
         .portrait-banner {
             display: none;
             background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.25));
-            border-bottom: 1px solid rgba(245, 158, 11, 0.4);
+            border: 1px solid rgba(245, 158, 11, 0.4);
             color: #fbbf24;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 700;
-            padding: 0.35rem 0.75rem;
+            padding: 0.28rem 0.65rem;
+            border-radius: 0.65rem;
             align-items: center;
             justify-content: space-between;
             gap: 0.5rem;
             flex-shrink: 0;
         }
-
         @media screen and (orientation: portrait) {
             .portrait-banner:not(.dismissed) {
                 display: flex;
             }
         }
 
-        .score-card {
-            transition: transform 0.1s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        @keyframes pulseBadge {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.88; }
         }
-        .score-card:active {
-            transform: scale(0.985);
-        }
-        .glow-emerald {
-            box-shadow: 0 0 35px rgba(16, 185, 129, 0.15);
-        }
-        .glow-red {
-            box-shadow: 0 0 35px rgba(239, 68, 68, 0.15);
+        .tension-pulse {
+            animation: pulseBadge 1.4s infinite ease-in-out;
         }
 
         .hidden { display: none !important; }
@@ -79,21 +588,21 @@
         /* Toast Notification */
         #toastNotification {
             position: fixed;
-            bottom: 4.2rem;
+            bottom: 3.4rem;
             left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            background: rgba(15, 23, 42, 0.96);
+            transform: translateX(-50%) translateY(15px);
+            background: var(--toast-bg);
             border: 1px solid #334155;
-            color: #f8fafc;
-            padding: 0.5rem 1rem;
+            color: var(--toast-text);
+            padding: 0.45rem 0.9rem;
             border-radius: 999px;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
             z-index: 90;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.25s ease, transform 0.25s ease;
+            transition: opacity 0.22s ease, transform 0.22s ease;
             white-space: nowrap;
         }
         #toastNotification.show {
@@ -101,17 +610,37 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        /* Responsive adjustments for narrow preview panes */
-        @media (max-width: 720px) {
-            .header-bar {
-                flex-wrap: wrap;
-                padding: 0.4rem 0.5rem !important;
-            }
-            .hide-on-narrow {
+        /* Penyesuaian Layar Lanskap Sempit (HP 640px - 860px) */
+        @media (max-width: 860px) {
+            .hide-compact {
                 display: none !important;
             }
-            .score-grid {
-                gap: 0.5rem !important;
+            .sport-dropdown {
+                max-width: 155px;
+                font-size: 0.7rem;
+            }
+            .act-btn {
+                padding: 0 0.5rem;
+                font-size: 0.68rem;
+            }
+        }
+
+        /* Penyesuaian Layar Sangat Pendek (Tinggi <= 390px) */
+        @media (max-height: 390px) {
+            .app-shell {
+                gap: 0.3rem;
+                padding-top: 0.3rem;
+                padding-bottom: 0.3rem;
+            }
+            .score-card {
+                padding: 0.45rem 0.7rem;
+                border-radius: 1rem;
+            }
+            .tap-hint {
+                display: none;
+            }
+            .font-score {
+                font-size: clamp(3.8rem, 26vh, 8.5rem);
             }
         }
 
@@ -122,197 +651,208 @@
 </head>
 <body>
 
-    <!-- MAIN APP CONTAINER -->
-    <div id="app" style="height:100vh; width:100vw; display:flex; flex-direction:column; justify-content:space-between; padding:0.5rem; position:relative;">
+    <!-- MAIN APP LANDSCAPE CONTAINER -->
+    <div id="app" class="app-shell">
         
-        <!-- NON-BLOCKING PORTRAIT INFO BANNER (Untuk kenyamanan uji coba di jendela preview) -->
-        <div id="portraitBanner" class="portrait-banner" style="border-radius:0.75rem; margin-bottom:0.35rem;">
+        <!-- NON-BLOCKING PORTRAIT INFO BANNER -->
+        <div id="portraitBanner" class="portrait-banner">
             <div style="display:flex; align-items:center; gap:0.4rem;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-                <span>Mode Simulasi: Di HP asli, putar layar ke <strong>Lanskap</strong> untuk tampilan penuh.</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                <span>Gunakan mode <strong>Lanskap</strong> di HP untuk tombol poin ekstra besar.</span>
             </div>
-            <button onclick="document.getElementById('portraitBanner').classList.add('dismissed')" style="background:rgba(245,158,11,0.25); border:1px solid rgba(245,158,11,0.5); color:#fef3c7; border-radius:0.5rem; padding:0.15rem 0.5rem; font-size:0.7rem; font-weight:800; cursor:pointer;">Tutup</button>
+            <button onclick="document.getElementById('portraitBanner').classList.add('dismissed')" style="background:rgba(245,158,11,0.25); border:1px solid rgba(245,158,11,0.5); color:#fef3c7; border-radius:0.45rem; padding:0.12rem 0.45rem; font-size:0.65rem; font-weight:800; cursor:pointer;">Tutup</button>
         </div>
 
         <!-- HEADER TOP BAR -->
-        <header class="header-bar" style="display:flex; align-items:center; justify-content:space-between; background:rgba(15, 23, 42, 0.9); border:1px solid #1e293b; border-radius:1rem; padding:0.5rem 0.75rem; flex-shrink:0; gap:0.5rem;">
+        <header class="top-bar">
             
-            <!-- Sport Selector & Match Set Badge -->
-            <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-                <div style="display:flex; background:#020617; padding:0.25rem; border-radius:0.75rem; border:1px solid #1e293b;">
-                    <button id="btnBadminton" onclick="switchSport('badminton')" style="display:flex; align-items:center; gap:0.35rem; padding:0.35rem 0.75rem; border-radius:0.5rem; font-size:0.75rem; font-weight:800; border:none; cursor:pointer; background:#059669; color:#ffffff; box-shadow:0 4px 12px rgba(5,150,105,0.3);">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-                        <span>Badminton</span>
-                    </button>
-                    <button id="btnTableTennis" onclick="switchSport('tableTennis')" style="display:flex; align-items:center; gap:0.35rem; padding:0.35rem 0.75rem; border-radius:0.5rem; font-size:0.75rem; font-weight:800; border:none; cursor:pointer; background:transparent; color:#94a3b8;">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/></svg>
-                        <span>Tenis Meja</span>
-                    </button>
+            <!-- Kiri: Dropdown Cabang Olahraga & Info Set -->
+            <div class="top-left">
+                <div class="sport-select-wrap" title="Pilih Jenis Permainan / Sistem Skor">
+                    <span id="sportIndicatorDot" class="sport-dot"></span>
+                    <select id="sportSelector" class="sport-dropdown" onchange="handleSportDropdownChange(this.value)">
+                        <optgroup label="Bulu Tangkis (Badminton)">
+                            <option value="badminton15" selected>Badminton • BWF 3×15</option>
+                            <option value="badminton21">Badminton • Klasik 3×21</option>
+                        </optgroup>
+                        <optgroup label="Olahraga Raket & Bola">
+                            <option value="tableTennis">Tenis Meja • 11 Poin</option>
+                            <option value="volleyball">Bola Voli • 25 Poin</option>
+                            <option value="takraw">Sepak Takraw • 21 Poin</option>
+                            <option value="tiebreak10">Padel / Tenis • Tie-Break 10</option>
+                            <option value="tiebreak7">Padel / Tenis • Tie-Break 7</option>
+                        </optgroup>
+                        <optgroup label="Lainnya">
+                            <option value="custom">Kustom (Atur Sendiri...)</option>
+                        </optgroup>
+                    </select>
+                    <svg class="sport-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
                 </div>
 
-                <div style="display:flex; align-items:center; gap:0.5rem; background:#020617; padding:0.35rem 0.75rem; border-radius:0.75rem; border:1px solid #1e293b; font-size:0.75rem;">
-                    <span style="color:#64748b; font-weight:600;">Set:</span>
-                    <span id="currentSetLabel" style="font-weight:900; color:#fbbf24;">1</span>
-                    <span class="hide-on-narrow" style="color:#334155;">|</span>
-                    <span id="matchRuleLabel" class="hide-on-narrow" style="color:#cbd5e1; font-weight:700;">Best of 3 (21 Poin)</span>
+                <div class="rule-pill">
+                    <span style="color:var(--text-dim); font-weight:700;">Set</span>
+                    <span id="currentSetLabel" style="font-weight:900; color:var(--set-num-color);">1</span>
+                    <span class="hide-compact" style="color:var(--select-border);">•</span>
+                    <span id="matchRuleLabel" class="hide-compact" style="color:var(--text-muted); font-weight:700;">Best of 3 (15 Poin • Cap 21)</span>
                 </div>
             </div>
 
-            <!-- Header Action Controls -->
-            <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+            <!-- Kanan: Tombol Aksi Utama & Utilitas -->
+            <div class="top-right">
                 
-                <!-- READ SCORE BUTTON -->
-                <button onclick="readCurrentScore()" title="Baca Skor Saat Ini" style="padding:0.4rem 0.65rem; background:rgba(14, 165, 233, 0.15); color:#38bdf8; border:1px solid rgba(14, 165, 233, 0.3); border-radius:0.75rem; cursor:pointer; display:flex; align-items:center; gap:0.3rem; font-size:0.75rem; font-weight:800;">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <!-- Baca Skor -->
+                <button id="btnReadScore" onclick="readCurrentScore()" title="Baca Skor Saat Ini" class="act-btn" style="background:rgba(14, 165, 233, 0.15); color:#38bdf8; border:1px solid rgba(14, 165, 233, 0.35);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                     <span>Baca Skor</span>
                 </button>
 
-                <!-- WHISTLE HOLD BUTTON -->
-                <button id="btnWhistle" title="Tahan untuk membunyikan peluit" style="padding:0.4rem 0.65rem; background:rgba(245, 158, 11, 0.12); color:#fbbf24; border:1px solid rgba(245, 158, 11, 0.3); border-radius:0.75rem; cursor:pointer; display:flex; align-items:center; gap:0.3rem; font-size:0.75rem; font-weight:800;">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <!-- Peluit (Tahan) -->
+                <button id="btnWhistle" title="Tahan untuk membunyikan peluit" class="act-btn" style="background:rgba(245, 158, 11, 0.14); color:#fbbf24; border:1px solid rgba(245, 158, 11, 0.35);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                     <span>Peluit</span>
                 </button>
 
-                <!-- Install Guide / Prompt Button -->
-                <button id="btnInstallApp" onclick="handleInstallClick()" style="padding:0.4rem 0.65rem; background:rgba(99, 102, 241, 0.2); color:#a5b4fc; border:1px solid rgba(99, 102, 241, 0.4); border-radius:0.75rem; cursor:pointer; display:flex; align-items:center; gap:0.3rem; font-size:0.75rem; font-weight:800;">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    <span>Pasang di HP</span>
-                </button>
-
-                <!-- Voice TTS Toggle -->
-                <button id="btnTTS" onclick="toggleTTS()" title="Suara Poin" style="padding:0.4rem 0.65rem; background:rgba(16, 185, 129, 0.12); color:#34d399; border:1px solid rgba(16, 185, 129, 0.3); border-radius:0.75rem; cursor:pointer; display:flex; align-items:center; gap:0.3rem; font-size:0.75rem; font-weight:800;">
-                    <svg id="ttsIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <!-- Suara TTS Toggle -->
+                <button id="btnTTS" onclick="toggleTTS()" title="Suara Wasit Otomatis" class="act-btn" style="background:rgba(16, 185, 129, 0.14); color:#34d399; border:1px solid rgba(16, 185, 129, 0.35);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
                     <span id="ttsLabel">Suara: ON</span>
                 </button>
 
-                <!-- Swap Court Sides -->
-                <button onclick="swapSides()" title="Tukar Tempat Pemain" style="padding:0.4rem; background:#1e293b; color:#e2e8f0; border:1px solid #334155; border-radius:0.75rem; cursor:pointer; display:flex; align-items:center; justify-content:center;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+                <!-- Pasang di HP -->
+                <button id="btnInstallApp" onclick="handleInstallClick()" title="Pasang ke Layar Utama HP" class="act-btn hide-compact" style="background:rgba(99, 102, 241, 0.2); color:#a5b4fc; border:1px solid rgba(99, 102, 241, 0.4);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Pasang App</span>
                 </button>
 
-                <!-- History -->
-                <button onclick="openHistoryModal()" title="Riwayat Pertandingan" style="padding:0.4rem; background:#1e293b; color:#e2e8f0; border:1px solid #334155; border-radius:0.75rem; cursor:pointer; display:flex; align-items:center; justify-content:center;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <!-- Ganti Tema (Gelap / Terang) -->
+                <button id="btnThemeToggle" onclick="toggleTheme()" title="Ganti Tema Gelap / Terang" class="icon-btn">
+                    <svg id="themeIconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg id="themeIconMoon" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                 </button>
 
-                <!-- Settings -->
-                <button onclick="openSettingsModal()" title="Pengaturan Pertandingan" style="padding:0.4rem; background:#1e293b; color:#e2e8f0; border:1px solid #334155; border-radius:0.75rem; cursor:pointer; display:flex; align-items:center; justify-content:center;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+                <!-- Tukar Tempat -->
+                <button onclick="swapSides()" title="Tukar Sisi Lapangan" class="icon-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
                 </button>
 
-                <!-- Fullscreen -->
-                <button onclick="toggleFullscreen()" title="Layar Penuh" style="padding:0.4rem; background:#1e293b; color:#e2e8f0; border:1px solid #334155; border-radius:0.75rem; cursor:pointer; display:flex; align-items:center; justify-content:center;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+                <!-- Riwayat -->
+                <button onclick="openHistoryModal()" title="Riwayat Pertandingan" class="icon-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </button>
+
+                <!-- Pengaturan -->
+                <button onclick="openSettingsModal()" title="Pengaturan Pertandingan" class="icon-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </button>
+
+                <!-- Layar Penuh -->
+                <button onclick="toggleFullscreen()" title="Layar Penuh" class="icon-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
                 </button>
             </div>
         </header>
 
         <!-- MAIN SCOREBOARD COURT VIEW -->
-        <main class="score-grid" style="flex:1; display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem; margin:0.4rem 0; position:relative; min-height:0;">
+        <main class="court-grid">
             
-            <!-- Center VS Divider -->
-            <div style="position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); z-index:20; pointer-events:none;">
-                <div style="background:rgba(2, 6, 23, 0.95); border:2px solid #334155; color:#cbd5e1; font-weight:900; font-size:0.75rem; padding:0.25rem 0.75rem; border-radius:999px; letter-spacing:2px; box-shadow:0 10px 25px rgba(0,0,0,0.5);">
-                    VS
+            <!-- Center VS & Tension Divider -->
+            <div class="center-divider">
+                <div class="vs-badge">VS</div>
+                <div id="centerTensionBadge" class="hidden tension-pulse" style="background:linear-gradient(135deg, #f59e0b, #d97706); border:1px solid #fef3c7; color:#020617; font-weight:900; font-size:0.62rem; padding:0.18rem 0.6rem; border-radius:999px; letter-spacing:0.8px; box-shadow:0 6px 18px rgba(245,158,11,0.45); white-space:nowrap;">
+                    DEUCE
                 </div>
             </div>
 
             <!-- TEAM 1 CARD -->
-            <div id="cardP1" class="score-card glow-emerald" style="background:rgba(15, 23, 42, 0.92); border:2px solid #1e293b; border-radius:1.5rem; padding:0.875rem; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden;">
+            <div id="cardP1" class="score-card glow-emerald serving-card">
                 
                 <!-- Top Card Bar -->
-                <div style="display:flex; align-items:center; justify-content:space-between; z-index:10; gap:0.35rem; flex-wrap:wrap;">
-                    <div style="display:flex; align-items:center; gap:0.4rem;">
-                        <button onclick="openNameEditModal('p1')" style="display:flex; align-items:center; gap:0.4rem; background:rgba(2, 6, 23, 0.6); padding:0.25rem 0.6rem; border-radius:0.75rem; border:1px solid #1e293b; color:#ffffff; cursor:pointer;">
-                            <span id="p1Name" style="font-weight:900; font-size:1rem; max-width:140px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Tim 1</span>
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                <div class="card-header">
+                    <div class="team-meta">
+                        <button onclick="openNameEditModal('p1')" class="team-name-btn" title="Ubah Nama Tim 1">
+                            <span id="p1Name" class="team-name-text">Tim 1</span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" style="flex-shrink:0;"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
                         </button>
 
-                        <!-- Serve Indicator -->
-                        <div id="p1ServeBadge" style="display:flex; align-items:center; gap:0.25rem; background:rgba(245, 158, 11, 0.2); border:1px solid rgba(245, 158, 11, 0.5); color:#fbbf24; padding:0.15rem 0.55rem; border-radius:999px; font-size:0.65rem; font-weight:800;">
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        <div id="p1ServeBadge" class="serve-pill">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                             <span>SERVIS</span>
+                        </div>
+
+                        <div id="p1PointStatusBadge" class="hidden tension-pulse point-status-pill">
+                            GAME POINT
                         </div>
                     </div>
 
-                    <div style="display:flex; align-items:center; gap:0.3rem; background:#020617; padding:0.25rem 0.6rem; border-radius:0.75rem; border:1px solid #1e293b;">
-                        <span style="font-size:0.65rem; color:#64748b; font-weight:800;">SET:</span>
-                        <span id="p1Sets" style="font-size:1.05rem; font-weight:900; color:#fbbf24;">0</span>
+                    <div class="set-counter-box">
+                        <span style="font-size:0.62rem; color:var(--text-dim); font-weight:800;">SET</span>
+                        <span id="p1Sets" style="font-size:1rem; font-weight:900; color:var(--set-num-color);">0</span>
                     </div>
                 </div>
 
                 <!-- HUGE TOUCH TAP AREA INCREMENT POINT TIM 1 -->
-                <div onclick="addPoint('p1')" title="Ketuk untuk tambah poin Tim 1" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; margin:0.25rem 0; z-index:10;">
-                    <span id="p1Score" class="font-score" style="font-size: clamp(4.5rem, 22vw, 11.5rem); font-weight:900; color:#ffffff; text-shadow:0 10px 30px rgba(0,0,0,0.8);">
-                        0
-                    </span>
-                    <span style="font-size:0.65rem; color:#475569; font-weight:700; margin-top:0.35rem; letter-spacing:0.5px;">KETUK UNTUK +1 POIN</span>
+                <div onclick="addPoint('p1')" title="Ketuk untuk +1 Poin Tim 1" class="score-tap-zone">
+                    <span id="p1Score" class="font-score">0</span>
+                    <span class="tap-hint">KETUK UNTUK +1 POIN</span>
                 </div>
 
                 <!-- Bottom Card Bar -->
-                <div style="display:flex; align-items:center; justify-content:space-between; z-index:10; border-top:1px solid rgba(30, 41, 59, 0.8); padding-top:0.4rem; gap:0.3rem; flex-wrap:wrap;">
-                    <button onclick="minusPoint('p1')" title="Kurangi Poin" style="display:flex; align-items:center; gap:0.25rem; padding:0.35rem 0.6rem; background:#1e293b; color:#cbd5e1; border:1px solid #334155; border-radius:0.75rem; cursor:pointer; font-size:0.7rem; font-weight:800;">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                        <span>Kurang (-1)</span>
+                <div class="card-footer">
+                    <button onclick="minusPoint('p1')" title="Kurangi Poin Tim 1" class="minus-btn">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        <span>-1 Poin</span>
                     </button>
 
-                    <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
-                        <span id="p1DiffBadge" style="font-size:0.68rem; font-weight:900; padding:0.25rem 0.55rem; border-radius:0.5rem; background:#020617; border:1px solid #1e293b; color:#94a3b8;">
-                            SELISIH: 0
-                        </span>
-                        <span id="p1PositionHint" style="font-size:0.65rem; color:#94a3b8; font-weight:700; background:#020617; padding:0.25rem 0.5rem; border-radius:0.5rem; border:1px solid #1e293b;">
-                            Kanan (Genap)
-                        </span>
+                    <div class="stat-badges">
+                        <span id="p1DiffBadge" class="mini-badge">SELISIH: 0</span>
+                        <span id="p1PositionHint" class="mini-badge">Kanan (Genap)</span>
                     </div>
                 </div>
             </div>
 
             <!-- TEAM 2 CARD -->
-            <div id="cardP2" class="score-card" style="background:rgba(15, 23, 42, 0.92); border:2px solid #1e293b; border-radius:1.5rem; padding:0.875rem; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden;">
+            <div id="cardP2" class="score-card">
                 
                 <!-- Top Card Bar -->
-                <div style="display:flex; align-items:center; justify-content:space-between; z-index:10; gap:0.35rem; flex-wrap:wrap;">
-                    <div style="display:flex; align-items:center; gap:0.3rem; background:#020617; padding:0.25rem 0.6rem; border-radius:0.75rem; border:1px solid #1e293b;">
-                        <span style="font-size:0.65rem; color:#64748b; font-weight:800;">SET:</span>
-                        <span id="p2Sets" style="font-size:1.05rem; font-weight:900; color:#fbbf24;">0</span>
+                <div class="card-header">
+                    <div class="set-counter-box">
+                        <span style="font-size:0.62rem; color:var(--text-dim); font-weight:800;">SET</span>
+                        <span id="p2Sets" style="font-size:1rem; font-weight:900; color:var(--set-num-color);">0</span>
                     </div>
 
-                    <div style="display:flex; align-items:center; gap:0.4rem;">
-                        <!-- Serve Indicator -->
-                        <div id="p2ServeBadge" class="hidden" style="display:flex; align-items:center; gap:0.25rem; background:rgba(245, 158, 11, 0.2); border:1px solid rgba(245, 158, 11, 0.5); color:#fbbf24; padding:0.15rem 0.55rem; border-radius:999px; font-size:0.65rem; font-weight:800;">
-                            <span>SERVIS</span>
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <div class="team-meta" style="justify-content:flex-end;">
+                        <div id="p2PointStatusBadge" class="hidden tension-pulse point-status-pill">
+                            GAME POINT
                         </div>
 
-                        <button onclick="openNameEditModal('p2')" style="display:flex; align-items:center; gap:0.4rem; background:rgba(2, 6, 23, 0.6); padding:0.25rem 0.6rem; border-radius:0.75rem; border:1px solid #1e293b; color:#ffffff; cursor:pointer;">
-                            <span id="p2Name" style="font-weight:900; font-size:1rem; max-width:140px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Tim 2</span>
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                        <div id="p2ServeBadge" class="hidden serve-pill">
+                            <span>SERVIS</span>
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        </div>
+
+                        <button onclick="openNameEditModal('p2')" class="team-name-btn" title="Ubah Nama Tim 2">
+                            <span id="p2Name" class="team-name-text">Tim 2</span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" style="flex-shrink:0;"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
                         </button>
                     </div>
                 </div>
 
                 <!-- HUGE TOUCH TAP AREA INCREMENT POINT TIM 2 -->
-                <div onclick="addPoint('p2')" title="Ketuk untuk tambah poin Tim 2" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; margin:0.25rem 0; z-index:10;">
-                    <span id="p2Score" class="font-score" style="font-size: clamp(4.5rem, 22vw, 11.5rem); font-weight:900; color:#ffffff; text-shadow:0 10px 30px rgba(0,0,0,0.8);">
-                        0
-                    </span>
-                    <span style="font-size:0.65rem; color:#475569; font-weight:700; margin-top:0.35rem; letter-spacing:0.5px;">KETUK UNTUK +1 POIN</span>
+                <div onclick="addPoint('p2')" title="Ketuk untuk +1 Poin Tim 2" class="score-tap-zone">
+                    <span id="p2Score" class="font-score">0</span>
+                    <span class="tap-hint">KETUK UNTUK +1 POIN</span>
                 </div>
 
                 <!-- Bottom Card Bar -->
-                <div style="display:flex; align-items:center; justify-content:space-between; z-index:10; border-top:1px solid rgba(30, 41, 59, 0.8); padding-top:0.4rem; gap:0.3rem; flex-wrap:wrap;">
-                    <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
-                        <span id="p2PositionHint" style="font-size:0.65rem; color:#94a3b8; font-weight:700; background:#020617; padding:0.25rem 0.5rem; border-radius:0.5rem; border:1px solid #1e293b;">
-                            Kanan (Genap)
-                        </span>
-                        <span id="p2DiffBadge" style="font-size:0.68rem; font-weight:900; padding:0.25rem 0.55rem; border-radius:0.5rem; background:#020617; border:1px solid #1e293b; color:#94a3b8;">
-                            SELISIH: 0
-                        </span>
+                <div class="card-footer">
+                    <div class="stat-badges">
+                        <span id="p2PositionHint" class="mini-badge">Kanan (Genap)</span>
+                        <span id="p2DiffBadge" class="mini-badge">SELISIH: 0</span>
                     </div>
 
-                    <button onclick="minusPoint('p2')" title="Kurangi Poin" style="display:flex; align-items:center; gap:0.25rem; padding:0.35rem 0.6rem; background:#1e293b; color:#cbd5e1; border:1px solid #334155; border-radius:0.75rem; cursor:pointer; font-size:0.7rem; font-weight:800;">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                        <span>Kurang (-1)</span>
+                    <button onclick="minusPoint('p2')" title="Kurangi Poin Tim 2" class="minus-btn">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        <span>-1 Poin</span>
                     </button>
                 </div>
             </div>
@@ -320,28 +860,26 @@
         </main>
 
         <!-- FOOTER BOTTOM DISPLAY BAR -->
-        <footer style="display:flex; align-items:center; justify-content:space-between; background:rgba(15, 23, 42, 0.9); border:1px solid #1e293b; border-radius:1rem; padding:0.5rem 0.75rem; flex-shrink:0; gap:0.5rem; flex-wrap:wrap;">
+        <footer class="bottom-bar">
             
-            <!-- Point Lead / Difference Status Badge -->
-            <div style="display:flex; align-items:center; gap:0.5rem;">
-                <span class="hide-on-narrow" style="font-size:0.65rem; color:#64748b; font-weight:800; text-transform:uppercase; letter-spacing:1px;">Status Selisih:</span>
-                <div style="padding:0.35rem 0.75rem; border-radius:0.75rem; background:#020617; border:1px solid #1e293b; display:flex; align-items:center; gap:0.4rem;">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/></svg>
-                    <span id="pointLeadText" style="font-weight:900; font-size:0.78rem; color:#fbbf24;">SKOR SERI (0)</span>
+            <!-- Status Selisih -->
+            <div style="display:flex; align-items:center; gap:0.45rem; min-width:0; overflow:hidden;">
+                <span class="hide-compact" style="font-size:0.64rem; color:var(--text-dim); font-weight:800; text-transform:uppercase; letter-spacing:0.8px; flex-shrink:0;">Status:</span>
+                <div style="padding:0.28rem 0.65rem; border-radius:0.65rem; background:var(--pill-bg); border:1px solid var(--pill-border); display:flex; align-items:center; gap:0.35rem; min-width:0; overflow:hidden;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" style="flex-shrink:0;"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/></svg>
+                    <span id="pointLeadText" style="font-weight:900; font-size:0.74rem; color:var(--lead-neutral); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">SKOR SERI (0)</span>
                 </div>
             </div>
 
-            <!-- Global Action Controls -->
-            <div style="display:flex; align-items:center; gap:0.4rem;">
-                <!-- Undo Button -->
-                <button id="btnUndo" onclick="undoLastAction()" style="display:flex; align-items:center; gap:0.35rem; padding:0.4rem 0.75rem; background:#1e293b; color:#cbd5e1; border:1px solid #334155; border-radius:0.75rem; font-size:0.75rem; font-weight:800; cursor:pointer;">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+            <!-- Kontrol Global -->
+            <div style="display:flex; align-items:center; gap:0.35rem; flex-shrink:0;">
+                <button id="btnUndo" onclick="undoLastAction()" class="act-btn" style="background:var(--btn-sec-bg); color:var(--btn-sec-text); border:1px solid var(--btn-sec-border);">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
                     <span>Undo</span>
                 </button>
 
-                <!-- Reset Game Button -->
-                <button onclick="openResetConfirmModal()" style="display:flex; align-items:center; gap:0.35rem; padding:0.4rem 0.875rem; background:rgba(239, 68, 68, 0.12); color:#f87171; border:1px solid rgba(239, 68, 68, 0.3); border-radius:0.75rem; font-size:0.75rem; font-weight:800; cursor:pointer;">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                <button id="btnResetGame" onclick="openResetConfirmModal()" class="act-btn" style="background:rgba(239, 68, 68, 0.14); color:#f87171; border:1px solid rgba(239, 68, 68, 0.35);">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
                     <span>Reset Game</span>
                 </button>
             </div>
@@ -353,147 +891,184 @@
     <div id="toastNotification"></div>
 
     <!-- MODAL 1: EDIT TEAM NAME -->
-    <div id="nameEditModal" class="hidden" style="position:fixed; inset:0; z-index:60; background:rgba(2, 6, 23, 0.85); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1rem;">
-        <div style="background:#0f172a; border:1px solid #1e293b; width:100%; max-width:360px; border-radius:1.5rem; padding:1.25rem; display:flex; flex-direction:column; gap:1rem; box-shadow:0 25px 50px -12px rgba(0, 0, 0, 0.5);">
-            <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #1e293b; padding-bottom:0.75rem;">
-                <h3 id="nameEditModalTitle" style="font-weight:800; font-size:1rem; color:#ffffff;">Ubah Nama Tim</h3>
+    <div id="nameEditModal" class="hidden" style="position:fixed; inset:0; z-index:60; background:rgba(2, 6, 23, 0.78); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1rem;">
+        <div class="modal-box" style="background:#0f172a; border:1px solid #1e293b; width:100%; max-width:360px; border-radius:1.25rem; padding:1.2rem; display:flex; flex-direction:column; gap:0.9rem; box-shadow:0 25px 50px -12px rgba(0, 0, 0, 0.6);">
+            <div class="modal-divider" style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #1e293b; padding-bottom:0.65rem;">
+                <h3 id="nameEditModalTitle" class="modal-title" style="font-weight:800; font-size:0.95rem; color:#ffffff;">Ubah Nama Tim</h3>
                 <button onclick="closeNameEditModal()" style="background:none; border:none; color:#94a3b8; cursor:pointer;">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
 
             <div>
-                <label style="display:block; font-size:0.75rem; font-weight:700; color:#94a3b8; margin-bottom:0.4rem;">Nama Baru:</label>
-                <input type="text" id="inputModalTeamName" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.75rem; padding:0.6rem 0.8rem; color:#ffffff; font-weight:800; font-size:0.9rem; outline:none;" placeholder="Masukkan nama tim..." autofocus>
+                <label class="modal-subtext" style="display:block; font-size:0.75rem; font-weight:700; color:#94a3b8; margin-bottom:0.4rem;">Nama Baru:</label>
+                <input type="text" id="inputModalTeamName" class="modal-input" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.75rem; padding:0.6rem 0.8rem; color:#ffffff; font-weight:800; font-size:0.9rem; outline:none;" placeholder="Masukkan nama tim..." autofocus>
             </div>
 
-            <div style="display:flex; justify-content:flex-end; gap:0.5rem; padding-top:0.25rem;">
+            <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
                 <button onclick="closeNameEditModal()" style="padding:0.5rem 1rem; background:#1e293b; color:#cbd5e1; font-weight:800; border-radius:0.75rem; border:none; cursor:pointer; font-size:0.75rem;">Batal</button>
-                <button onclick="saveNameFromModal()" style="padding:0.5rem 1.25rem; background:#f59e0b; color:#020617; font-weight:900; border-radius:0.75rem; border:none; cursor:pointer; font-size:0.75rem; box-shadow:0 4px 12px rgba(245,158,11,0.3);">Simpan Nama</button>
+                <button onclick="saveNameFromModal()" style="padding:0.5rem 1.2rem; background:#f59e0b; color:#020617; font-weight:900; border-radius:0.75rem; border:none; cursor:pointer; font-size:0.75rem;">Simpan Nama</button>
             </div>
         </div>
     </div>
 
     <!-- MODAL 2: RESET CONFIRMATION -->
-    <div id="resetModal" class="hidden" style="position:fixed; inset:0; z-index:60; background:rgba(2, 6, 23, 0.85); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1rem;">
-        <div style="background:#0f172a; border:1px solid #1e293b; width:100%; max-width:340px; border-radius:1.5rem; padding:1.25rem; display:flex; flex-direction:column; align-items:center; text-align:center; gap:0.875rem;">
-            <div style="width:48px; height:48px; border-radius:999px; background:rgba(239, 68, 68, 0.1); border:1px solid rgba(239, 68, 68, 0.3); color:#f87171; display:flex; align-items:center; justify-content:center;">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <div id="resetModal" class="hidden" style="position:fixed; inset:0; z-index:60; background:rgba(2, 6, 23, 0.78); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1rem;">
+        <div class="modal-box" style="background:#0f172a; border:1px solid #1e293b; width:100%; max-width:340px; border-radius:1.25rem; padding:1.2rem; display:flex; flex-direction:column; align-items:center; text-align:center; gap:0.85rem;">
+            <div style="width:44px; height:44px; border-radius:999px; background:rgba(239, 68, 68, 0.12); border:1px solid rgba(239, 68, 68, 0.35); color:#f87171; display:flex; align-items:center; justify-content:center;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             </div>
             <div>
-                <h3 style="font-weight:800; font-size:1.1rem; color:#ffffff;">Reset Seluruh Game?</h3>
-                <p style="font-size:0.75rem; color:#94a3b8; margin-top:0.25rem; line-height:1.4;">Seluruh poin, set, dan giliran servis akan diulang dari awal (0 - 0).</p>
+                <h3 class="modal-title" style="font-weight:800; font-size:1.05rem; color:#ffffff;">Reset Seluruh Game?</h3>
+                <p class="modal-subtext" style="font-size:0.75rem; color:#94a3b8; margin-top:0.25rem; line-height:1.4;">Seluruh poin, set, dan giliran servis akan diulang dari awal (0 - 0).</p>
             </div>
-            <div style="display:flex; align-items:center; gap:0.5rem; width:100%; padding-top:0.25rem;">
-                <button onclick="closeResetConfirmModal()" style="flex:1; padding:0.6rem; background:#1e293b; color:#cbd5e1; border-radius:0.75rem; border:none; font-weight:800; font-size:0.75rem; cursor:pointer;">Batal</button>
-                <button onclick="confirmResetGame()" style="flex:1; padding:0.6rem; background:#dc2626; color:#ffffff; border-radius:0.75rem; border:none; font-weight:900; font-size:0.75rem; cursor:pointer; box-shadow:0 4px 12px rgba(220,38,38,0.4);">Ya, Reset</button>
+            <div style="display:flex; align-items:center; gap:0.5rem; width:100%;">
+                <button onclick="closeResetConfirmModal()" style="flex:1; padding:0.55rem; background:#1e293b; color:#cbd5e1; border-radius:0.75rem; border:none; font-weight:800; font-size:0.75rem; cursor:pointer;">Batal</button>
+                <button onclick="confirmResetGame()" style="flex:1; padding:0.55rem; background:#dc2626; color:#ffffff; border-radius:0.75rem; border:none; font-weight:900; font-size:0.75rem; cursor:pointer;">Ya, Reset</button>
             </div>
         </div>
     </div>
 
     <!-- MODAL 3: MATCH SETTINGS -->
-    <div id="settingsModal" class="hidden" style="position:fixed; inset:0; z-index:60; background:rgba(2, 6, 23, 0.85); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1rem;">
-        <div style="background:#0f172a; border:1px solid #1e293b; width:100%; max-width:420px; border-radius:1.5rem; padding:1.25rem; display:flex; flex-direction:column; gap:1rem;">
-            <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #1e293b; padding-bottom:0.75rem;">
-                <h3 style="font-weight:800; font-size:1.1rem; color:#ffffff;">Pengaturan Pertandingan</h3>
+    <div id="settingsModal" class="hidden" style="position:fixed; inset:0; z-index:60; background:rgba(2, 6, 23, 0.78); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1rem;">
+        <div class="modal-box" style="background:#0f172a; border:1px solid #1e293b; width:100%; max-width:430px; max-height:92dvh; overflow-y:auto; border-radius:1.25rem; padding:1.15rem; display:flex; flex-direction:column; gap:0.85rem;">
+            <div class="modal-divider" style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #1e293b; padding-bottom:0.6rem;">
+                <h3 class="modal-title" style="font-weight:800; font-size:1rem; color:#ffffff;">Pengaturan Pertandingan</h3>
                 <button onclick="closeSettingsModal()" style="background:none; border:none; color:#94a3b8; cursor:pointer;">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
 
-            <div style="display:flex; flex-direction:column; gap:0.75rem; font-size:0.75rem;">
+            <div style="display:flex; flex-direction:column; gap:0.7rem; font-size:0.75rem;">
+                <!-- Pilihan Tema Tampilan -->
+                <div>
+                    <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Tema Tampilan Papan Skor:</label>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
+                        <button type="button" id="btnThemeDark" onclick="setTheme('dark')" style="padding:0.48rem; border:1px solid #10b981; background:rgba(16, 185, 129, 0.15); color:#34d399; font-weight:800; border-radius:0.6rem; cursor:pointer;">
+                            🌙 Tema Gelap (Indoor)
+                        </button>
+                        <button type="button" id="btnThemeLight" onclick="setTheme('light')" style="padding:0.48rem; border:1px solid #334155; background:#020617; color:#94a3b8; font-weight:800; border-radius:0.6rem; cursor:pointer;">
+                            ☀️ Tema Terang (Outdoor)
+                        </button>
+                    </div>
+                </div>
+
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
                     <div>
-                        <label style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Nama Tim 1:</label>
-                        <input type="text" id="settingP1Name" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.6rem; padding:0.5rem; color:#ffffff; font-weight:700; outline:none;" placeholder="Tim 1">
+                        <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Nama Tim 1:</label>
+                        <input type="text" id="settingP1Name" class="modal-input" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.6rem; padding:0.48rem; color:#ffffff; font-weight:700; outline:none;" placeholder="Tim 1">
                     </div>
                     <div>
-                        <label style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Nama Tim 2:</label>
-                        <input type="text" id="settingP2Name" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.6rem; padding:0.5rem; color:#ffffff; font-weight:700; outline:none;" placeholder="Tim 2">
+                        <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Nama Tim 2:</label>
+                        <input type="text" id="settingP2Name" class="modal-input" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.6rem; padding:0.48rem; color:#ffffff; font-weight:700; outline:none;" placeholder="Tim 2">
                     </div>
                 </div>
 
                 <div>
-                    <label style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Target Poin Per Set:</label>
-                    <select id="settingTargetPoints" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.6rem; padding:0.5rem; color:#ffffff; font-weight:700; outline:none;">
-                        <option value="21">21 Poin (Standar Badminton)</option>
-                        <option value="11">11 Poin (Standar Tenis Meja)</option>
-                        <option value="15">15 Poin (Game Cepat)</option>
-                        <option value="25">25 Poin</option>
+                    <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Preset Cabang Olahraga:</label>
+                    <select id="settingPresetSport" class="modal-input" onchange="applyPresetInSettings()" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.6rem; padding:0.48rem; color:#ffffff; font-weight:700; outline:none;">
+                        <option value="badminton15">Badminton • BWF 3×15 (Deuce 14-14 • Cap 21)</option>
+                        <option value="badminton21">Badminton • Klasik 3×21 (Deuce 20-20 • Cap 30)</option>
+                        <option value="tableTennis">Tenis Meja • 11 Poin (Servis tiap 2 poin)</option>
+                        <option value="volleyball">Bola Voli • 25 Poin (Best of 5)</option>
+                        <option value="takraw">Sepak Takraw • 21 Poin (Cap 25)</option>
+                        <option value="tiebreak10">Padel / Tenis • Super Tie-Break 10 Poin</option>
+                        <option value="tiebreak7">Padel / Tenis • Tie-Break 7 Poin</option>
+                        <option value="custom">Kustom (Atur Target, Set & Servis di bawah)</option>
                     </select>
                 </div>
 
-                <div>
-                    <label style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Format Set (Best of):</label>
-                    <select id="settingMaxSets" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.6rem; padding:0.5rem; color:#ffffff; font-weight:700; outline:none;">
-                        <option value="3">Best of 3 Sets</option>
-                        <option value="5">Best of 5 Sets</option>
-                        <option value="1">1 Set Langsung</option>
-                    </select>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
+                    <div>
+                        <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Target Poin Menang:</label>
+                        <input type="number" id="settingTargetPoints" class="modal-input" min="1" max="99" value="15" oninput="markCustomPreset()" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.6rem; padding:0.48rem; color:#ffffff; font-weight:700; outline:none;">
+                    </div>
+                    <div>
+                        <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Batas Maksimal (Cap):</label>
+                        <input type="number" id="settingPointCap" class="modal-input" min="0" max="99" value="21" placeholder="0 = Tanpa batas" oninput="markCustomPreset()" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.6rem; padding:0.48rem; color:#ffffff; font-weight:700; outline:none;">
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
+                    <div>
+                        <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Format Set (Best of):</label>
+                        <select id="settingMaxSets" class="modal-input" oninput="markCustomPreset()" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.6rem; padding:0.48rem; color:#ffffff; font-weight:700; outline:none;">
+                            <option value="1">1 Set Langsung</option>
+                            <option value="3" selected>Best of 3 Sets</option>
+                            <option value="5">Best of 5 Sets</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Aturan Giliran Servis:</label>
+                        <select id="settingServeRule" class="modal-input" oninput="markCustomPreset()" style="width:100%; background:#020617; border:1px solid #334155; border-radius:0.6rem; padding:0.48rem; color:#ffffff; font-weight:700; outline:none;">
+                            <option value="rally">Pemenang Poin Servis (Badminton/Voli)</option>
+                            <option value="alternate2">Ganti Tiap 2 Poin (Tenis Meja)</option>
+                            <option value="tiebreak">Tie-Break Tenis (1 lalu tiap 2 poin)</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div>
-                    <label style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Servis Pertama Pertandingan:</label>
+                    <label class="modal-subtext" style="display:block; color:#94a3b8; margin-bottom:0.25rem; font-weight:700;">Servis Pertama Pertandingan:</label>
                     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
-                        <button type="button" id="btnServerP1" onclick="setInitialServer('p1')" style="padding:0.5rem; border:1px solid #f59e0b; background:rgba(245, 158, 11, 0.15); color:#fbbf24; font-weight:800; border-radius:0.6rem; cursor:pointer;">
+                        <button type="button" id="btnServerP1" onclick="setInitialServer('p1')" style="padding:0.48rem; border:1px solid #f59e0b; background:rgba(245, 158, 11, 0.15); color:#fbbf24; font-weight:800; border-radius:0.6rem; cursor:pointer;">
                             <span id="btnServerP1Label">Tim 1</span>
                         </button>
-                        <button type="button" id="btnServerP2" onclick="setInitialServer('p2')" style="padding:0.5rem; border:1px solid #334155; background:#020617; color:#94a3b8; font-weight:800; border-radius:0.6rem; cursor:pointer;">
+                        <button type="button" id="btnServerP2" onclick="setInitialServer('p2')" style="padding:0.48rem; border:1px solid #334155; background:#020617; color:#94a3b8; font-weight:800; border-radius:0.6rem; cursor:pointer;">
                             <span id="btnServerP2Label">Tim 2</span>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <div style="display:flex; justify-content:flex-end; border-top:1px solid #1e293b; padding-top:0.75rem;">
-                <button onclick="closeSettingsModal()" style="padding:0.5rem 1.25rem; background:#f59e0b; color:#020617; font-weight:900; border-radius:0.75rem; border:none; cursor:pointer; font-size:0.75rem;">Simpan & Terapkan</button>
+            <div class="modal-divider" style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #1e293b; padding-top:0.65rem;">
+                <button onclick="document.getElementById('settingsModal').classList.add('hidden'); handleInstallClick();" style="padding:0.45rem 0.75rem; background:rgba(99, 102, 241, 0.18); color:#a5b4fc; border:1px solid rgba(99, 102, 241, 0.35); font-weight:800; border-radius:0.65rem; cursor:pointer; font-size:0.72rem;">Pasang App di HP</button>
+                <button onclick="closeSettingsModal()" style="padding:0.48rem 1.2rem; background:#f59e0b; color:#020617; font-weight:900; border-radius:0.7rem; border:none; cursor:pointer; font-size:0.75rem;">Simpan & Terapkan</button>
             </div>
         </div>
     </div>
 
     <!-- MODAL 4: WINNER CELEBRATION -->
-    <div id="winnerModal" class="hidden" style="position:fixed; inset:0; z-index:70; background:rgba(2, 6, 23, 0.92); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:1rem;">
-        <div style="background:#0f172a; border:2px solid rgba(245, 158, 11, 0.5); width:100%; max-width:360px; border-radius:1.75rem; padding:1.5rem; text-align:center; display:flex; flex-direction:column; align-items:center; gap:1rem; box-shadow:0 25px 50px -12px rgba(245, 158, 11, 0.3);">
-            <div style="width:72px; height:72px; background:rgba(245, 158, 11, 0.12); border:2px solid rgba(245, 158, 11, 0.4); border-radius:999px; display:flex; align-items:center; justify-content:center; color:#fbbf24;">
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+    <div id="winnerModal" class="hidden" style="position:fixed; inset:0; z-index:70; background:rgba(2, 6, 23, 0.88); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:1rem;">
+        <div class="modal-box" style="background:#0f172a; border:2px solid rgba(245, 158, 11, 0.5); width:100%; max-width:350px; border-radius:1.5rem; padding:1.35rem; text-align:center; display:flex; flex-direction:column; align-items:center; gap:0.9rem; box-shadow:0 25px 50px -12px rgba(245, 158, 11, 0.3);">
+            <div style="width:64px; height:64px; background:rgba(245, 158, 11, 0.12); border:2px solid rgba(245, 158, 11, 0.4); border-radius:999px; display:flex; align-items:center; justify-content:center; color:#fbbf24;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
             </div>
 
             <div>
-                <span style="font-size:0.65rem; font-weight:900; letter-spacing:2px; color:#fbbf24; text-transform:uppercase;">PEMENANG PERTANDINGAN</span>
-                <h2 id="winnerName" style="font-size:1.75rem; font-weight:900; color:#ffffff; margin-top:0.2rem;">Tim 1</h2>
+                <span style="font-size:0.65rem; font-weight:900; letter-spacing:2px; color:#f59e0b; text-transform:uppercase;">PEMENANG PERTANDINGAN</span>
+                <h2 id="winnerName" class="modal-title" style="font-size:1.6rem; font-weight:900; color:#ffffff; margin-top:0.15rem;">Tim 1</h2>
             </div>
 
-            <div id="winnerScoreDetail" style="background:#020617; border:1px solid #1e293b; border-radius:1rem; padding:0.5rem 1rem; width:100%; font-size:0.8rem; font-weight:700; color:#cbd5e1;">
+            <div id="winnerScoreDetail" class="modal-input" style="background:#020617; border:1px solid #1e293b; border-radius:0.85rem; padding:0.45rem 0.9rem; width:100%; font-size:0.78rem; font-weight:700; color:#cbd5e1;">
                 Skor Set: 2 - 1
             </div>
 
-            <button onclick="restartMatchAfterWin()" style="width:100%; padding:0.75rem; background:linear-gradient(to right, #f59e0b, #d97706); color:#020617; font-weight:900; border-radius:1rem; border:none; cursor:pointer; font-size:0.85rem; letter-spacing:1px; text-transform:uppercase; box-shadow:0 10px 20px rgba(245, 158, 11, 0.3);">
+            <button onclick="restartMatchAfterWin()" style="width:100%; padding:0.7rem; background:linear-gradient(to right, #f59e0b, #d97706); color:#020617; font-weight:900; border-radius:0.9rem; border:none; cursor:pointer; font-size:0.82rem; letter-spacing:1px; text-transform:uppercase;">
                 Main Lagi
             </button>
         </div>
     </div>
 
     <!-- MODAL 5: MATCH HISTORY -->
-    <div id="historyModal" class="hidden" style="position:fixed; inset:0; z-index:60; background:rgba(2, 6, 23, 0.85); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1rem;">
-        <div style="background:#0f172a; border:1px solid #1e293b; width:100%; max-width:480px; border-radius:1.5rem; padding:1.25rem; display:flex; flex-direction:column; gap:0.875rem; max-height:85vh;">
-            <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #1e293b; padding-bottom:0.75rem;">
-                <h3 style="font-weight:800; font-size:1.1rem; color:#ffffff;">Riwayat Pertandingan</h3>
+    <div id="historyModal" class="hidden" style="position:fixed; inset:0; z-index:60; background:rgba(2, 6, 23, 0.78); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1rem;">
+        <div class="modal-box" style="background:#0f172a; border:1px solid #1e293b; width:100%; max-width:460px; border-radius:1.25rem; padding:1.15rem; display:flex; flex-direction:column; gap:0.8rem; max-height:85dvh;">
+            <div class="modal-divider" style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #1e293b; padding-bottom:0.6rem;">
+                <h3 class="modal-title" style="font-weight:800; font-size:1rem; color:#ffffff;">Riwayat Pertandingan</h3>
                 <button onclick="closeHistoryModal()" style="background:none; border:none; color:#94a3b8; cursor:pointer;">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
 
-            <div id="historyListContainer" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:0.5rem; padding-right:0.25rem;">
-                <div style="text-align:center; color:#64748b; font-size:0.8rem; padding:2rem 0;">Belum ada riwayat tersimpan</div>
+            <div id="historyListContainer" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:0.45rem; padding-right:0.2rem;">
+                <div style="text-align:center; color:#64748b; font-size:0.8rem; padding:1.75rem 0;">Belum ada riwayat tersimpan</div>
             </div>
 
-            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #1e293b; padding-top:0.75rem;">
-                <div style="display:flex; align-items:center; gap:0.4rem;">
-                    <button id="btnClearHistory" onclick="handleClearHistoryClick()" style="padding:0.4rem 0.75rem; background:rgba(239, 68, 68, 0.12); color:#f87171; border:1px solid rgba(239, 68, 68, 0.2); border-radius:0.75rem; font-size:0.7rem; font-weight:800; cursor:pointer;">
-                        Hapus Riwayat
-                    </button>
-                </div>
-                <button onclick="closeHistoryModal()" style="padding:0.4rem 1rem; background:#1e293b; color:#cbd5e1; font-weight:800; border-radius:0.75rem; border:none; cursor:pointer; font-size:0.75rem;">
+            <div class="modal-divider" style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #1e293b; padding-top:0.65rem;">
+                <button id="btnClearHistory" onclick="handleClearHistoryClick()" style="padding:0.4rem 0.7rem; background:rgba(239, 68, 68, 0.12); color:#f87171; border:1px solid rgba(239, 68, 68, 0.25); border-radius:0.65rem; font-size:0.7rem; font-weight:800; cursor:pointer;">
+                    Hapus Riwayat
+                </button>
+                <button onclick="closeHistoryModal()" style="padding:0.4rem 0.95rem; background:#1e293b; color:#cbd5e1; font-weight:800; border-radius:0.65rem; border:none; cursor:pointer; font-size:0.75rem;">
                     Tutup
                 </button>
             </div>
@@ -501,28 +1076,122 @@
     </div>
 
     <!-- MODAL 6: CARA PASANG DI HP -->
-    <div id="installGuideModal" class="hidden" style="position:fixed; inset:0; z-index:80; background:rgba(2, 6, 23, 0.88); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1rem;">
-        <div style="background:#0f172a; border:1px solid #334155; width:100%; max-width:440px; border-radius:1.5rem; padding:1.25rem; display:flex; flex-direction:column; gap:0.875rem;">
-            <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #1e293b; padding-bottom:0.65rem;">
-                <h3 style="font-weight:800; font-size:1rem; color:#ffffff;">Pasang ke Layar Utama HP</h3>
+    <div id="installGuideModal" class="hidden" style="position:fixed; inset:0; z-index:80; background:rgba(2, 6, 23, 0.85); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1rem;">
+        <div class="modal-box" style="background:#0f172a; border:1px solid #334155; width:100%; max-width:430px; border-radius:1.25rem; padding:1.15rem; display:flex; flex-direction:column; gap:0.8rem;">
+            <div class="modal-divider" style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #1e293b; padding-bottom:0.6rem;">
+                <h3 class="modal-title" style="font-weight:800; font-size:0.95rem; color:#ffffff;">Pasang ke Layar Utama HP</h3>
                 <button onclick="document.getElementById('installGuideModal').classList.add('hidden')" style="background:none; border:none; color:#94a3b8; cursor:pointer;">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
-            <div style="font-size:0.8rem; color:#cbd5e1; line-height:1.5; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="modal-subtext" style="font-size:0.78rem; color:#cbd5e1; line-height:1.5; display:flex; flex-direction:column; gap:0.55rem;">
                 <p><strong>1. Android (Google Chrome):</strong><br>Ketuk ikon <strong>titik tiga (⋮)</strong> di pojok kanan atas browser, lalu pilih <strong>"Tambahkan ke layar utama"</strong> (<em>Add to Home screen</em>).</p>
                 <p><strong>2. iPhone / iPad (Safari):</strong><br>Ketuk ikon <strong>Bagikan (Share)</strong> di bawah layar, lalu gulir dan pilih <strong>"Tambah ke Layar Utama"</strong> (<em>Add to Home Screen</em>).</p>
-                <p style="color:#fbbf24; font-size:0.75rem;">Catatan: Pastikan file HTML disimpan di memori HP atau dibuka lewat browser (bukan pratinjau aplikasi chat) agar menu tersebut muncul.</p>
+                <p style="color:#f59e0b; font-size:0.72rem;">Catatan: Buka file HTML langsung di browser HP agar menu pemasangan muncul.</p>
             </div>
-            <button onclick="document.getElementById('installGuideModal').classList.add('hidden')" style="width:100%; padding:0.55rem; background:#059669; color:#ffffff; font-weight:800; border-radius:0.75rem; border:none; cursor:pointer; font-size:0.8rem;">Mengerti</button>
+            <button onclick="document.getElementById('installGuideModal').classList.add('hidden')" style="width:100%; padding:0.5rem; background:#059669; color:#ffffff; font-weight:800; border-radius:0.7rem; border:none; cursor:pointer; font-size:0.78rem;">Mengerti</button>
         </div>
     </div>
 
     <!-- JAVASCRIPT APPLICATION LOGIC -->
     <script>
+        const SPORT_PRESETS = {
+            badminton15: {
+                label: 'Badminton (BWF 3×15)',
+                sportCategory: 'badminton',
+                targetPoints: 15,
+                pointCap: 21,
+                intervalPoint: 8,
+                maxSets: 3,
+                serveRule: 'rally',
+                showCourtPos: true,
+                themeColor: '#10b981',
+                glowClass: 'glow-emerald'
+            },
+            badminton21: {
+                label: 'Badminton (Klasik 3×21)',
+                sportCategory: 'badminton',
+                targetPoints: 21,
+                pointCap: 30,
+                intervalPoint: 11,
+                maxSets: 3,
+                serveRule: 'rally',
+                showCourtPos: true,
+                themeColor: '#0ea5e9',
+                glowClass: 'glow-blue'
+            },
+            tableTennis: {
+                label: 'Tenis Meja (11 Poin)',
+                sportCategory: 'tableTennis',
+                targetPoints: 11,
+                pointCap: null,
+                intervalPoint: null,
+                maxSets: 5,
+                serveRule: 'alternate2',
+                showCourtPos: false,
+                themeColor: '#ef4444',
+                glowClass: 'glow-red'
+            },
+            volleyball: {
+                label: 'Bola Voli (25 Poin)',
+                sportCategory: 'volleyball',
+                targetPoints: 25,
+                pointCap: null,
+                intervalPoint: null,
+                maxSets: 5,
+                serveRule: 'rally',
+                showCourtPos: false,
+                themeColor: '#3b82f6',
+                glowClass: 'glow-blue'
+            },
+            takraw: {
+                label: 'Sepak Takraw (21 Poin)',
+                sportCategory: 'takraw',
+                targetPoints: 21,
+                pointCap: 25,
+                intervalPoint: null,
+                maxSets: 3,
+                serveRule: 'rally',
+                showCourtPos: false,
+                themeColor: '#f59e0b',
+                glowClass: 'glow-amber'
+            },
+            tiebreak10: {
+                label: 'Super Tie-Break (10 Poin)',
+                sportCategory: 'tiebreak',
+                targetPoints: 10,
+                pointCap: null,
+                intervalPoint: null,
+                maxSets: 1,
+                serveRule: 'tiebreak',
+                showCourtPos: false,
+                themeColor: '#10b981',
+                glowClass: 'glow-emerald'
+            },
+            tiebreak7: {
+                label: 'Tie-Break (7 Poin)',
+                sportCategory: 'tiebreak',
+                targetPoints: 7,
+                pointCap: null,
+                intervalPoint: null,
+                maxSets: 3,
+                serveRule: 'tiebreak',
+                showCourtPos: false,
+                themeColor: '#10b981',
+                glowClass: 'glow-emerald'
+            }
+        };
+
         let state = {
-            sport: 'badminton',
-            targetPoints: 21,
+            theme: 'dark',
+            presetKey: 'badminton15',
+            sportLabel: 'Badminton (BWF 3×15)',
+            sportCategory: 'badminton',
+            serveRule: 'rally',
+            showCourtPos: true,
+            targetPoints: 15,
+            pointCap: 21,
+            intervalPoint: 8,
             maxSets: 3,
             currentSet: 1,
             p1: { name: 'Tim 1', score: 0, setsWon: 0 },
@@ -530,6 +1199,7 @@
             server: 'p1',
             initialServer: 'p1',
             ttsEnabled: true,
+            intervalAnnouncedThisSet: false,
             setHistory: [],
             undoStack: [],
             editingPlayerKey: null
@@ -546,7 +1216,7 @@
             29: 'Dua puluh sembilan', 30: 'Tiga puluh'
         };
 
-        // Toast Helper (Visual feedback even when audio is muted in preview)
+        // Toast Helper
         let toastTimer = null;
         function showToast(msg) {
             const el = document.getElementById('toastNotification');
@@ -635,7 +1305,7 @@
                     isWhistleBlowing = false;
                 }, 50);
 
-                document.getElementById('btnWhistle').style.background = 'rgba(245, 158, 11, 0.12)';
+                document.getElementById('btnWhistle').style.background = 'rgba(245, 158, 11, 0.14)';
             } catch (e) {}
         }
 
@@ -658,21 +1328,88 @@
             state.ttsEnabled = !state.ttsEnabled;
             const btn = document.getElementById('btnTTS');
             const label = document.getElementById('ttsLabel');
+            const isLight = state.theme === 'light';
 
             if (state.ttsEnabled) {
-                btn.style.background = "rgba(16, 185, 129, 0.12)";
-                btn.style.color = "#34d399";
-                btn.style.borderColor = "rgba(16, 185, 129, 0.3)";
+                btn.style.background = isLight ? "#d1fae5" : "rgba(16, 185, 129, 0.14)";
+                btn.style.color = isLight ? "#047857" : "#34d399";
+                btn.style.borderColor = isLight ? "#6ee7b7" : "rgba(16, 185, 129, 0.35)";
                 label.innerText = "Suara: ON";
                 speakText("Suara diaktifkan", true);
                 showToast("Suara Wasit: AKTIF");
             } else {
-                btn.style.background = "#1e293b";
-                btn.style.color = "#94a3b8";
-                btn.style.borderColor = "#334155";
+                btn.style.background = isLight ? "#f1f5f9" : "#1e293b";
+                btn.style.color = isLight ? "#64748b" : "#94a3b8";
+                btn.style.borderColor = isLight ? "#cbd5e1" : "#334155";
                 label.innerText = "Suara: OFF";
                 showToast("Suara Wasit: NONAKTIF");
             }
+        }
+
+        // PENGATURAN TEMA (GELAP / TERANG)
+        function setTheme(themeName, silent = false) {
+            state.theme = themeName === 'light' ? 'light' : 'dark';
+            const isLight = state.theme === 'light';
+            document.body.classList.toggle('light-theme', isLight);
+
+            const sunIcon = document.getElementById('themeIconSun');
+            const moonIcon = document.getElementById('themeIconMoon');
+            if (sunIcon && moonIcon) {
+                sunIcon.classList.toggle('hidden', isLight);
+                moonIcon.classList.toggle('hidden', !isLight);
+            }
+
+            const btnDark = document.getElementById('btnThemeDark');
+            const btnLight = document.getElementById('btnThemeLight');
+            if (btnDark && btnLight) {
+                if (!isLight) {
+                    btnDark.style.background = 'rgba(16, 185, 129, 0.18)';
+                    btnDark.style.borderColor = '#10b981';
+                    btnDark.style.color = '#34d399';
+                    btnLight.style.background = '#020617';
+                    btnLight.style.borderColor = '#334155';
+                    btnLight.style.color = '#94a3b8';
+                } else {
+                    btnLight.style.background = '#fef3c7';
+                    btnLight.style.borderColor = '#f59e0b';
+                    btnLight.style.color = '#b45309';
+                    btnDark.style.background = '#f1f5f9';
+                    btnDark.style.borderColor = '#cbd5e1';
+                    btnDark.style.color = '#475569';
+                }
+            }
+
+            // Segarkan gaya tombol TTS agar sesuai tema aktif
+            const ttsBtn = document.getElementById('btnTTS');
+            if (ttsBtn) {
+                if (state.ttsEnabled) {
+                    ttsBtn.style.background = isLight ? '#d1fae5' : 'rgba(16, 185, 129, 0.14)';
+                    ttsBtn.style.color = isLight ? '#047857' : '#34d399';
+                    ttsBtn.style.borderColor = isLight ? '#6ee7b7' : 'rgba(16, 185, 129, 0.35)';
+                } else {
+                    ttsBtn.style.background = isLight ? '#f1f5f9' : '#1e293b';
+                    ttsBtn.style.color = isLight ? '#64748b' : '#94a3b8';
+                    ttsBtn.style.borderColor = isLight ? '#cbd5e1' : '#334155';
+                }
+            }
+
+            const metaTheme = document.querySelector('meta[name="theme-color"]');
+            if (metaTheme) {
+                metaTheme.setAttribute('content', isLight ? '#ffffff' : '#0f172a');
+            }
+
+            try {
+                localStorage.setItem('pwa_scoreboard_theme', state.theme);
+            } catch (e) {}
+
+            updateUI();
+            if (!silent) {
+                showToast(isLight ? '☀️ Tema Terang diaktifkan' : '🌙 Tema Gelap diaktifkan');
+            }
+        }
+
+        function toggleTheme() {
+            setTheme(state.theme === 'dark' ? 'light' : 'dark');
         }
 
         function readCurrentScore() {
@@ -708,6 +1445,7 @@
                 p1: { ...state.p1 },
                 p2: { ...state.p2 },
                 server: state.server,
+                intervalAnnouncedThisSet: state.intervalAnnouncedThisSet,
                 setHistory: [...state.setHistory]
             })));
             if (state.undoStack.length > 25) state.undoStack.shift();
@@ -725,7 +1463,10 @@
             }
 
             handleServeLogic(player);
-            announceScore();
+            const specialAlert = checkIntervalAndSpecialVoice();
+            if (!specialAlert) {
+                announceScore();
+            }
             checkSetStatus();
             updateUI();
         }
@@ -734,24 +1475,34 @@
             if (state[player].score > 0) {
                 saveSnapshot();
                 state[player].score--;
+                if (state.intervalPoint && state.p1.score < state.intervalPoint && state.p2.score < state.intervalPoint) {
+                    state.intervalAnnouncedThisSet = false;
+                }
                 updateUI();
                 showToast(`Poin ${state[player].name} dikurangi (-1)`);
             }
         }
 
         function handleServeLogic(scoringPlayer) {
-            if (state.sport === 'badminton') {
+            if (state.serveRule === 'rally') {
+                // Pemenang reli memegang servis (Badminton, Voli, Takraw)
                 state.server = scoringPlayer;
-            } else if (state.sport === 'tableTennis') {
+            } else if (state.serveRule === 'alternate2') {
+                // Tenis Meja: ganti servis tiap 2 poin, atau tiap 1 poin saat deuce
                 const totalPoints = state.p1.score + state.p2.score;
-                const isDeuce = state.p1.score >= 10 && state.p2.score >= 10;
+                const deuceThreshold = Math.max(1, state.targetPoints - 1);
+                const isDeuce = state.p1.score >= deuceThreshold && state.p2.score >= deuceThreshold;
 
                 if (isDeuce) {
                     state.server = (state.server === 'p1') ? 'p2' : 'p1';
-                } else {
-                    if (totalPoints % 2 === 0) {
-                        state.server = (state.server === 'p1') ? 'p2' : 'p1';
-                    }
+                } else if (totalPoints % 2 === 0) {
+                    state.server = (state.server === 'p1') ? 'p2' : 'p1';
+                }
+            } else if (state.serveRule === 'tiebreak') {
+                // Tenis / Padel Tie-Break: poin ke-1 ganti servis, lalu ganti setiap poin ganjil (1, 3, 5, ...)
+                const totalPoints = state.p1.score + state.p2.score;
+                if (totalPoints % 2 === 1) {
+                    state.server = (state.server === 'p1') ? 'p2' : 'p1';
                 }
             }
         }
@@ -766,42 +1517,64 @@
             const serverScoreText = ttsNumbersIndonesian[serverScore] || serverScore;
             const receiverScoreText = ttsNumbersIndonesian[receiverScore] || receiverScore;
 
-            if (serverScore === receiverScore) {
-                speakText(`${serverScoreText} sama`);
-            } else {
-                speakText(`${serverScoreText}, ${receiverScoreText}`);
+            const tension = getMatchTensionState();
+            let suffix = "";
+            if (tension.suddenDeath) {
+                suffix = ", poin penentuan";
+            } else if (tension.p1Status === 'MATCH POINT' || tension.p2Status === 'MATCH POINT') {
+                suffix = ", match point";
+            } else if (tension.p1Status === 'GAME POINT' || tension.p2Status === 'GAME POINT') {
+                suffix = ", game point";
             }
+
+            if (serverScore === receiverScore) {
+                speakText(`${serverScoreText} sama${suffix}`);
+            } else {
+                speakText(`${serverScoreText}, ${receiverScoreText}${suffix}`);
+            }
+        }
+
+        function checkIntervalAndSpecialVoice() {
+            if (!state.intervalPoint) return false;
+            const s1 = state.p1.score;
+            const s2 = state.p2.score;
+            const intPt = state.intervalPoint;
+            const intPtWord = ttsNumbersIndonesian[intPt] || intPt;
+
+            if (!state.intervalAnnouncedThisSet && (s1 === intPt || s2 === intPt) && Math.max(s1, s2) === intPt && Math.min(s1, s2) < intPt) {
+                state.intervalAnnouncedThisSet = true;
+                const serverScore = state[state.server].score;
+                const receiverScore = state[state.server === 'p1' ? 'p2' : 'p1'].score;
+                const sText = ttsNumbersIndonesian[serverScore] || serverScore;
+                const rText = ttsNumbersIndonesian[receiverScore] || receiverScore;
+
+                if (state.currentSet === state.maxSets && state.maxSets > 1) {
+                    speakText(`${sText}, ${rText}. Interval dan tukar tempat set penentu poin ${intPtWord}`);
+                    showToast(`🔄 Interval Set ${state.currentSet} (Poin ${intPt}): Tukar Tempat!`);
+                } else {
+                    speakText(`${sText}, ${rText}. Interval poin ${intPtWord}`);
+                    showToast(`⏱️ Interval Set ${state.currentSet} (Poin ${intPt})`);
+                }
+                return true;
+            }
+            return false;
         }
 
         function checkSetStatus() {
             const target = state.targetPoints;
+            const cap = state.pointCap;
             const s1 = state.p1.score;
             const s2 = state.p2.score;
 
             let setEnded = false;
             let setWinner = null;
 
-            if (state.sport === 'badminton') {
-                if ((s1 >= target || s2 >= target) && Math.abs(s1 - s2) >= 2) {
-                    setEnded = true;
-                    setWinner = s1 > s2 ? 'p1' : 'p2';
-                } else if (s1 === 30 || s2 === 30) {
-                    setEnded = true;
-                    setWinner = s1 === 30 ? 'p1' : 'p2';
-                }
-
-                if (state.currentSet === 3 && (s1 === 11 || s2 === 11) && (s1 + s2 === 11)) {
-                    setTimeout(() => {
-                        speakText("Tukar tempat set ketiga poin sebelas");
-                        showToast("Interval Set 3 (Poin 11): Tukar Tempat");
-                    }, 400);
-                }
-
-            } else if (state.sport === 'tableTennis') {
-                if ((s1 >= target || s2 >= target) && Math.abs(s1 - s2) >= 2) {
-                    setEnded = true;
-                    setWinner = s1 > s2 ? 'p1' : 'p2';
-                }
+            if ((s1 >= target || s2 >= target) && Math.abs(s1 - s2) >= 2) {
+                setEnded = true;
+                setWinner = s1 > s2 ? 'p1' : 'p2';
+            } else if (cap && (s1 === cap || s2 === cap)) {
+                setEnded = true;
+                setWinner = s1 === cap ? 'p1' : 'p2';
             }
 
             if (setEnded) {
@@ -830,7 +1603,8 @@
                 state.currentSet++;
                 state.p1.score = 0;
                 state.p2.score = 0;
-                if (state.sport === 'badminton') {
+                state.intervalAnnouncedThisSet = false;
+                if (state.serveRule === 'rally') {
                     state.server = winner;
                 } else {
                     state.server = state.server === 'p1' ? 'p2' : 'p1';
@@ -877,6 +1651,7 @@
             state.p1.setsWon = 0;
             state.p2.setsWon = 0;
             state.currentSet = 1;
+            state.intervalAnnouncedThisSet = false;
             state.setHistory = [];
             state.undoStack = [];
             state.server = state.initialServer;
@@ -890,6 +1665,7 @@
             state.p1 = { ...lastState.p1 };
             state.p2 = { ...lastState.p2 };
             state.server = lastState.server;
+            state.intervalAnnouncedThisSet = lastState.intervalAnnouncedThisSet || false;
             state.setHistory = [...lastState.setHistory];
             updateUI();
             showToast("Aksi terakhir dibatalkan (Undo)");
@@ -901,48 +1677,52 @@
             btn.style.cursor = state.undoStack.length === 0 ? "not-allowed" : "pointer";
         }
 
-        function switchSport(sport) {
-            state.sport = sport;
-            const bBtn = document.getElementById('btnBadminton');
-            const ttBtn = document.getElementById('btnTableTennis');
+        function handleSportDropdownChange(val) {
+            if (val === 'custom') {
+                // Kembalikan pilihan visual ke preset saat ini lalu buka pengaturan kustom
+                document.getElementById('sportSelector').value = state.presetKey;
+                openSettingsModal(true);
+                return;
+            }
+            applySportPreset(val, true);
+        }
+
+        function applySportPreset(presetKey, shouldReset = true) {
+            const preset = SPORT_PRESETS[presetKey];
+            if (!preset) return;
+
+            state.presetKey = presetKey;
+            state.sportLabel = preset.label;
+            state.sportCategory = preset.sportCategory;
+            state.targetPoints = preset.targetPoints;
+            state.pointCap = preset.pointCap;
+            state.intervalPoint = preset.intervalPoint;
+            state.maxSets = preset.maxSets;
+            state.serveRule = preset.serveRule;
+            state.showCourtPos = preset.showCourtPos;
+
+            document.getElementById('sportSelector').value = presetKey;
+            document.getElementById('sportIndicatorDot').style.background = preset.themeColor;
+
             const cardP1 = document.getElementById('cardP1');
+            cardP1.classList.remove('glow-emerald', 'glow-red', 'glow-blue', 'glow-amber');
+            cardP1.classList.add(preset.glowClass);
 
-            if (sport === 'badminton') {
-                state.targetPoints = 21;
-                state.maxSets = 3;
-                bBtn.style.background = "#059669";
-                bBtn.style.color = "#ffffff";
-                bBtn.style.boxShadow = "0 4px 12px rgba(5,150,105,0.3)";
-                
-                ttBtn.style.background = "transparent";
-                ttBtn.style.color = "#94a3b8";
-                ttBtn.style.boxShadow = "none";
-
-                cardP1.className = "score-card glow-emerald";
+            if (preset.showCourtPos) {
                 document.getElementById('p1PositionHint').classList.remove('hidden');
                 document.getElementById('p2PositionHint').classList.remove('hidden');
-                showToast("Mode: Badminton (21 Poin, Best of 3)");
             } else {
-                state.targetPoints = 11;
-                state.maxSets = 5;
-                ttBtn.style.background = "#dc2626";
-                ttBtn.style.color = "#ffffff";
-                ttBtn.style.boxShadow = "0 4px 12px rgba(220,38,38,0.3)";
-
-                bBtn.style.background = "transparent";
-                bBtn.style.color = "#94a3b8";
-                bBtn.style.boxShadow = "none";
-
-                cardP1.className = "score-card glow-red";
                 document.getElementById('p1PositionHint').classList.add('hidden');
                 document.getElementById('p2PositionHint').classList.add('hidden');
-                showToast("Mode: Tenis Meja (11 Poin, Best of 5)");
             }
 
-            document.getElementById('settingTargetPoints').value = state.targetPoints;
-            document.getElementById('settingMaxSets').value = state.maxSets;
-
-            executeResetGame();
+            if (shouldReset) {
+                executeResetGame();
+                const capText = preset.pointCap ? ` • Cap ${preset.pointCap}` : '';
+                showToast(`${preset.label} (${preset.targetPoints} Poin${capText})`);
+            } else {
+                updateUI();
+            }
         }
 
         function swapSides() {
@@ -953,10 +1733,9 @@
             state.server = state.server === 'p1' ? 'p2' : 'p1';
             speakText("Tukar tempat");
             updateUI();
-            showToast("Posisi pemain ditukar");
+            showToast("Posisi lapangan kedua tim ditukar");
         }
 
-        // EDIT TEAM NAMES
         function openNameEditModal(playerKey) {
             state.editingPlayerKey = playerKey;
             const currentName = state[playerKey].name;
@@ -982,12 +1761,38 @@
             if (inputVal !== "") {
                 state[playerKey].name = inputVal;
                 updateUI();
-                showToast(`Nama diperbarui: ${inputVal}`);
+                showToast(`Nama diubah menjadi "${inputVal}"`);
             }
             closeNameEditModal();
         }
 
-        // UPDATE UI
+        function getMatchTensionState() {
+            const s1 = state.p1.score;
+            const s2 = state.p2.score;
+            const target = state.targetPoints;
+            const cap = state.pointCap;
+            const neededSets = Math.ceil(state.maxSets / 2);
+
+            const deuceThreshold = Math.max(1, target - 1);
+            const isDeuce = s1 >= deuceThreshold && s2 >= deuceThreshold && s1 === s2;
+            const suddenDeath = cap ? (s1 === cap - 1 && s2 === cap - 1) : false;
+
+            const p1OnePointAway = (s1 >= target - 1 && s1 > s2) || (cap && s1 === cap - 1 && s2 === cap - 1);
+            const p2OnePointAway = (s2 >= target - 1 && s2 > s1) || (cap && s2 === cap - 1 && s1 === cap - 1);
+
+            let p1Status = null;
+            let p2Status = null;
+
+            if (p1OnePointAway) {
+                p1Status = (state.p1.setsWon + 1 >= neededSets) ? 'MATCH POINT' : 'GAME POINT';
+            }
+            if (p2OnePointAway) {
+                p2Status = (state.p2.setsWon + 1 >= neededSets) ? 'MATCH POINT' : 'GAME POINT';
+            }
+
+            return { isDeuce, suddenDeath, p1Status, p2Status };
+        }
+
         function updateUI() {
             document.getElementById('p1Name').innerText = state.p1.name;
             document.getElementById('p2Name').innerText = state.p2.name;
@@ -997,53 +1802,91 @@
             document.getElementById('p2Sets').innerText = state.p2.setsWon;
 
             document.getElementById('currentSetLabel').innerText = state.currentSet;
-            document.getElementById('matchRuleLabel').innerText = `Best of ${state.maxSets} (${state.targetPoints} Poin)`;
+            const capLabel = state.pointCap ? ` • Cap ${state.pointCap}` : '';
+            document.getElementById('matchRuleLabel').innerText = `Best of ${state.maxSets} (${state.targetPoints} Poin${capLabel})`;
 
             const p1Serve = document.getElementById('p1ServeBadge');
             const p2Serve = document.getElementById('p2ServeBadge');
+            const cardP1 = document.getElementById('cardP1');
+            const cardP2 = document.getElementById('cardP2');
 
             if (state.server === 'p1') {
                 p1Serve.classList.remove('hidden');
                 p2Serve.classList.add('hidden');
+                cardP1.classList.add('serving-card');
+                cardP2.classList.remove('serving-card');
             } else {
                 p2Serve.classList.remove('hidden');
                 p1Serve.classList.add('hidden');
+                cardP2.classList.add('serving-card');
+                cardP1.classList.remove('serving-card');
             }
 
-            if (state.sport === 'badminton') {
+            if (state.showCourtPos) {
                 const p1Even = state.p1.score % 2 === 0;
                 const p2Even = state.p2.score % 2 === 0;
                 document.getElementById('p1PositionHint').innerText = p1Even ? 'Kanan (Genap)' : 'Kiri (Ganjil)';
                 document.getElementById('p2PositionHint').innerText = p2Even ? 'Kanan (Genap)' : 'Kiri (Ganjil)';
             }
 
+            // Indikator Tensi Pertandingan (Deuce / Game Point / Match Point / Sudden Death)
+            const tension = getMatchTensionState();
+            const centerBadge = document.getElementById('centerTensionBadge');
+            const p1StatusBadge = document.getElementById('p1PointStatusBadge');
+            const p2StatusBadge = document.getElementById('p2PointStatusBadge');
+
+            if (tension.suddenDeath) {
+                centerBadge.innerText = `POIN PENENTUAN (${state.pointCap})`;
+                centerBadge.classList.remove('hidden');
+            } else if (tension.isDeuce) {
+                centerBadge.innerText = 'DEUCE (SELISIH 2)';
+                centerBadge.classList.remove('hidden');
+            } else {
+                centerBadge.classList.add('hidden');
+            }
+
+            if (tension.p1Status) {
+                p1StatusBadge.innerText = tension.p1Status;
+                p1StatusBadge.classList.remove('hidden');
+            } else {
+                p1StatusBadge.classList.add('hidden');
+            }
+
+            if (tension.p2Status) {
+                p2StatusBadge.innerText = tension.p2Status;
+                p2StatusBadge.classList.remove('hidden');
+            } else {
+                p2StatusBadge.classList.add('hidden');
+            }
+
             const diff = state.p1.score - state.p2.score;
             const p1DiffBadge = document.getElementById('p1DiffBadge');
             const p2DiffBadge = document.getElementById('p2DiffBadge');
             const leadText = document.getElementById('pointLeadText');
+            const isLight = state.theme === 'light';
 
             if (diff === 0) {
                 p1DiffBadge.innerText = 'SELISIH: 0';
                 p2DiffBadge.innerText = 'SELISIH: 0';
-                p1DiffBadge.style.color = '#94a3b8';
-                p2DiffBadge.style.color = '#94a3b8';
+                p1DiffBadge.style.color = isLight ? '#475569' : '#94a3b8';
+                p2DiffBadge.style.color = isLight ? '#475569' : '#94a3b8';
                 leadText.innerText = 'SKOR SERI (0)';
-                leadText.style.color = '#cbd5e1';
+                leadText.style.color = isLight ? '#334155' : '#cbd5e1';
             } else if (diff > 0) {
                 p1DiffBadge.innerText = `UNGGUL +${diff}`;
                 p2DiffBadge.innerText = `TERTINGGAL -${diff}`;
-                p1DiffBadge.style.color = '#34d399';
-                p2DiffBadge.style.color = '#f87171';
+                p1DiffBadge.style.color = isLight ? '#059669' : '#34d399';
+                p2DiffBadge.style.color = isLight ? '#dc2626' : '#f87171';
                 leadText.innerText = `${state.p1.name.toUpperCase()} UNGGUL +${diff}`;
-                leadText.style.color = '#34d399';
+                leadText.style.color = isLight ? '#059669' : '#34d399';
             } else {
                 const absDiff = Math.abs(diff);
                 p1DiffBadge.innerText = `TERTINGGAL -${absDiff}`;
                 p2DiffBadge.innerText = `UNGGUL +${absDiff}`;
-                p1DiffBadge.style.color = '#f87171';
-                p2DiffBadge.style.color = '#818cf8';
+                p1DiffBadge.style.color = isLight ? '#dc2626' : '#f87171';
+                p2DiffBadge.style.color = isLight ? '#4f46e5' : '#818cf8';
                 leadText.innerText = `${state.p2.name.toUpperCase()} UNGGUL +${absDiff}`;
-                leadText.style.color = '#818cf8';
+                leadText.style.color = isLight ? '#4f46e5' : '#818cf8';
             }
 
             document.getElementById('btnServerP1Label').innerText = state.p1.name;
@@ -1052,12 +1895,30 @@
             updateUndoButton();
         }
 
-        function openSettingsModal() {
+        function openSettingsModal(forceCustom = false) {
             document.getElementById('settingP1Name').value = state.p1.name;
             document.getElementById('settingP2Name').value = state.p2.name;
+            document.getElementById('settingPresetSport').value = forceCustom ? 'custom' : state.presetKey;
             document.getElementById('settingTargetPoints').value = state.targetPoints;
+            document.getElementById('settingPointCap').value = state.pointCap || 0;
             document.getElementById('settingMaxSets').value = state.maxSets;
+            document.getElementById('settingServeRule').value = state.serveRule;
             document.getElementById('settingsModal').classList.remove('hidden');
+        }
+
+        function applyPresetInSettings() {
+            const key = document.getElementById('settingPresetSport').value;
+            if (key === 'custom') return;
+            const p = SPORT_PRESETS[key];
+            if (!p) return;
+            document.getElementById('settingTargetPoints').value = p.targetPoints;
+            document.getElementById('settingPointCap').value = p.pointCap || 0;
+            document.getElementById('settingMaxSets').value = p.maxSets;
+            document.getElementById('settingServeRule').value = p.serveRule;
+        }
+
+        function markCustomPreset() {
+            document.getElementById('settingPresetSport').value = 'custom';
         }
 
         function closeSettingsModal() {
@@ -1067,12 +1928,40 @@
             if (inputP1) state.p1.name = inputP1;
             if (inputP2) state.p2.name = inputP2;
 
-            const target = parseInt(document.getElementById('settingTargetPoints').value);
-            const sets = parseInt(document.getElementById('settingMaxSets').value);
-            
-            if (target !== state.targetPoints || sets !== state.maxSets) {
-                state.targetPoints = target;
-                state.maxSets = sets;
+            const chosenPreset = document.getElementById('settingPresetSport').value;
+            const target = Math.max(1, parseInt(document.getElementById('settingTargetPoints').value) || 15);
+            const rawCap = parseInt(document.getElementById('settingPointCap').value) || 0;
+            const cap = rawCap > target ? rawCap : null;
+            const sets = parseInt(document.getElementById('settingMaxSets').value) || 3;
+            const serveRule = document.getElementById('settingServeRule').value;
+
+            const rulesChanged = (
+                chosenPreset !== state.presetKey ||
+                target !== state.targetPoints ||
+                cap !== state.pointCap ||
+                sets !== state.maxSets ||
+                serveRule !== state.serveRule
+            );
+
+            if (rulesChanged) {
+                if (chosenPreset !== 'custom' && SPORT_PRESETS[chosenPreset]) {
+                    applySportPreset(chosenPreset, false);
+                } else {
+                    state.presetKey = 'custom';
+                    state.sportLabel = `Kustom (${target} Poin)`;
+                    state.sportCategory = 'custom';
+                    state.targetPoints = target;
+                    state.pointCap = cap;
+                    state.intervalPoint = null;
+                    state.maxSets = sets;
+                    state.serveRule = serveRule;
+                    state.showCourtPos = false;
+
+                    document.getElementById('sportSelector').value = 'custom';
+                    document.getElementById('sportIndicatorDot').style.background = '#a855f7';
+                    document.getElementById('p1PositionHint').classList.add('hidden');
+                    document.getElementById('p2PositionHint').classList.add('hidden');
+                }
                 executeResetGame();
             } else {
                 updateUI();
@@ -1113,7 +2002,7 @@
                 const record = {
                     id: Date.now(),
                     date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
-                    sport: state.sport === 'badminton' ? 'Badminton' : 'Tenis Meja',
+                    sport: state.sportLabel,
                     p1: state.p1.name,
                     p2: state.p2.name,
                     winner: winnerName,
@@ -1139,19 +2028,19 @@
             } catch (e) {}
 
             if (history.length === 0) {
-                historyListContainer.innerHTML = `<div style="text-align:center; color:#64748b; font-size:0.8rem; padding:2rem 0;">Belum ada riwayat pertandingan tersimpan</div>`;
+                historyListContainer.innerHTML = `<div style="text-align:center; color:#64748b; font-size:0.8rem; padding:1.75rem 0;">Belum ada riwayat pertandingan tersimpan</div>`;
             } else {
                 historyListContainer.innerHTML = history.map(item => `
-                    <div style="background:#020617; border:1px solid #1e293b; padding:0.6rem 0.8rem; border-radius:0.875rem; display:flex; flex-direction:column; gap:0.2rem; font-size:0.75rem;">
-                        <div style="display:flex; align-items:center; justify-content:space-between; color:#94a3b8;">
-                            <span style="font-weight:900; color:#fbbf24; text-transform:uppercase;">${item.sport}</span>
+                    <div class="history-item-card" style="background:#020617; border:1px solid #1e293b; padding:0.55rem 0.75rem; border-radius:0.8rem; display:flex; flex-direction:column; gap:0.2rem; font-size:0.74rem;">
+                        <div style="display:flex; align-items:center; justify-content:space-between; color:#64748b;">
+                            <span style="font-weight:900; color:#f59e0b; text-transform:uppercase;">${item.sport}</span>
                             <span>${item.date}</span>
                         </div>
-                        <div style="display:flex; align-items:center; justify-content:space-between; color:#ffffff; font-weight:800;">
+                        <div class="history-teams" style="display:flex; align-items:center; justify-content:space-between; color:#ffffff; font-weight:800;">
                             <span>${item.p1} vs ${item.p2}</span>
-                            <span style="color:#34d399;">Menang: ${item.winner}</span>
+                            <span style="color:#10b981;">Menang: ${item.winner}</span>
                         </div>
-                        <div style="color:#64748b; font-size:0.7rem;">Skor Set: ${item.scores}</div>
+                        <div style="color:#64748b; font-size:0.68rem;">Skor Set: ${item.scores}</div>
                     </div>
                 `).join('');
             }
@@ -1211,7 +2100,16 @@
         }
 
         window.onload = function () {
-            updateUI();
+            try {
+                const savedTheme = localStorage.getItem('pwa_scoreboard_theme');
+                if (savedTheme === 'light' || savedTheme === 'dark') {
+                    setTheme(savedTheme, true);
+                } else {
+                    updateUI();
+                }
+            } catch (e) {
+                updateUI();
+            }
 
             if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
                 document.getElementById('btnInstallApp').style.display = 'none';
